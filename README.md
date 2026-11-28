@@ -1,8 +1,8 @@
-# ohm
+# OHM: Optimized Hardcore Modpack
 
 *── In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.*
 
-The enemies are strong, clever and many. There is a lot to learn. However, run through the forest like a beast, cast spells, command maids who can do anything and dogs of many talents, spark an industrial revolution, build cars, ships and aircraft, forge guns, and arm yourself ── **Rule this world.**
+The enemies are strong, clever and many. There is a lot to learn. However, run through the forest like a beast, cast spells, command maids who can do anything, dogs of many talents and dragons, spark an industrial revolution, build cars, ships and aircraft, forge guns, arm yourself and ── **Rule this world.**
 
 ### 🚀 Ultra Fast
 
