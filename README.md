@@ -1,19 +1,18 @@
 # ohm
 
-── In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.
+*── In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.*
 
-The enemies are strong, clever and many. There is a lot to learn.\
-However, run through the forest like a beast. Cast spells. Command maids who can do anything and dogs of many talents. Spark an industrial revolution. Build cars, ships and aircraft. Forge guns and arm yourself ── rule this world.
+The enemies are strong, clever and many. There is a lot to learn. However, run through the forest like a beast, cast spells, command maids who can do anything and dogs of many talents, spark an industrial revolution, build cars, ships and aircraft, forge guns, and arm yourself ── **Rule this world.**
 
-## 🚀 Ultra Fast
+### 🚀 Ultra Fast
 
 The whole game runs faster, from loading to rendering to world generation, and far terrain is drawn well past your render distance. Not measured yet: see [Benchmark](#benchmark).
 
-## 🧰 Convenient
+### 🧰 Convenient
 
 Recipes, maps, tooltips and fast travel are built in, so you spend your time playing instead of looking things up. Video options, key bindings and resource packs are preset on the first launch, and Japanese text is bundled.
 
-## ✨ Beautiful
+### ✨ Beautiful
 
 Several shader packs are ready to pick (none is selected at first launch, and all of them keep far terrain drawing), and resource packs and animation upgrades change how mobs look and how you move.
 
