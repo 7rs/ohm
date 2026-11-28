@@ -118,4 +118,4 @@ Needs the comparison and review above to be done.
 - After editing a metafile by hand: `packwiz refresh`
 - Update: `packwiz update <slug>` / `packwiz update --all`
   - Then review the changes with the `update-reviewer` subagent and apply its follow-up edits.
-- Export: `packwiz modrinth export` (`.mrpack`). `packwiz curseforge export` for the CurseForge `.zip`. `--output <file>` sets the file name. `Found N manual downloads` means a CurseForge mod has no download URL through the API: put the listed files in packwiz's `import` folder (see `README.md`), or do not add that mod. Run the export after adding a CurseForge mod.
+- Export: `packwiz modrinth export` (`.mrpack`). `packwiz curseforge export` for the CurseForge `.zip`. `--output <file>` sets the file name. `Found N manual downloads` means a CurseForge mod has no download URL through the API: put the listed files in packwiz's `import` folder (Windows `%LocalAppData%\packwiz\cache\import`, Linux `~/.cache/packwiz/cache/import`, macOS `~/Library/Caches/packwiz/cache/import`), or do not add that mod. Run the export after adding a CurseForge mod.

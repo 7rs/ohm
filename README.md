@@ -55,19 +55,19 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    <details>
    <summary>Install Git with a package manager</summary>
 
-   | Platform | OS | Command |
-   | --- | --- | --- |
-   | WinGet | Windows | `winget install --exact --id Git.Git --source winget` |
-   | Chocolatey | Windows | `choco install git` |
-   | Scoop (community) | Windows | `scoop install git` |
-   | Homebrew | macOS | `brew install git` |
-   | MacPorts | macOS | `sudo port install git` |
-   | Xcode Command Line Tools | macOS | `xcode-select --install` |
-   | APT | Debian and Ubuntu | `sudo apt install git` |
-   | DNF | Fedora | `sudo dnf install git` |
-   | Pacman | Arch Linux | `sudo pacman -S git` |
-   | Zypper | openSUSE | `sudo zypper install git` |
-   | apk (as root) | Alpine | `apk add git` |
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id Git.Git --source winget` |
+   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey | `choco install git` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install git` |
+   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install git` |
+   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install git` |
+   | ![Xcode](https://cdn.simpleicons.org/xcode?size=16) Xcode Command Line Tools | `xcode-select --install` |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
 
    </details>
 
@@ -76,17 +76,17 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    <details>
    <summary>Install Go with a package manager</summary>
 
-   | Platform | OS | Command |
-   | --- | --- | --- |
-   | WinGet | Windows | `winget install --exact --id GoLang.Go` |
-   | Scoop (community) | Windows | `scoop install go` |
-   | Chocolatey (community) | Windows | `choco install golang` |
-   | Homebrew | macOS | `brew install go` |
-   | MacPorts | macOS | `sudo port install go` |
-   | Snap | Linux | `sudo snap install --classic go` |
-   | APT | Debian and Ubuntu | `sudo apt install golang-go` |
-   | DNF | Fedora | `sudo dnf install golang` |
-   | Pacman | Arch Linux | `sudo pacman -S go` |
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id GoLang.Go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install go` |
+   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey (community) | `choco install golang` |
+   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install go` |
+   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install go` |
+   | ![Snap](https://cdn.simpleicons.org/snapcraft?size=16) Snap | `sudo snap install --classic go` |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install golang-go` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install golang` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S go` |
 
    </details>
 
@@ -96,14 +96,6 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    go install github.com/packwiz/packwiz@latest
    ```
 
-   `go install` writes `packwiz` to the `bin` folder of the directory that `go env GOPATH` prints (`~/go/bin` by default, `%USERPROFILE%\go\bin` on Windows). Add that folder to `PATH` and open a new terminal. On Linux and macOS, add this line to `~/.profile` (`~/.zshrc` on macOS):
-
-   ```sh
-   export PATH="$PATH:$(go env GOPATH)/bin"
-   ```
-
-   Or download a prebuilt binary from the [packwiz GitHub Actions](https://github.com/packwiz/packwiz/actions) and add it to your `PATH`. The workflow builds with the version pinned in `PACKWIZ_VERSION` of [build-mrpack.yml](.github/workflows/build-mrpack.yml).
-
 4. Clone the repository and export:
 
    ```sh
@@ -112,20 +104,6 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    packwiz modrinth export
    ```
 
-It writes `ohm-<version>.mrpack` to the repository directory. Run `packwiz curseforge export` for the CurseForge `.zip`, and add `--output <file>` to change the file name.
-
-`*.mrpack` is ignored by Git, so the file can stay in the repository directory. The CurseForge `.zip` is not ignored: write it outside the repository.
-
-If packwiz exits with `Found N manual downloads`, a CurseForge mod has no download URL through the CurseForge API. packwiz lists each file with its CurseForge page and leaves an empty `.mrpack`. Download each listed file in a browser, put it in the `import` folder, and run the export again.
-
-| OS | `import` folder |
-| --- | --- |
-| Windows | `%LocalAppData%\packwiz\cache\import` |
-| Linux | `~/.cache/packwiz/cache/import` |
-| macOS | `~/Library/Caches/packwiz/cache/import` |
-
-The export also refreshes `index.toml` and `pack.toml`. On Windows, Git's `core.autocrlf=true` checks files out with CRLF, which changes their hashes and rewrites both files. Clone with `git clone -c core.autocrlf=false` if you plan to commit.
-
 ### Install on your PC
 
 1. Install [Prism Launcher](https://prismlauncher.org/download/).
@@ -133,14 +111,14 @@ The export also refreshes `index.toml` and `pack.toml`. On Windows, Git's `core.
    <details>
    <summary>Install with a package manager</summary>
 
-   | Platform | OS | Command |
-   | --- | --- | --- |
-   | WinGet | Windows | `winget install --exact PrismLauncher.PrismLauncher` |
-   | Scoop (community) | Windows | `scoop bucket add games`, then `scoop install prismlauncher` |
-   | Chocolatey (community) | Windows | `choco install prismlauncher` |
-   | Homebrew | macOS | `brew install --cask prismlauncher` |
-   | MacPorts | macOS | `sudo port install PrismLauncher` |
-   | Flathub | Linux | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact PrismLauncher.PrismLauncher` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
+   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey (community) | `choco install prismlauncher` |
+   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install --cask prismlauncher` |
+   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install PrismLauncher` |
+   | ![Flathub](https://cdn.simpleicons.org/flathub/000000/white?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
 
    </details>
 
