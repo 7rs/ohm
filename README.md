@@ -24,7 +24,8 @@ The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by 
 <summary>Table of contents</summary>
 
 - [Installation](#installation)
-  - [Build modpack](#build-modpack)
+  - [From GitHub Actions](#from-github-actions)
+  - [From a clone](#from-a-clone)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
 - [Update](#update)
@@ -37,15 +38,13 @@ The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by 
 
 ## Installation
 
-### Build modpack
+Get the `.mrpack` from GitHub Actions or build it from a clone of this repository.
 
-The pack is distributed as an `.mrpack`. Get it from GitHub Actions or build it from a clone of this repository.
-
-#### From GitHub Actions
+### From GitHub Actions
 
 Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
-#### From a clone
+### From a clone
 
 Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz.infra.link/installation/).
 
@@ -121,7 +120,7 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 
    </details>
 
-2. Get the `.mrpack` ([Build modpack](#build-modpack)).
+2. Get the `.mrpack` ([Installation](#installation)).
 3. In Prism Launcher, click **Add Instance**, choose **Import**, select the `.mrpack` file under **Local file** and click **OK**.
 4. Prism Launcher creates an instance with Minecraft 1.20.1 and Forge 47.4.28 and downloads the mods. Launch the instance.
 
@@ -163,7 +162,7 @@ Notes:
 ### Update on your PC
 
 1. Back up your worlds.
-2. Get the new `.mrpack` ([Build modpack](#build-modpack)).
+2. Get the new `.mrpack` ([Installation](#installation)).
 3. Import it into Prism Launcher as a new instance, the same way as in [Install on your PC](#install-on-your-pc).
 4. Open the old instance's folder (right-click the instance, then **Folder**) and copy `saves` from its Minecraft folder to the new instance.
 5. Delete the old instance when the new one works.
