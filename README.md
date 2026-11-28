@@ -28,7 +28,6 @@ The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by 
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
 - [Update](#update)
-  - [Update modpack](#update-modpack)
   - [Update on your PC](#update-on-your-pc)
   - [Update on your server](#update-on-your-server)
 - [Contributing](#contributing)
@@ -160,29 +159,6 @@ Notes:
 - Files under `defaultconfigs/` apply to new worlds only. A world that already has its own `serverconfig/<modid>-server.toml` keeps it.
 
 ## Update
-
-### Update modpack
-
-For maintainers. Work in a clone with [packwiz](https://packwiz.infra.link/installation/) installed.
-
-1. Read `refs/issues.md` and `refs/notes.md`. Some mods depend on exact versions of other mods.
-2. Update the mods:
-
-   ```sh
-   packwiz update --all
-   ```
-
-   To update one file, use `packwiz update <slug>`. The slug is the file name under `mods/`, `resourcepacks/` or `shaderpacks/`, without `.pw.toml`. A file with `pin = true` is skipped.
-
-3. Some mods must stay on a version but are not marked `pin = true`. `refs/issues.md` and `refs/notes.md` name them: check each after the update.
-4. If a resource pack's file name changed, update the `resourcePacks` key in `config/defaultoptions/options.txt`.
-5. Refresh the index:
-
-   ```sh
-   packwiz refresh
-   ```
-
-   Commit on an `update/` branch and open a pull request into `dev` ([Contributing](CONTRIBUTING.md)). The [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml) checks that `index.toml` is up to date and builds the pack.
 
 ### Update on your PC
 
