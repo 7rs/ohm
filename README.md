@@ -56,11 +56,11 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    | Platform | Command |
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id Git.Git --source winget` |
-   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey | `choco install git` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey | `choco install git` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install git` |
-   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install git` |
-   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install git` |
-   | ![Xcode](https://cdn.simpleicons.org/xcode?size=16) Xcode Command Line Tools | `xcode-select --install` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Xcode Command Line Tools | `xcode-select --install` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
    | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
@@ -78,10 +78,10 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id GoLang.Go` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install go` |
-   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey (community) | `choco install golang` |
-   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install go` |
-   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install go` |
-   | ![Snap](https://cdn.simpleicons.org/snapcraft?size=16) Snap | `sudo snap install --classic go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install golang` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install go` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install go` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Snap | `sudo snap install --classic go` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install golang-go` |
    | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install golang` |
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S go` |
@@ -113,10 +113,10 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact PrismLauncher.PrismLauncher` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
-   | ![Chocolatey](https://cdn.simpleicons.org/chocolatey?size=16) Chocolatey (community) | `choco install prismlauncher` |
-   | ![Homebrew](https://cdn.simpleicons.org/homebrew?size=16) Homebrew | `brew install --cask prismlauncher` |
-   | ![MacPorts](https://cdn.simpleicons.org/macports?size=16) MacPorts | `sudo port install PrismLauncher` |
-   | ![Flathub](https://cdn.simpleicons.org/flathub/000000/white?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install --cask prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install PrismLauncher` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
 
    </details>
 
