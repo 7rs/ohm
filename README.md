@@ -1,12 +1,24 @@
 # ohm
 
-New realms wait in the sky and in a twilight forest. Bosses and enemies hit back harder than vanilla ever did. You build machines, cast spells, carry guns, drive vehicles, fly aircraft, run like a parkour athlete and live with maids. It is a different game from the first minute.
+In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.
 
-It is also comfortable to play:
+The enemies are strong, clever and many. There is a lot to learn.
 
-- **🚀 Ultra Fast.** The whole game runs faster, from loading to rendering to world generation, and far terrain is drawn well past your render distance. Not measured yet: see [Benchmark](#benchmark).
-- **🧰 Convenient.** Recipes, maps, tooltips and fast travel are built in, so you spend your time playing instead of looking things up. Video options, key bindings and resource packs are preset on the first launch, and Japanese text is bundled.
-- **✨ Beautiful.** Several shader packs are ready to pick (none is selected at first launch, and all of them keep far terrain drawing), and resource packs and animation upgrades change how mobs look and how you move.
+Run through the forest like a beast. Cast spells. Command maids who can do anything and dogs of many talents. Spark an industrial revolution. Build cars, ships and aircraft. Forge guns and arm yourself. Rule this world.
+
+## 🚀 Ultra Fast
+
+The whole game runs faster, from loading to rendering to world generation, and far terrain is drawn well past your render distance. Not measured yet: see [Benchmark](#benchmark).
+
+## 🧰 Convenient
+
+Recipes, maps, tooltips and fast travel are built in, so you spend your time playing instead of looking things up. Video options, key bindings and resource packs are preset on the first launch, and Japanese text is bundled.
+
+## ✨ Beautiful
+
+Several shader packs are ready to pick (none is selected at first launch, and all of them keep far terrain drawing), and resource packs and animation upgrades change how mobs look and how you move.
+
+---
 
 The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by category, with links to each one's pages, official site and wikis.
 
