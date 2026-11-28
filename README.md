@@ -46,9 +46,6 @@ The pack is distributed as an `.mrpack`. Get it from GitHub Actions or build it 
 
 Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
-- A run on `main` is a release. A run on a pull request is an unreleased change.
-- Artifacts are kept for 14 days and need a GitHub login. Without a recent run, start one with **Run workflow**.
-
 #### From a clone
 
 Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz.infra.link/installation/).
@@ -58,23 +55,19 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    <details>
    <summary>Install Git with a package manager</summary>
 
-   | OS | Command |
-   | --- | --- |
-   | Windows (WinGet) | `winget install --exact --id Git.Git --source winget` |
-   | Windows (Chocolatey) | `choco install git` |
-   | Windows (Scoop, community) | `scoop install git` |
-   | macOS (Homebrew) | `brew install git` |
-   | macOS (MacPorts) | `sudo port install git` |
-   | macOS (Xcode Command Line Tools) | `xcode-select --install` |
-   | Debian and Ubuntu | `sudo apt install git` |
-   | Fedora | `sudo dnf install git` |
-   | Arch Linux | `sudo pacman -S git` |
-   | openSUSE | `sudo zypper install git` |
-   | Alpine (as root) | `apk add git` |
-
-   The WinGet and Chocolatey packages are not maintained by the Git for Windows project, so their version can differ from the [Git for Windows installer](https://git-scm.com/install/windows). Other Linux options (Gentoo, Nix, Mageia, RHEL and its derivatives) are on the [Linux install page](https://git-scm.com/install/linux).
-
-   Check the install with `git --version`.
+   | Platform | OS | Command |
+   | --- | --- | --- |
+   | WinGet | Windows | `winget install --exact --id Git.Git --source winget` |
+   | Chocolatey | Windows | `choco install git` |
+   | Scoop (community) | Windows | `scoop install git` |
+   | Homebrew | macOS | `brew install git` |
+   | MacPorts | macOS | `sudo port install git` |
+   | Xcode Command Line Tools | macOS | `xcode-select --install` |
+   | APT | Debian and Ubuntu | `sudo apt install git` |
+   | DNF | Fedora | `sudo dnf install git` |
+   | Pacman | Arch Linux | `sudo pacman -S git` |
+   | Zypper | openSUSE | `sudo zypper install git` |
+   | apk (as root) | Alpine | `apk add git` |
 
    </details>
 
@@ -83,33 +76,17 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    <details>
    <summary>Install Go with a package manager</summary>
 
-   | OS | Command |
-   | --- | --- |
-   | Windows (WinGet) | `winget install --exact --id GoLang.Go` |
-   | Windows (Scoop, community) | `scoop install go` |
-   | Windows (Chocolatey, community) | `choco install golang` |
-   | macOS (Homebrew) | `brew install go` |
-   | macOS (MacPorts) | `sudo port install go` |
-   | Linux (Snap) | `sudo snap install --classic go` |
-   | Debian and Ubuntu | `sudo apt install golang-go` |
-   | Fedora | `sudo dnf install golang` |
-   | Arch Linux | `sudo pacman -S go` |
-
-   The packages of Debian and Ubuntu can be older than Go 1.23. Use Snap or the tarball below if `go version` prints an older one.
-
-   Linux tarball: download `go<version>.linux-amd64.tar.gz` (`arm64` on ARM) from the [download page](https://go.dev/dl/), then run the following. Never extract it over an existing `/usr/local/go`.
-
-   ```sh
-   sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go<version>.linux-amd64.tar.gz
-   ```
-
-   Add `/usr/local/go/bin` to `PATH` in `~/.profile`, then open a new terminal:
-
-   ```sh
-   export PATH=$PATH:/usr/local/go/bin
-   ```
-
-   The Windows MSI and the macOS package are on the [download page](https://go.dev/dl/) too, and they set `PATH` themselves. Check the install with `go version` in a new terminal.
+   | Platform | OS | Command |
+   | --- | --- | --- |
+   | WinGet | Windows | `winget install --exact --id GoLang.Go` |
+   | Scoop (community) | Windows | `scoop install go` |
+   | Chocolatey (community) | Windows | `choco install golang` |
+   | Homebrew | macOS | `brew install go` |
+   | MacPorts | macOS | `sudo port install go` |
+   | Snap | Linux | `sudo snap install --classic go` |
+   | APT | Debian and Ubuntu | `sudo apt install golang-go` |
+   | DNF | Fedora | `sudo dnf install golang` |
+   | Pacman | Arch Linux | `sudo pacman -S go` |
 
    </details>
 
@@ -156,16 +133,14 @@ The export also refreshes `index.toml` and `pack.toml`. On Windows, Git's `core.
    <details>
    <summary>Install with a package manager</summary>
 
-   | OS | Command |
-   | --- | --- |
-   | Windows (WinGet) | `winget install --exact PrismLauncher.PrismLauncher` |
-   | Windows (Scoop, community) | `scoop bucket add games`, then `scoop install prismlauncher` |
-   | Windows (Chocolatey, community) | `choco install prismlauncher` |
-   | macOS (Homebrew) | `brew install --cask prismlauncher` |
-   | macOS (MacPorts) | `sudo port install PrismLauncher` |
-   | Linux (Flathub) | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
-
-   Other Linux options (AppImage, Arch, Fedora, Debian and Ubuntu, openSUSE, Gentoo, Nix, Void, Alpine) are on the [Linux download page](https://prismlauncher.org/download/linux/).
+   | Platform | OS | Command |
+   | --- | --- | --- |
+   | WinGet | Windows | `winget install --exact PrismLauncher.PrismLauncher` |
+   | Scoop (community) | Windows | `scoop bucket add games`, then `scoop install prismlauncher` |
+   | Chocolatey (community) | Windows | `choco install prismlauncher` |
+   | Homebrew | macOS | `brew install --cask prismlauncher` |
+   | MacPorts | macOS | `sudo port install PrismLauncher` |
+   | Flathub | Linux | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
 
    </details>
 
