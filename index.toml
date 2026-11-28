@@ -49,12 +49,12 @@ file = "config/defaultoptions/extra/config/xaerohud.txt"
 hash = "a6ff9972cc152213e8c0c294117c086fdd906b05c1a15a0b3c044d583d80c686"
 
 [[files]]
-file = "config/defaultoptions/keybindings.txt"
-hash = "a71e3074be38d68a4b69a9eac6c52a972d1de2740363107ac6c5917920447d39"
+file = "config/defaultoptions/extra/options.txt"
+hash = "c9aa0d161cbb6c0298fe8a3363b38288e15a0100ffd5f846699d14a9979f07ea"
 
 [[files]]
-file = "config/defaultoptions/options.txt"
-hash = "d278962ac6cafec45fabfe7da123c530216296d5965605a79176773abbeadfca"
+file = "config/defaultoptions/keybindings.txt"
+hash = "18bd992b5d36dec5771f0efafc752de18d4100a85e4f72ab00472d462cf99f11"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
