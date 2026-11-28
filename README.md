@@ -1,10 +1,9 @@
 # ohm
 
-In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.
-
+— In the sky, deep underground, in a twilight forest, among the stars: a new world awaits you.\
 The enemies are strong, clever and many. There is a lot to learn.
 
-Run through the forest like a beast. Cast spells. Command maids who can do anything and dogs of many talents. Spark an industrial revolution. Build cars, ships and aircraft. Forge guns and arm yourself. Rule this world.
+However, run through the forest like a beast. Cast spells. Command maids who can do anything and dogs of many talents. Spark an industrial revolution. Build cars, ships and aircraft. Forge guns and arm yourself — rule this world.
 
 ## 🚀 Ultra Fast
 
