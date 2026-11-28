@@ -180,8 +180,8 @@ Files shipped under `config/` are overwritten on every update. Change them in th
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the branch, pull request and merge rules for maintainers. Cut one topic branch per change from `dev` and merge it into `dev` by pull request. `main` is the released state.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Benchmark
 
-[Benchmark](docs/benchmark.md) describes how to profile and benchmark the pack. [Benchmark: one mod at a time](docs/benchmark-mods.md) tests each mod from a clean Forge instance, with overlap tests and the scene each optimization mod needs. Both hold procedures only, and no result is recorded yet.
+See [benchmark.md](docs/benchmark.md) and [benchmark-mods.md](docs/benchmark-mods.md).
