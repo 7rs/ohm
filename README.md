@@ -17,12 +17,12 @@ The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by 
   - [Build modpack](#build-modpack)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
-- [Benchmark](#benchmark)
-- [Contributing](#contributing)
 - [Update](#update)
   - [Update modpack](#update-modpack)
   - [Update on your PC](#update-on-your-pc)
   - [Update on your server](#update-on-your-server)
+- [Contributing](#contributing)
+- [Benchmark](#benchmark)
 
 </details>
 
@@ -196,14 +196,6 @@ Notes:
 
 - Files under `defaultconfigs/` apply to new worlds only. A world that already has its own `serverconfig/<modid>-server.toml` keeps it.
 
-## Benchmark
-
-[Benchmark](docs/benchmark.md) describes how to profile and benchmark the pack. [Benchmark: one mod at a time](docs/benchmark-mods.md) tests each mod from a clean Forge instance, with overlap tests and the scene each optimization mod needs. Both hold procedures only, and no result is recorded yet.
-
-## Contributing
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the branch, pull request and merge rules for maintainers. Cut one topic branch per change from `dev` and merge it into `dev` by pull request. `main` is the released state.
-
 ## Update
 
 ### Update modpack
@@ -246,3 +238,11 @@ Settings you changed in the old instance (key bindings, video options, the shade
 3. Start the server.
 
 Files shipped under `config/` are overwritten on every update. Change them in this repository, not on the server.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the branch, pull request and merge rules for maintainers. Cut one topic branch per change from `dev` and merge it into `dev` by pull request. `main` is the released state.
+
+## Benchmark
+
+[Benchmark](docs/benchmark.md) describes how to profile and benchmark the pack. [Benchmark: one mod at a time](docs/benchmark-mods.md) tests each mod from a clean Forge instance, with overlap tests and the scene each optimization mod needs. Both hold procedures only, and no result is recorded yet.
