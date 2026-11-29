@@ -326,6 +326,22 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
 
 - `defaultconfigs/parcool-server.toml` sets `game.enable_skill_tree = false` so that all actions are available at the start (`refs/settings.md`). Not run in the game. To check in a new world: the actions (wall run, vault, dodge, crawl and the rest) work without unlocking anything. An existing world keeps its own `serverconfig/parcool-server.toml` (`true`) until it is edited. (`unverified`)
 
+## GraveStone Mod, PlayerRevive, Maid Useful Task, Seamless Loading Screen, Immersive UI, Smooth Gui, Traveler's Titles, Visual Traveler's Titles, Fresh Maids (added 2026-11-30)
+
+- None was run in the game; nine items and four libraries arrived at once, so a crash will be hard to trace. The checks are listed in `refs/notes.md`. (`unverified`)
+- Seamless Loading Screen needs YACL, which its metadata does not list (see `refs/notes.md`). YACL 3.6.6 was added, `side = "client"`. Remove YACL only together with Seamless Loading Screen. (`resolved`)
+- Immersive UI and Smooth Gui animate the hotbar selector twice (the same `ModifyArg` target). Smooth Gui's `smoothHotbar` is shipped `false`. Smooth Gui also slides a screen in for 220 ms while Immersive UI draws the cursor item, the floating items and the particles in screen coordinates; whether they line up during the slide was not read. (`resolved` for the hotbar, `unverified` for the slide)
+- The Mixin scan compares method names as text. Smooth Gui writes SRG names (`m_6575_`), Seamless Loading Screen writes Yarn names in its annotations (the refmap maps them at run time), and the installed mods use Mojmap names, so a shared method can look different. "0 hard conflicts" is weaker for these two jars than for the other new ones. The class-level overlaps seen by hand: Smooth Gui and Seamless Loading Screen both hook `Minecraft.setScreen`-area methods and `MouseHandler` (Seamless: `onCursorPos` at the head, Smooth Gui: a `ModifyExpressionValue` in `m_91530_`); only the transition screen is involved. (`unverified`)
+- PlayerRevive does not stop a bleeding player from using TACZ or Superb Warfare weapons (inference). An add-on exists (see `refs/notes.md`); the user has not decided on it. (`open`)
+- PlayerRevive is off in singleplayer and on a LAN world by default; the pack ships `bleedInSingleplayer = true` (`refs/settings.md`). With it a solo death is no longer final for 60 seconds, and the Maid Useful Task revive task has something to do. (`by design`)
+- PlayerRevive's `mods.toml` asks for CreativeCore with the bare range `2.11.20`; CreativeCore 2.12.42 is installed (the newest 1.20.1 file on Modrinth, and what Modrinth's dependency resolves to). How Forge reads a bare range was not checked; the same pair is what Modrinth gives a player who installs PlayerRevive. (`unverified`)
+- Maid Useful Task has only `beta` files for 1.20.1 Forge (1.4.2 is the newest) and says it is in early development. Its mixin targets all exist in Touhou Little Maid 1.5.3, but its behavior with the open Touhou Little Maid teleport crash (see above) and with Touhou Little Maid: Spell's `hurt` patch was not checked. (`unverified`)
+- Maid Useful Task: Explorer's Compass and Nature's Compass are not installed, so the Locate task may be limited. (`unverified`)
+- Fresh Maids is `alpha`, and its page asks for Entity Model Features 2.2.2; the pack has 3.3.12. The fairy maids may look wrong or fall back to the default model. Check a fairy in a new world. (`unverified`)
+- Visual Traveler's Titles declares `pack_format` 6: it works only because `incompatibleResourcePacks` lists it (the same trick as the Melody's packs). The author does not allow redistribution of the pack; the `.mrpack` links Modrinth's CDN and does not embed it, but check the terms before publishing the `.mrpack`. (`unverified`)
+- GraveStone Mod and Curios API: whether the items in Curios slots land in the grave was not read. (`unverified`)
+- Seamless Loading Screen shows nothing the first time a world is joined (no screenshot yet). `config/seamless_loading_screen.json` is written by the mod on first start. (`by design`)
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)

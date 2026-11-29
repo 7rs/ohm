@@ -1,0 +1,13 @@
+name = "Fresh Maids"
+filename = "FreshMaids_0.2.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/BwT64P2U/versions/in22rWK5/FreshMaids_0.2.zip"
+hash-format = "sha512"
+hash = "924c1b324ec33f50ec5e48d1743d9529ec4ea0dbac33beea1b8b8bb8d24f1f357f600024a4238fed2acbc3070fd1288059d4974bdc8ff01c769965a50d629765"
+
+[update]
+[update.modrinth]
+mod-id = "BwT64P2U"
+version = "in22rWK5"
