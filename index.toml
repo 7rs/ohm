@@ -57,10 +57,6 @@ file = "config/modernfix-mixins.properties"
 hash = "44f4a418feecf1b88f752507502653426c282f69460246c06ebbd46279733a1a"
 
 [[files]]
-file = "config/sem-common.toml"
-hash = "4fe5a6318c1044ae484cee2061f4705781f7738b6091e118f7f1e2cb80397341"
-
-[[files]]
 file = "config/zombieawareness/Features.toml"
 hash = "5ca3ce3abca356bbe1bb69fda27834d2ea9f22d4c1ad01831aaee44d18f23ba8"
 
