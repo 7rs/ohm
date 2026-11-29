@@ -69,6 +69,10 @@ file = "config/zombieawareness/MobLists.toml"
 hash = "cbf36e298399e59d878cde5ce41623c5ab1afc3cb2dfef2a2d16f34c6f8b1113"
 
 [[files]]
+file = "defaultconfigs/parcool-server.toml"
+hash = "fb9ee70d3e10f4103a44e2885f40fc4947647c4ca692edb185a3bc2e5393e48e"
+
+[[files]]
 file = "defaultconfigs/smallships-server.toml"
 hash = "0f0f8b63d0d29df5b92ef757d10536546379c3ecfe190992b7cd22d5b7c6de7c"
 
