@@ -13,9 +13,7 @@ lang:ja_jp
 mouseSensitivity:0.165
 onboardAccessibility:false
 soundCategory_music:0.0
-key_key.parcool.crawl:key.keyboard.left.shift:NONE:key.keyboard.left.control
-key_shadow#key.parcool.crawl@0:key.keyboard.left.control:NONE:key.keyboard.left.shift
-key_key.tacz.interact.desc:key.mouse.left:NONE:key.keyboard.left.alt
+key_key.tacz.interact.desc:key.mouse.right:NONE:key.keyboard.left.shift
 key_key.doggytalents.whistle.1:key.keyboard.unknown:NONE
 key_key.doggytalents.whistle.2:key.keyboard.unknown:NONE
 key_key.doggytalents.whistle.3:key.keyboard.unknown:NONE

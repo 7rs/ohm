@@ -29,10 +29,6 @@ file = "config/defaultoptions/extra/config/embeddium-options.json"
 hash = "ca63fa70522103243032ec157af833e9b09363fbdf6ddc96e0fb4ec7340f1ebd"
 
 [[files]]
-file = "config/defaultoptions/extra/config/key_binding_patch-client.toml"
-hash = "44d6dac9fe73949469d2f26295780cea6e53e427a3cb89d989411bc7fac0d3e8"
-
-[[files]]
 file = "config/defaultoptions/extra/config/oculus.properties"
 hash = "3027c2ed9a4242626a36c2e5af9722ad52b11044cc06115590dc0040d0efb26a"
 
@@ -50,11 +46,11 @@ hash = "a6ff9972cc152213e8c0c294117c086fdd906b05c1a15a0b3c044d583d80c686"
 
 [[files]]
 file = "config/defaultoptions/extra/options.txt"
-hash = "c9aa0d161cbb6c0298fe8a3363b38288e15a0100ffd5f846699d14a9979f07ea"
+hash = "553f8e50a417205e6a69454ecb3f9c444ec13162b995e378dc25054091ef8441"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "18bd992b5d36dec5771f0efafc752de18d4100a85e4f72ab00472d462cf99f11"
+hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
