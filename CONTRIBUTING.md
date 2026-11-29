@@ -8,11 +8,13 @@ How to change this repository: branches, pull requests and merging. For building
 | --- | --- | --- | --- |
 | `main` | Released state. Servers install from `main/pack.toml`. | Not allowed (enforced) | Not allowed (enforced) |
 | `dev` | Integration of finished topics. | Allowed technically; by convention only for [documentation](#documentation) and [syncing with `main`](#syncing-dev-with-main) | Not allowed (enforced) |
-| `<prefix>/<name>` | One topic. Short-lived. | Allowed | Deleted after merge |
+| `<prefix>/<name>` | One category of change. Short-lived. | Allowed | Deleted after merge |
 
 Force pushes to `main` and `dev` are blocked.
 
 ### Topic branches
+
+One branch per category (prefix), not one per topic.
 
 | Prefix | Use | Example |
 | --- | --- | --- |
@@ -20,23 +22,28 @@ Force pushes to `main` and `dev` are blocked.
 | `update/` | Update mods, resource packs or shader packs | `update/all-mods` |
 | `config/` | Change settings | `config/shader-defaults` |
 | `ci/` | Change CI only | `ci/export-curseforge` |
-| `feat/` | Anything else that is not documentation and fits none of the above | `feat/server-scripts` |
+| `feat/` | Covers every category above: work that is expected to span several of them (mods, settings, CI, scripts), and anything that fits none of them. It is not documentation | `feat/server-scripts` |
 
 - Name: `<prefix>/<short-kebab-case-name>`.
-- Cut one branch per topic. A topic is what was raised as one item: five mods requested together are one `add/` branch, and the settings they need stay in it.
+- Before you cut a branch, check the open pull requests (`gh pr list`, or the Pull requests tab). If one has the same prefix, add the change to its branch and update the pull request. Cut a new branch only when no open pull request has that prefix.
+- The pull request title and body describe everything the branch holds. The branch name may be narrower than that (for example `config/parcool-skills-unlocked` that also carries other settings): it is a label, not the scope.
+- Do not mix `add/` and `config/`: the settings that a mod added in the same branch needs stay in the `add/` branch, other settings go in `config/`. `update/` and `ci/` stay by themselves.
+- `feat/` covers all of them. When the work is expected to touch several categories, use one `feat/` branch for it instead of one branch per category.
 - Branch from `dev`, never from `main`. This holds for any tool that creates the branch for you (for example a Claude Code cloud session): check the base before the first commit.
-- Do not reuse a branch for a second topic, not even in the same session: cut a new one from `dev`.
+- Do not reuse the branch of a pull request that was merged or closed, not even in the same session: cut a new one from `dev`.
 - A branch name that does not start with one of the prefixes above is not allowed. This holds for names a tool generates, such as `ccr-*` from a Claude Code cloud session. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a pushed `ccr-*` stays on the remote. GitHub does not enforce this: it is a convention.
 - `ci/` carries CI changes and nothing else.
 
 ## Pull requests
 
-1. Open a pull request from the topic branch into `dev`. GitHub proposes `main` as the base: change it to `dev`.
+1. Open a pull request from the topic branch into `dev`. GitHub proposes `main` as the base: change it to `dev`. When you add commits to a branch that already has a pull request, rewrite its title and body to cover them.
 2. Wait for the [Build modpack](.github/workflows/build-mrpack.yml) workflow to pass (`build (modrinth)` and `build (curseforge)`).
-3. Squash merge. One topic is one commit on `dev`.
+3. Squash merge. One pull request is one commit on `dev`.
 4. The topic branch is deleted after the merge (GitHub deletes it automatically).
 
 Checks on a pull request into `dev` are a convention: GitHub does not block the merge.
+
+A change to `mods/`, `resourcepacks/`, `shaderpacks/`, `config/` or `defaultconfigs/` changes the hash in `pack.toml`. Two open pull requests of different prefixes therefore conflict there once the first is merged: merge `origin/dev` into the other branch, take `dev`'s `pack.toml` and run `packwiz refresh`.
 
 ## Releasing
 
