@@ -37,7 +37,7 @@ For a group of mods A, B, C... and `t(x)` the median frame (or tick) time of var
 
 ## Base instances
 
-New Prism instances, Minecraft 1.20.1, Forge 47.4.28. Copy `options.txt` from `config/defaultoptions/options.txt` and delete the `resourcePacks` and `incompatibleResourcePacks` lines (those packs are not in the base), then apply the benchmark keys of [benchmark.md](benchmark.md). Use the pinned file of each mod (`filename` and `url` in `mods/<slug>.pw.toml`).
+New Prism instances, Minecraft 1.20.1, Forge 47.4.28. Copy `options.txt` from `config/defaultoptions/extra/options.txt` and delete the `resourcePacks` and `incompatibleResourcePacks` lines (those packs are not in the base), then apply the benchmark keys of [benchmark.md](benchmark.md). Use the pinned file of each mod (`filename` and `url` in `mods/<slug>.pw.toml`).
 
 | Base | Contents | For |
 | --- | --- | --- |
