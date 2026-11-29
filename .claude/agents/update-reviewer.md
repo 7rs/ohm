@@ -23,7 +23,7 @@ Read `refs/comparisons/index.md` only when the update touches a mod that a compa
 
 Pack-specific checks:
 
-- Resource pack file name changed: the `resourcePacks` key of `config/defaultoptions/options.txt` must hold the new file name. A pack whose `pack_format` is not 15 must also be listed in `incompatibleResourcePacks`.
+- Resource pack file name changed: the `resourcePacks` key of `config/defaultoptions/extra/options.txt` must hold the new file name. A pack whose `pack_format` is not 15 must also be listed in `incompatibleResourcePacks`.
 - Shader pack: `side = "client"` is still set. A pinned pack (`pin = true`) did not change. The new zip still has `dh_*` programs.
 - Mod: the `side` did not change without a reason in the changelog.
 
