@@ -288,6 +288,18 @@ Added 2026-11-24. Only one key is shipped (`defaultconfigs/smallships-server.tom
 - Immersive Vehicles: defaults. Its config files are `mtsconfig.json` and `mtsconfigclient.json` (names read from the jar; the folder was not read). Content packs added on 2026-11-24 by the user's choice: Official Content Pack (OCP) V29 and GT CRAFT 2.1.2. Nothing is shipped for the packs: they hold assets and JSON and have no config of their own. Keys of the `damage` section of `mtsconfig.json` that decide what OCP's bombs, rockets and RPGs do (named on the community pack list): `bulletBlockBreaking`, `bulletExplosions`, `vehicleBlockBreaking`, `vehicleExplosions`, `allowExternalDamage` (key names and descriptions read from the jar; the default values were not read; 24.0.0 notes say `allowExternalDamage` became `true` by default).
 - Create: Steam 'n' Rails, Man of Many Planes: defaults (Man of Many Planes has no config).
 
+### ParCool
+
+File: `defaultconfigs/parcool-server.toml` (type SERVER, so it is per world: `serverconfig/parcool-server.toml`; Forge copies the shipped file into a new world and an existing world keeps its own file, which is edited by hand in `saves/<world>/serverconfig/`; the server's value is the one that counts, and the file name follows Forge's `<modid>-server.toml` rule, because the jar registers the spec without a name).
+
+| Key | Value | Reason |
+| --- | --- | --- |
+| `game.enable_skill_tree` | `false` | Every ParCool action is usable from the start, with nothing to unlock in the skill tree. The config comment in the 4.0.2.0 jar reads "Enable Skilltree, if disabled all actions are available without learning", and `Parkourability.learned` returns `true` when the key is off. Chosen by the user (2026-11-30): in 4.0.x an action costs experience to unlock, and the user did not remember that from earlier versions. No downgrade is needed. Section and key name read from the jar (`ParCoolConfig$Server`). |
+
+- The skill tree is data (`data/parcool/parcool/skilltree/`: `crawl`, `hang`, `runs`) and its screen opens with `key.parcool.open_setting_skilltree`. `enable_skill_tree_ui` stays at its default `true`; what the screen shows while the tree is off was not read.
+- Each action also has a per-action `need_learning` key in the same file (default `true`); it only matters while `enable_skill_tree` is `true`.
+- Not run in the game.
+
 ### Zombie Awareness
 
 Files: `config/zombieawareness/Features.toml`, `General.toml` and `MobLists.toml` (enforced: they change mob behavior). Added 2026-11-24, chosen by the user. All are Forge COMMON configs registered by the mod (`ModLoadingContext.registerConfig`, read from the jar), so Forge fills the keys that are not shipped with their defaults when it loads them (not run).

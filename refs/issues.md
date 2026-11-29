@@ -320,6 +320,10 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
   - Embeddium and Oculus (`MipmapGenerator`, `ModelPart` overwrites, one `SpriteContents.<init>` redirect), Embeddium and FerriteCore (`MultiPartBakedModel.getQuads`): combinations other packs run (inference, no report searched). (`unverified`)
   - AllTheLeaks and ModernFix (`IngredientWithCount`, a CoFH class): CoFH Core is not installed, so the target class is absent (inference). (`unverified`)
 
+## ParCool (config 2026-11-30)
+
+- `defaultconfigs/parcool-server.toml` sets `game.enable_skill_tree = false` so that all actions are available at the start (`refs/settings.md`). Not run in the game. To check in a new world: the actions (wall run, vault, dodge, crawl and the rest) work without unlocking anything. An existing world keeps its own `serverconfig/parcool-server.toml` (`true`) until it is edited. (`unverified`)
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)
