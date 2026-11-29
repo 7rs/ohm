@@ -1,5 +1,8 @@
 [fullscreen]
-mode = "BORDERLESS"
+mode = "FULLSCREEN"
+
+[interface]
+hideJREMI = true
 
 [culling]
 entityDistanceX = 16384

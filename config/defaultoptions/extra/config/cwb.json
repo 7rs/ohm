@@ -1,4 +1,4 @@
 {
-  "fullscreenMode": "BORDERLESS",
+  "fullscreenMode": "EXCLUSIVE",
   "useDelayedFullscreen": false
 }
