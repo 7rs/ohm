@@ -1,2 +1,10 @@
 [general]
 	"Difficulty Increase" = ["0.0-0.1", "1000.0-0.0"]
+
+[attributes]
+	"Max Health Increase" = 17.0
+	"Max Damage Increase" = 9.0
+	"Max Speed" = 0.4
+	"Max Knockback" = 1.0
+	"Max Projectile Damage" = 5.0
+	"Max Explosion Damage" = 4.0

@@ -58,7 +58,7 @@ hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
-hash = "73d05f113f0e58e796440ffb86d04ddcc3bcea44d1cc06299421736f20ee049b"
+hash = "5d44bce88836a2edea1594941b03834564cccd32a58287f39083371f04dab219"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
