@@ -62,7 +62,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 
 - Question: a borderless fullscreen mode. Candidates: Cubes Without Borders (CWB), Fullscreen Tweaks, True Window. The first review missed that installed Chloride has its own borderless mode (`fullscreen.mode`).
 - Result: CWB leads on every axis (30 M downloads, active, 5.0.0). It is opt-in per player.
-- Decision 2026-11-24 (user): CWB in, with `fullscreenMode = BORDERLESS` and `useDelayedFullscreen = false` (shipped as `config/defaultoptions/extra/config/cwb.json`). Chloride stays with `fullscreen.mode = BORDERLESS`. With the delayed start off, vanilla `fullscreen` is already true when Chloride checks it, so the two do not fight. `fullscreen` is not set in `options.txt`.
+- Decision 2026-11-24 (user): CWB in, with `fullscreenMode = BORDERLESS` and `useDelayedFullscreen = false` (shipped as `config/defaultoptions/extra/config/cwb.json`). Chloride stays with `fullscreen.mode = BORDERLESS` (changed on 2026-11-30 at the user's word: CWB `fullscreenMode = EXCLUSIVE`, Chloride `fullscreen.mode = FULLSCREEN`). With the delayed start off, vanilla `fullscreen` is already true when Chloride checks it, so the two do not fight. `fullscreen` is not set in `options.txt`.
 - Open risk: Chloride resets `GLFW_DECORATED`, which may bring the title bar back (`refs/issues.md`). Fallback: remove CWB.
 - Constraints: CWB wraps the same `GLFW.glfwWindowHint` call that ThreatenGL redirects; do not add both without a test. Excluded: Concentration (1.20.6+), Windows Titlebar Delete (declared incompatible), Fullscreeno.
 - Not covered: CurseForge-only borderless mods.

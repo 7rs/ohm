@@ -1,5 +1,12 @@
 [fullscreen]
-mode = "BORDERLESS"
+mode = "FULLSCREEN"
+
+[fpsDisplay]
+mode = "SIMPLE"
+systemDetails = "ALL"
+
+[interface]
+hideJREMI = true
 
 [culling]
 entityDistanceX = 16384

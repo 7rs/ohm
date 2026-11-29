@@ -1,6 +1,7 @@
 {
   "quality": {
     "weather_quality": "FAST",
-    "leaves_quality": "FAST"
+    "leaves_quality": "FAST",
+    "enable_vignette": false
   }
 }
