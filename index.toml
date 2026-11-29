@@ -41,6 +41,14 @@ file = "config/defaultoptions/extra/config/renderscale.json5"
 hash = "6da8f1a38d56f5caf49335536d27e501d1206f9f732df0a1783ed2e220bf9029"
 
 [[files]]
+file = "config/defaultoptions/extra/config/smoothgui.json"
+hash = "bdeaf9c1f13689efec4c46cbe7da4884a7aa528edfdf7fda5c780cd9d45bf594"
+
+[[files]]
+file = "config/defaultoptions/extra/config/travelerstitles-forge-1_20.toml"
+hash = "af818110a7ad021eff539697099c098ff24dbff614c2d0be8e8ae9b9ab06af97"
+
+[[files]]
 file = "config/defaultoptions/extra/config/xaero/minimap/profiles/default.cfg"
 hash = "6aad3650724fb2a0dbfdbb66a1bf84e36a595557efb495252b1e9e65694c9524"
 
@@ -50,7 +58,7 @@ hash = "a6ff9972cc152213e8c0c294117c086fdd906b05c1a15a0b3c044d583d80c686"
 
 [[files]]
 file = "config/defaultoptions/extra/options.txt"
-hash = "2513ef8bf6b4f2178df5b74e973031d8ecab03f171ebe9e34e8f0c172656cd22"
+hash = "133beffa29b1d13a1917f8f9d462867c8fd4ac3d0c3adc883d585ad745a78df6"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -63,6 +71,10 @@ hash = "5d44bce88836a2edea1594941b03834564cccd32a58287f39083371f04dab219"
 [[files]]
 file = "config/modernfix-mixins.properties"
 hash = "44f4a418feecf1b88f752507502653426c282f69460246c06ebbd46279733a1a"
+
+[[files]]
+file = "config/playerrevive.json"
+hash = "717ebd15e597f0457ad6c0effdb694977cd8703fa20ed2e3281e63dde03bab8c"
 
 [[files]]
 file = "config/zombieawareness/Features.toml"
@@ -280,6 +292,11 @@ hash = "f54ff443e8b460c15c32ec45b84d49a62a33a4f652f2eaa613d3bc9c2a67f469"
 metafile = true
 
 [[files]]
+file = "mods/creativecore.pw.toml"
+hash = "5714e3c18aa49a7384f4bf7b36f2fe141abbd3e1ed9919ad551946039a76b958"
+metafile = true
+
+[[files]]
 file = "mods/cubes-without-borders.pw.toml"
 hash = "b09ce6e18e017ece251c3b45ec6c0746a7956dcf3715b1d120c963209d2f625a"
 metafile = true
@@ -460,6 +477,11 @@ hash = "5e9d7c8fe15e7342aee0070e7e6dbf24659fe6d44fdc06c161f39830a98dce50"
 metafile = true
 
 [[files]]
+file = "mods/gravestone-mod.pw.toml"
+hash = "df07d5af0d287b944943b65e0b0990dc21fbbad6fee05b9d698a9f62b906ea9c"
+metafile = true
+
+[[files]]
 file = "mods/gt-craft-ivmts.pw.toml"
 hash = "70736b79a9d025fed7e934fcec692d593655d10c14d5466bb23fa62a152efa27"
 metafile = true
@@ -497,6 +519,11 @@ metafile = true
 [[files]]
 file = "mods/immersive-optimization.pw.toml"
 hash = "16784aa8a627d9d4f5e93f704b2cb21fa37ae17d5e1d1d42b91aa7dd7bc3bd65"
+metafile = true
+
+[[files]]
+file = "mods/immersive-ui.pw.toml"
+hash = "db67b75db18d2ce8bebe92b72f5d5a3f64de4077edfd4439e8f633517c6f53c1"
 metafile = true
 
 [[files]]
@@ -630,6 +657,11 @@ hash = "e54b1457b2c81798fa0e771cdef26b8e897740c4fe37f84c77043945331cf69b"
 metafile = true
 
 [[files]]
+file = "mods/maid-useful-task.pw.toml"
+hash = "f72e56ab34006416b9f9147d4e4bfa5cbb6d49e835671c24d2f1a56315ce8bf6"
+metafile = true
+
+[[files]]
 file = "mods/man-of-many-planes.pw.toml"
 hash = "0b4cf3763061e4bc1f90d933e9d830244be087ab74176f9cda00773767ee9958"
 metafile = true
@@ -710,6 +742,11 @@ hash = "765987a78e5d8c782d0da2de99998b43b5907d6c41347d3804045ad109e4a586"
 metafile = true
 
 [[files]]
+file = "mods/playerrevive.pw.toml"
+hash = "0e4e32a1b974218110ad20c2545e57e748979dbc7b0e4981d474a6386b898c05"
+metafile = true
+
+[[files]]
 file = "mods/punchy-fpa.pw.toml"
 hash = "5729c84a1b9460e19bcffcb0313f4b1a07582998d57e0d3fca4389eceafeb463"
 metafile = true
@@ -745,8 +782,18 @@ hash = "35c4484a3bd6b9055f3f944ed8bdc27fb8c62a385277b9e7f89fd19bccfa4191"
 metafile = true
 
 [[files]]
+file = "mods/seamless-loading-screen.pw.toml"
+hash = "9fa45dfc2bc1e69381308d53a3a2f4ce21c10664424cdc8b84366d448cbc5250"
+metafile = true
+
+[[files]]
 file = "mods/searchables.pw.toml"
 hash = "b8c7497acbf4890b4609b6b20de7affdd3482fc99af975d9ff6b29c075e1d8a7"
+metafile = true
+
+[[files]]
+file = "mods/shatterbyte-lib.pw.toml"
+hash = "9f5ca44365c6b2dc73cf90e7c201a881a60a71060dace6bc963d052941d8204e"
 metafile = true
 
 [[files]]
@@ -772,6 +819,11 @@ metafile = true
 [[files]]
 file = "mods/small-ships.pw.toml"
 hash = "94496c76ed94dd7170681e9fafc4125c7f8405318fbadbbb1a0044e5bec7423d"
+metafile = true
+
+[[files]]
+file = "mods/smooth-gui.pw.toml"
+hash = "4b66259debc2a549d3cea8ee9391c25b39a59c1167890c9f4423cd9ee19b1872"
 metafile = true
 
 [[files]]
@@ -840,6 +892,11 @@ hash = "b8045b5cd3b12a300913a6fc066fb4d7a0c9c9ece468dcf604a5648d4c283d59"
 metafile = true
 
 [[files]]
+file = "mods/travelers-titles.pw.toml"
+hash = "16e2c84951ba32efac8703ccb7b36631b70cb514d402fa8fb4f89031f2a63a58"
+metafile = true
+
+[[files]]
 file = "mods/true-ending.pw.toml"
 hash = "0bc775f6b740e9fa539e8237f49ce5265a15f16725fef1deeab7097ea6571099"
 metafile = true
@@ -895,8 +952,18 @@ hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
 
 [[files]]
+file = "mods/yacl.pw.toml"
+hash = "bc13b12ed04bf3fa09ab96ac05d6e7d4b7789cb4e2ce4cebe84b8e4152243708"
+metafile = true
+
+[[files]]
 file = "mods/yeetus-experimentus.pw.toml"
 hash = "f1ab9504f1664dd80407ea5c44425723a6621e0092051bd23dc5241757bccb17"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "ebbb529997beb463acc010438037dfea60c417c6fe711682727047d2a6caa705"
 metafile = true
 
 [[files]]
@@ -922,6 +989,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/fresh-animations.pw.toml"
 hash = "742f4b07528ec106652d911587cc261a8f1a9d9c1fb1fa378058185a5f2f9ca9"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-maids.pw.toml"
+hash = "de52f40ed50f714bac8543b1903305960cad4570c2c868c10c7b8efe68039a58"
 metafile = true
 
 [[files]]
@@ -952,6 +1024,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/piglin-chan.pw.toml"
 hash = "923a266b46d3b2cce9f2a5abff22d9f3fb5b482fd118be15921268ad839d5cc2"
+metafile = true
+
+[[files]]
+file = "resourcepacks/visual-travelers-titles.pw.toml"
+hash = "6dc2fb07f22e7ab4d62399bf38e7287ae9d00177718b5b21ba6cc17bdcf9d9e7"
 metafile = true
 
 [[files]]

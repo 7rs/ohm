@@ -48,6 +48,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | ParCool! | parcool | modrinth | github.com/alRex-U/ParCool |
 | Touhou Little Maid | touhou-little-maid | modrinth | github.com/TartaricAcid/TouhouLittleMaid |
 | Better Combat | better-combat | modrinth | github.com/ZsoltMolnarrr/BetterCombat |
+| PlayerRevive | playerrevive | modrinth | github.com/CreativeMD/PlayerRevive |
 
 ## Item/Mob
 
@@ -76,6 +77,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Immersive Vehicles - Official Content Pack [OCP] | immersive-vehicles-official-content-pack | modrinth | github.com/DonBruce64/MTSOfficialPack |
 | GT CRAFT [IV/MTS] | gt-craft-ivmts | modrinth | - |
 | Man of Many Planes | man-of-many-planes | modrinth | github.com/Luke100000/Man-of-Many-Planes |
+| Maid Useful Task | maid-useful-task | modrinth | github.com/zxy19/maid_useful_task |
 
 ## Change
 
@@ -101,6 +103,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Essential Mod | essential | modrinth | github.com/SparkUniverse/Essential-Mod |
 | Default Options | default-options | modrinth | github.com/TwelveIterations/DefaultOptions |
 | AttributeFix | attributefix | modrinth | github.com/Darkhax-Minecraft/AttributeFix |
+| GraveStone Mod | gravestone-mod | modrinth | github.com/henkelmax/gravestone |
 
 ## UI Improvement
 
@@ -120,6 +123,10 @@ Installed mods by category. The human-facing version with links and badges is th
 | Catalogue | catalogue | curseforge | github.com/MrCrayfish/Catalogue |
 | All Japanese Translate | jtrans | curseforge | - |
 | Enchantment Descriptions | enchantment-descriptions | modrinth | github.com/Darkhax-Minecraft/Enchantment-Descriptions |
+| Seamless Loading Screen | seamless-loading-screen | modrinth | github.com/Minenash/Seamless-Loading-Screen |
+| Immersive UI | immersive-ui | modrinth | github.com/Octo-Studios/immersive-ui |
+| Smooth Gui | smooth-gui | modrinth | github.com/Ezzenix/SmoothGui |
+| Traveler's Titles | travelers-titles | modrinth | github.com/YUNG-GANG/Travelers-Titles |
 
 ## Graphic
 
@@ -236,6 +243,10 @@ Installed mods by category. The human-facing version with links and badges is th
 | Bookshelf | bookshelf-lib | modrinth | github.com/Darkhax-Minecraft/Bookshelf |
 | Uranus | uranus | modrinth | github.com/IAFEnvoy/Uranus |
 | Jupiter | jupiter | modrinth | github.com/IAFEnvoy/Jupiter |
+| CreativeCore | creativecore | modrinth | github.com/CreativeMD/CreativeCore |
+| OctoLib (ShatterLib) | shatterbyte-lib | modrinth | github.com/Octo-Studios/octo-lib |
+| YUNG's API | yungs-api | modrinth | github.com/YUNG-GANG/YUNGs-API |
+| YetAnotherConfigLib (YACL) | yacl | modrinth | github.com/isXander/YetAnotherConfigLib |
 
 ## Resource Pack
 
@@ -250,6 +261,8 @@ Installed mods by category. The human-facing version with links and badges is th
 | Melody's Cute Girl Villagers | cutegirlvillagers | modrinth | - |
 | Melody's Cute Girl Witches | melodyswitches | modrinth | - |
 | Japanese Language Pack | japanese-language-pack | modrinth | - |
+| Fresh Maids | fresh-maids | modrinth | - |
+| Visual Traveler's Titles | visual-travelers-titles | modrinth | - |
 
 ## Shader Pack
 
