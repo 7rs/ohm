@@ -86,7 +86,13 @@ A mod is never added blindly, without a plan, without evidence, or on a shallow 
 - Run the research with the `mod-researcher` subagent, one per topic (in parallel for unrelated topics). It returns a recommendation only: the discussion, the user's approval and the records stay with the main session.
 - Read `refs/notes.md` and `refs/issues.md` first: they hold known conflicts and mods that must not be added.
 - Discuss the result with the user. Never add a mod without the user's approval: present the comparison and wait for the answer. This also applies when a mod is the only way to fulfil a request.
-- There is no exception. Do this even when the prompt does not ask for it, in the background of the task. The only case that skips it is when it was already done: a comparison in `refs/comparisons/` that covers the candidate (look it up in `refs/comparisons/index.md`).
+- There is no exception beyond the two cases below. Do this even when the prompt does not ask for it, in the background of the task.
+  - It was already done: a comparison in `refs/comparisons/` that covers the candidate (look it up in `refs/comparisons/index.md`).
+  - The user clearly says that no comparison is needed (for example "比較はしなくていい" or "no comparison"). Only a clear statement counts: naming a mod, or asking to add it, does not. The statement covers only the mods named in that message. Skip the comparison and the `mod-researcher` run, and create no folder in `refs/comparisons/`. Investigate integrity and conflicts instead, for every named mod:
+    - Integrity: a Forge build for 1.20.1 (read the loader and `mods.toml` from the jar), every required dependency installed and in range, the side (from the jar), the release type and date of the file, and the default key bindings against the key rule in `refs/notes.md`.
+    - Conflicts: the entries of `refs/notes.md` and `refs/issues.md`, installed mods with the same function (including options they already ship), and the Mixin hard-conflict scan of the new jars against the installed ones (see "hard conflict" in `refs/comparisons/index.md`).
+    - If a check shows a jar that does not load on Forge 1.20.1, a dependency that cannot be satisfied, or a conflict with an installed mod, do not add that mod: report it and wait for the user. The statement lifts the comparison, not these checks.
+    - Then follow "Adding a Mod". Record in `refs/notes.md` that the mod was added without a comparison and what was checked. `refs/comparisons/index.md` stays unchanged: it indexes comparisons only.
 
 ### Adding a Mod
 
