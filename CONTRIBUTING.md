@@ -37,6 +37,7 @@ One branch per category (prefix), not one per topic.
 ## Pull requests
 
 1. Open a pull request from the topic branch into `dev`. GitHub proposes `main` as the base: change it to `dev`. When you add commits to a branch that already has a pull request, rewrite its title and body to cover them.
+   - A Claude Code session opens the pull request itself when its work on the branch is finished, without being asked. If a problem blocks merging (a failed check, a jar that does not load or an unsettled conflict, a decision the user has not made, unfinished work), it opens a draft with the reason at the top of the body, and marks it ready when the problem is gone. A risk that is only recorded in `refs/issues.md` as `unverified` does not block.
 2. Wait for the [Build modpack](.github/workflows/build-mrpack.yml) workflow to pass (`build (modrinth)` and `build (curseforge)`).
 3. Squash merge. One pull request is one commit on `dev`.
 4. The topic branch is deleted after the merge (GitHub deletes it automatically).
