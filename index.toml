@@ -14,7 +14,7 @@ hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
 file = "config/defaultoptions/extra/config/chloride-client.toml"
-hash = "1994f3231003f9fee2bee229aec787b1d0b30ee3912af0fffa9a7ec592766055"
+hash = "4e3edaf6efa7c3febef69f4731f2fd64e7c08f12648b58c52d99dc6644478d2e"
 
 [[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
@@ -27,6 +27,10 @@ hash = "65e923330f111de6700f18876eded783e0d50938be1c58ececd147e1fbfc8984"
 [[files]]
 file = "config/defaultoptions/extra/config/embeddium-options.json"
 hash = "9c73905c44dcc42f2e12e045f13ca9c10dc883f93f0bca532c8972c4fa7936ba"
+
+[[files]]
+file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
+hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
 
 [[files]]
 file = "config/defaultoptions/extra/config/oculus.properties"
@@ -51,6 +55,10 @@ hash = "2513ef8bf6b4f2178df5b74e973031d8ecab03f171ebe9e34e8f0c172656cd22"
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
+
+[[files]]
+file = "config/improvedmobs/common.toml"
+hash = "73d05f113f0e58e796440ffb86d04ddcc3bcea44d1cc06299421736f20ee049b"
 
 [[files]]
 file = "config/modernfix-mixins.properties"

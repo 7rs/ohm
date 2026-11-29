@@ -1,6 +1,10 @@
 [fullscreen]
 mode = "FULLSCREEN"
 
+[fpsDisplay]
+mode = "SIMPLE"
+systemDetails = "ALL"
+
 [interface]
 hideJREMI = true
 

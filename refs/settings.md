@@ -114,6 +114,8 @@ File: `config/defaultoptions/extra/config/chloride-client.toml`
 | --- | --- | --- |
 | `fullscreen.mode` | `FULLSCREEN` | The game starts in exclusive fullscreen. Chosen by the user (2026-11-30); it was `BORDERLESS`. Kept as a pair with Cubes Without Borders' `EXCLUSIVE` (see below). The default is `WINDOWED`. Values: `WINDOWED`, `BORDERLESS`, `FULLSCREEN`. |
 | `interface.hideJREMI` | `true` | The JEI and EMI item list stays hidden until something is typed in the search field (a space shows it). Chosen by the user (2026-11-30). The default is `false` (`ChlorideConfig$InterfaceConfig` in the jar). Chloride's label is "Hide JEI/REI/EMI until Searching"; `hideJREMIHint` (the search hint message) stays at `false`. |
+| `fpsDisplay.mode` | `SIMPLE` | The FPS counter shows the FPS only. The default is `ADVANCED`, which adds the minimum FPS and the 30 second average. Chosen by the user (2026-11-30). Values: `OFF`, `SIMPLE`, `ADVANCED`. |
+| `fpsDisplay.systemDetails` | `ALL` | RAM and GPU usage next to the counter. The default is `OFF`. Chosen by the user (2026-11-30). Values: `OFF`, `ALL`, `GPU_ONLY`, `RAM_ONLY`. Both defaults were read from `ChlorideConfig$FpsDisplayConfig` in the jar. |
 | `culling.entityDistanceX` | `16384` | Squared horizontal distance in blocks (128 blocks). The default `4096` (64 blocks) would cap the vanilla `entityDistanceScaling` above. |
 | `fastBlocks.chests` | `true` | Fast Chests: chests become solid block models without animation. Off by default. |
 | `fastBlocks.beds` | `true` | Fast Beds: beds become solid block models. Off by default. May break modded beds (Chloride's own warning). |
@@ -298,6 +300,18 @@ File: `defaultconfigs/parcool-server.toml` (type SERVER, so it is per world: `se
 - The skill tree is data (`data/parcool/parcool/skilltree/`: `crawl`, `hang`, `runs`) and its screen opens with `key.parcool.open_setting_skilltree`. `enable_skill_tree_ui` stays at its default `true`; what the screen shows while the tree is off was not read.
 - Each action also has a per-action `need_learning` key in the same file (default `true`); it only matters while `enable_skill_tree` is `true`.
 - Not run in the game.
+
+### Improved Mobs
+
+Files: `config/improvedmobs/common.toml` (enforced: it is gameplay) and `config/defaultoptions/extra/config/improvedmobs/client.toml` (a client setting). Both hold one key, and Forge fills the rest with the defaults. Chosen by the user (2026-11-30).
+
+| File | Key | Value | Reason |
+| --- | --- | --- | --- |
+| `common.toml` | `general."Difficulty Increase"` | `["0.0-0.1", "1000.0-0.0"]` | The difficulty rises by 0.1 every 2400 ticks (1.0 per Minecraft day) and stops at 1000. The default is `["0.0-0.1", "250.0-0.0"]`, which stops at 250. |
+| `client.toml` | `gui."Difficulty location"` | `"BOTTOMLEFT"` | The difficulty number is drawn at the bottom left. The default is `TOPLEFT`. Values: `TOPRIGHT`, `TOPLEFT`, `BOTTOMRIGHT`, `BOTTOMLEFT`. `"Gui X"` and `"Gui Y"` (5, 5) stay. |
+
+- The stat multipliers in `[attributes]` have their own caps and reach them at or before 250 (formulas and caps read from the config the mod generated in the author's instance): health 1 + 0.016 x difficulty up to x5 (at 250), damage 1 + 0.008 x difficulty up to x3 (at 250), speed up to +0.1 (at 125), knockback up to +0.5 (at 250), projectile damage up to x2 (at 125), explosion damage up to x1.75 (at 250). So the 1000 cap does not make mobs tougher through those; only the keys without a cap of their own keep growing: the equipment weight (`weight + quality * difficulty`, `equipment.json`) and whatever else is tied to the difficulty number. `"Enchanting Calc"` ends at the row for 250. Raising the stat caps (`Max Health Increase` and the others) is a separate choice that was not made.
+- Improved Mobs (time based) stacks with L2 Hostility (progress based); see `refs/issues.md`. Not run.
 
 ### Zombie Awareness
 
