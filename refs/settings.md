@@ -305,11 +305,7 @@ Files: `config/zombieawareness/Features.toml`, `General.toml` and `MobLists.toml
 
 ### Simple Enemy
 
-File: `config/sem-common.toml` (enforced: a gameplay switch). Simple Enemy registers it as a Forge COMMON config named `sem-common.toml` (read from the jar, `ModConfigs`), so Forge fills the other keys with their defaults (not run).
-
-| Key | Value | Reason |
-| --- | --- | --- |
-| `general_settings.enableVillageGarrison` | `false` | The default `true` spawns a hostile squad of 2 to 4 Russian or American soldiers near each village the first time its villagers load, which would fight Guard Villagers' guards and iron golems in every village. Chosen by the user (2026-11-24). Patrols, faction battles and cave squads near players still run (see `refs/issues.md`). Section and key name read from the jar's `GeneralConfig`. |
+File: none. `config/sem-common.toml` (Simple Enemy registers it as a Forge COMMON config of that name: `ModConfigs` in the jar) is not shipped, so every key is the mod's default. The pack shipped `general_settings.enableVillageGarrison = false` from 2026-11-24, to keep the garrison from fighting Guard Villagers' guards. The user switched the garrison back on (2026-11-30). The default is `true` (`GeneralConfig` in the jar: `define("enableVillageGarrison", true)`), so the file was removed under "write only the keys that differ". An instance created before that keeps its old file (`false`) until it is deleted or edited. Not run.
 
 ### Simple Enemy, Combined Arms, Enhanced Celestials 2, Clanging Howl, Guard Villagers
 
@@ -317,7 +313,7 @@ Added 2026-11-24. Nothing else is shipped; their main features are on by default
 
 - Guard Villagers (common config, read from its `1.20.1` branch source): 6 guards per village at the golem piece (`minecraft:village/common/iron_golem`), `Guards attack all mobs?` `true`, `All mobs attack guards` `false` (only zombies and illagers attack guards), `Mob Blacklist` villager, iron golem, wandering trader, guard, creeper, Alex's Mobs komodo dragon, enderman; witches attack villagers `true`, raid illagers attack animals `true`, guards turn into zombie villagers when zombies kill them `true`, guard arrows can hurt friendlies `true` (with a friendly-fire check), patrols `false`, conversion of nitwits and unemployed villagers without Hero of the Village allowed.
 
-- Simple Enemy: timed events per player, evaluated every 1200 ticks (patrol base chance 0.1 per minute, faction battle 0.08, cave extraction 0.02, each rising after a miss), with a global cooldown between events; difficulty preset, accuracy, burst, drops (gun drop 0.5 inferred) and tactical AI budgets are in its config (read from the jar's config spec). Booleans from its `main` branch source: `enableVillageGarrison = true` (shipped as `false`, above), `ruUnitsFriendly = false`, `usUnitsFriendly = false`.
+- Simple Enemy: timed events per player, evaluated every 1200 ticks (patrol base chance 0.1 per minute, faction battle 0.08, cave extraction 0.02, each rising after a miss), with a global cooldown between events; difficulty preset, accuracy, burst, drops (gun drop 0.5 inferred) and tactical AI budgets are in its config (read from the jar's config spec). Booleans from its `main` branch source: `enableVillageGarrison = true` (the default, not shipped), `ruUnitsFriendly = false`, `usUnitsFriendly = false`.
 - Combined Arms: defaults (its wiki documents the orders).
 - Enhanced Celestials 2: the event data lives in the Default Lunar Events jar (blood moon, super blood moon, blue moon, harvest moon and their super versions, super moon). The Overworld settings: events at least 3 and at most 98 days apart, clear skies required, year length 100 days. Changes would be a data pack (the pack ships none).
 - Clanging Howl: defaults, `TechnoFleshBuff` on (buffs by game time), `MeteorShower` on (every 15 days, 180 s), six of the eight techno-flesh mobs start spawning on day 15 (`-1` disables a mob).
