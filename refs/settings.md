@@ -1,10 +1,12 @@
 # Settings
 
-Settings the pack ships. Nothing here was tested in-game. Where a file lives is set by the Rules in `CLAUDE.md`: `config/defaultoptions/` and `config/defaultoptions/extra/config/` apply only when the target file does not exist, `config/` is enforced.
+Settings the pack ships. Nothing here was tested in-game. Where a file lives is set by the Rules in `CLAUDE.md`: `config/defaultoptions/` and `config/defaultoptions/extra/config/` apply only when the target file does not exist, `config/` is enforced. Chloride and Oculus are in `config/` although they are client settings: they create their files before Default Options runs (next paragraph).
 
 Only keys that differ from the default are written. Everything else stays at the default. Overlapping features were checked and are complementary (see `refs/notes.md`).
 
-Files under `config/defaultoptions/extra/` are copied by Default Options in the same call that creates `options.txt`, at its `PRE_LOAD` stage when `Options.load` starts, which is before mods read their configs. The source of its 1.20.1 branch puts the extra handler at `EARLY_LOAD`, but the installed 18.0.5 does not: the first-launch log of 2026-11-29 has `options.txt` first and the extra files 20 ms later, both before the game read the file. `options.txt` ships as `config/defaultoptions/extra/options.txt`, not as `config/defaultoptions/options.txt`: that handler copies the file line by line and skips every line that starts with `key_` (`DefaultOptionsDefaultHandlers`, `withLinePredicate`), so key lines in it never reached the game; a file of the extra folder is copied as it is.
+Files under `config/defaultoptions/extra/` are copied by Default Options in the same call that creates `options.txt`, at its `PRE_LOAD` stage when `Options.load` starts, which is before most mods read their configs. The source of its 1.20.1 branch puts the extra handler at `EARLY_LOAD`, but the installed 18.0.5 does not: the first-launch log of 2026-11-29 has `options.txt` first and the extra files 20 ms later, both before the game read the file. `options.txt` ships as `config/defaultoptions/extra/options.txt`, not as `config/defaultoptions/options.txt`: that handler copies the file line by line and skips every line that starts with `key_` (`DefaultOptionsDefaultHandlers`, `withLinePredicate`), so key lines in it never reached the game; a file of the extra folder is copied as it is.
+
+The extra files do not reach a mod that creates its config before that point, because Default Options copies a file only when the target does not exist. First launch of a new instance, 2026-11-30 (the author): Default Options logged `Populated` for ten config files and `options.txt` (23:04:47.338 to 23:04:47.362) and for neither `chloride-client.toml` nor `oculus.properties`. Chloride had created its file at 23:04:46.727 and Oculus at 23:04:47.274. Chloride's own file held the mod's defaults (the instance's `chloride-client.toml_backup1` has `mode = "WINDOWED"`, `fpsDisplay.mode = "ADVANCED"`, `hideJREMI = false`, `entityDistanceX = 4096`, `chests = false`), so nothing the pack set for Chloride or Oculus was applied. Both files are therefore shipped in `config/` (the file is in place when the instance is imported). A pack update overwrites a file in `config/`. After you add a client config under `extra/config/`, look for its `Populated` line in the first-launch log. Not run again after the move.
 
 ## Vanilla
 
@@ -108,7 +110,7 @@ Nothing is shipped. Its config is a Forge COMMON config (`config/dhturbo-common.
 
 ### Chloride
 
-File: `config/defaultoptions/extra/config/chloride-client.toml`
+File: `config/chloride-client.toml` (enforced, moved from `config/defaultoptions/extra/config/` on 2026-11-30: Chloride creates its file before Default Options runs, see the top of this file; a pack update overwrites it, so a setting changed in game is reset by the next update). The file holds only the keys below. Chloride's config library (WaterConfig, jarjar'd in the jar) fills the keys a file lacks with the defaults, resets an invalid value to the default of that field and writes the whole file back; the upper bound of a range is inclusive (`IntField.validate` compares with `<=`), so `16384` is valid. Read from the jar, not run.
 
 | Key | Value | Reason |
 | --- | --- | --- |
@@ -187,7 +189,7 @@ File: `config/defaultoptions/extra/config/renderscale.json5`. RenderScale 2.0.0-
 
 ### Oculus
 
-File: `config/defaultoptions/extra/config/oculus.properties`
+File: `config/oculus.properties` (enforced, moved from `config/defaultoptions/extra/config/` on 2026-11-30: Oculus creates its file before Default Options runs, see the top of this file). Oculus writes the player's shader pack and its on/off state into the same file, so a pack update that overwrites it resets the shader pack to none (inferred from how Prism updates the overrides, not run); the player chooses it again.
 
 | Key | Value | Reason |
 | --- | --- | --- |
