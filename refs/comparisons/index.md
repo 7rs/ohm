@@ -34,7 +34,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [igpu-culling](#igpu-culling) | 11-23 | Opticores not recommended | Pending, not added |
 | [opengl-context](#opengl-context) | 11-23 | ThreatenGL not recommended | Pending, not added |
 | [shader-packs](#shader-packs) | 11-23 | Complementary Reimagined, BSL, then Mellow, I Like Vanilla, Solas | Added |
-| [tacz-scope-shaders](#tacz-scope-shaders) | 11-23 | No mod fixes it; TACZ 1.2.0 untested | Pending |
+| [tacz-scope-shaders](#tacz-scope-shaders) | 11-23 | No mod fixes it; TACZ 1.2.0-hotfix installed 2026-12-01, untested | Decided |
 | [entity-model-support](#entity-model-support) | 11-23 | EMF, ETF, EntityModelShaderFix and six packs | Added |
 | [create-flywheel](#create-flywheel) | 11-23 | Create 6.0.8 (brings Flywheel) | Added |
 | [flywheel-shader-compat](#flywheel-shader-compat) | 11-23 | Iris & Oculus Flywheel Compat: never add | Rule stands |
@@ -106,7 +106,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 ### tacz-scope-shaders
 
 - Problem: a TACZ scope with a shader pack and Distant Horizons shows a black band or rendering errors (TACZ issue 662, Oculus issue 797; out-of-memory with separate entity draws, TACZ issue 755, closed).
-- Result: no mod fixes it and no config setting was found. Installed: TACZ 1.1.8-hotfix2, LR Tactical 0.4.3. Closest fix is TACZ 1.2.0 (2026-11-06) and 1.2.0-hotfix, which needs LR Tactical 0.4.4. Whether 1.2.0 clears the band is unknown. It is a content update and an add-on rejected earlier breaks on 1.2.x, so test in a scratch world. Simple Enemy, Combined Arms and Superb Warfare were checked only against 1.1.8-hotfix2 (see mob-difficulty). The user decides.
+- Result: no mod fixes it and no config setting was found. Installed: TACZ 1.1.8-hotfix2, LR Tactical 0.4.3. Closest fix is TACZ 1.2.0 (2026-11-06) and 1.2.0-hotfix, which needs LR Tactical 0.4.4. Whether 1.2.0 clears the band is unknown. It is a content update and an add-on rejected earlier breaks on 1.2.x, so test in a scratch world. Simple Enemy, Combined Arms and Superb Warfare were checked only against 1.1.8-hotfix2 (see mob-difficulty). Decision 2026-12-01 (user): update TACZ to 1.2.0-hotfix, on the branch that was open, as long as it cures the crash. Installed now: TACZ 1.2.0-hotfix and LR Tactical 0.3.0 (pinned: the "Installed" line above predates both; 0.4.4 would break the Knifes pack). Combined Arms, TACZ-Sound Attracts Zombies, LR Tactical and Superb Warfare references to TACZ were re-checked against the new jar (`refs/notes.md`). Nothing run in the game.
 - Rejected: TaCZ:Accel (performance add-on, no claim of a fix), TACZ PIP (1.21.1 only), [TaCZ] Optimization (targets 1.1.8 `BulletHoleParticle`), CGC Compat: Shader (other gun mod), Shader Carry (Fabric, Carry On).
 
 ### entity-model-support
