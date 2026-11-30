@@ -342,6 +342,17 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
 - GraveStone Mod and Curios API: whether the items in Curios slots land in the grave was not read. (`unverified`)
 - Seamless Loading Screen shows nothing the first time a world is joined (no screenshot yet). `config/seamless_loading_screen.json` is written by the mod on first start. (`by design`)
 
+## Sophisticated Backpacks, Sophisticated Core, AmbientSounds, Sound Physics Perfected, Audio Improvements, Presence Footsteps [FORGE] (added 2026-12-01)
+
+- None of the six was run in the game. First launch is the test. Nothing is shipped for them except the unbind of Presence Footsteps' F10 key (`refs/settings.md`). (`unverified`)
+- Sophisticated Backpacks and GraveStone Mod: both may claim the backpack and its contents at death; where the backpack goes (a Curios slot, the chest slot, the grave) was not tested. Curios 5.14.1 ships no player slot data and no installed mod was checked for a `back` slot, so the backpack may sit in the chest armor slot and take the place of a chestplate (inference). (`unverified`)
+- Sophisticated Backpacks buffs the mobs that carry a backpack (effects, health, armor) and gives some mobs one; that is on by default and adds to L2 Hostility and Improved Mobs. The user did not decide on it; the defaults stay. Its tracker has open reports (a server crash after upgrading several backpacks, 2026-11-30, issue 1829; issues 1824, 1811 and 1734), and it is released about every four days. (`unverified`)
+- Sophisticated Backpacks keys: B, C, Alt+Z and Alt+X; Sophisticated Core: middle click, `[` and `]`. B, C, Z and X are letters that other item and ride keys keep (Key Binding Patch fires both on a clash). Alt combinations under Key Binding Patch are untested. (`unverified`)
+- Sound Physics Perfected: the ray cast cost per sound is unmeasured, and the pack has TACZ and Superb Warfare gunfire, Create machines and many mobs. It hooks seven methods of `SoundEngine` and shares `play`, `stop`, `stopAll`, `destroy` and `tick` with AsyncParticles (`WrapMethod` and an inject) and `play` with Botania and Flerovium (plain injects): 0 hard conflicts, but the order was not run. Its tracker has an open freeze report with another mod (issue 176) and closed reports with AmbientSounds (null references, fixed 2025-08-05) and with Create's crushing wheel (sound stopped). Never add Sound Physics Remastered beside it: two reverb systems on one sound engine. (`unverified`)
+- Audio Improvements: open issue 8 says that TACZ gun sounds are muffled (no answer from the author). Its defaults delay thunder and explosion sounds and fade the music for discs and note blocks; its custom music frequency (off) overlaps Vanilla Backport's. (`unverified`)
+- AmbientSounds is a 53 MB jar (client). Whether it and Sound Physics Perfected, which both change the sound engine, work with the pack's other sound code (Superb Warfare, TACZ, Immersive Vehicles) was not run. (`unverified`)
+- Presence Footsteps [FORGE] 1.0.0 is a beta and an unofficial port (Modrinth only, no repository). It has no Mixin. Its settings key (F10) is unbound; the footstep sounds of modded blocks depend on its block map and were not checked. (`unverified`)
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)

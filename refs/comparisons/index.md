@@ -55,8 +55,8 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [difficulty-mods](#difficulty-mods) | 11-25 | L2Hostility, Cold Sweat, Cataclysm, No Mindless Shooting | Scaling added 11-26 (L2Hostility, Improved Mobs); rest pending |
 | [ultra-high-res-screenshot](#ultra-high-res-screenshot) | 11-25 | HiResShot after a scratch-instance test; Forgeshot as fallback | Pending, not added |
 | [debug-keybind](#debug-keybind) | 11-26 | Debug Keybind 5.0.0 pinned (9.1.1 needs BoxLib by hand) | Added 11-27 |
-| [backpacks](#backpacks) | 12-01 | Hold; Sophisticated Backpacks if one is wanted, "neither" is valid | Pending, not added |
-| [audio-enhancement](#audio-enhancement) | 12-01 | AmbientSounds and ExtraSounds Next if wanted; Sound Physics Remastered after a test; Sounds and Audio Improvements skipped | Pending, not added |
+| [backpacks](#backpacks) | 12-01 | Sophisticated Backpacks with Sophisticated Core (the user, 12-01) | Added 12-01 |
+| [audio-enhancement](#audio-enhancement) | 12-01 | AmbientSounds, Sound Physics Perfected, Audio Improvements, Presence Footsteps (the user, 12-01) | Added 12-01 |
 
 ## Rendering and display
 
@@ -255,7 +255,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Result: hold. If a backpack is wanted, Sophisticated Backpacks 3.26.22.2264 with Sophisticated Core 1.5.42.2509 (a second mod): 0 hard conflicts against 176 installed jars, about 45 upgrades against Traveler's about 15, up to 120 slots, no passive buffs. Traveler's Backpack 1.20.1-9.1.59 is one jar with sleeping bags, two tanks, tool slots, about 40 skins and its own Curios `back` slot, but its passive abilities are on by default (bat night vision, dragon regeneration and strength). "Neither" is valid: the pack has no storage mod, so capacity stays scarce. Never both: both open on B and both give mobs backpacks.
 - Others on Forge 1.20.1: Backpacked (CurseForge only, jar not read), L2 Backpack (uses the installed L2 Library, 0.15 M downloads), Packed Up (needs SuperMartijn642's Core Lib), Reliable Backpacks, yyz's Backpack (beta), Modular Backpacks; none recommended (`products.csv`).
 - Constraints (`refs/notes.md`): GraveStone Mod and Traveler's `backpackDeathPlace` (default true) may both claim the backpack; Sophisticated Backpacks buffs mobs that carry one (on by default) beside L2Hostility and Improved Mobs; the keys B, Z, C and X clash with kept keys, which means a rebind only.
-- Decision: pending (user). Nothing run in the game. Files: `refs/comparisons/backpacks/`.
+- Decision 2026-12-01 (user): add Sophisticated Backpacks 3.26.22.2264 with Sophisticated Core 1.5.42.2509; Traveler's Backpack not taken. Mobs that carry backpacks and the passive effects: the user did not decide, defaults kept. Nothing shipped except records; nothing run in the game. Files: `refs/comparisons/backpacks/`.
 
 ### audio-enhancement
 
@@ -263,7 +263,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Result: only ExtraSounds Next 1.5.6 and Sounds 2.2.1 do the same job (UI and interaction sounds, shared hooks, every click would play twice): ExtraSounds Next wins (Sounds is frozen since 2024-11 and needs MRU, all beta). AmbientSounds 6.3.11 (ambience, client, 53 MB, needs CreativeCore, installed) overlaps none of the others. Sound Physics Remastered 1.5.1 (reverb and occlusion, alpha, 1.20.1 code on a branch named `outdated/1.20.1`): test first with TACZ and Superb Warfare gunfire, a Create machine room and a mob crowd; Sound Physics Perfected 1.17.5 is the competitor and was not read. Audio Improvements 2.0.1 (engine tweaks, speed of sound, Doppler, music disc fade): skip unless wanted; open issue 8 says TACZ gun sounds get muffled. AmbientSounds, Sound Physics Remastered and Audio Improvements can run together. 0 hard conflicts for all five against 176 jars.
 - Competitors: MAtmos 7.9 for ambience, Sounds or the Enhanced Audio resource pack for UI and effects, Sound Physics Perfected for reverb, Constant Music or True Adaptive Music for the music part of Audio Improvements. Footsteps: only Presence Footsteps (1.0.0 beta on 1.20.1) turned up.
 - Constraints (`refs/notes.md`): `side = "client"` by hand for ExtraSounds and AmbientSounds (the jars do not declare it); nothing needs a setting switched on; Sound Physics Remastered may create its config before Default Options runs (check the `Populated` line); test Sound Physics Remastered beside Superb Warfare (both patch `Library.init`) and Audio Improvements (both change `Channel.linearAttenuation`).
-- Decision: pending (user). Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
+- Decision 2026-12-01 (user): add AmbientSounds 6.3.11, Sound Physics Perfected 1.17.5 (the competitor, not Remastered; read before adding, `addendum_2026-12-01.md`: 0 hard conflicts), Audio Improvements 2.0.1 and Presence Footsteps [FORGE] 1.0.0 (a beta). Not taken: ExtraSounds Next, Sounds, Sound Physics Remastered. Presence Footsteps' F10 key is unbound in `keybindings.txt`; nothing else shipped. Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
 
 ## Statements in the comparisons that are out of date
 
