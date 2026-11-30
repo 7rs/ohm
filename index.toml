@@ -37,6 +37,10 @@ file = "config/defaultoptions/extra/config/renderscale.json5"
 hash = "6da8f1a38d56f5caf49335536d27e501d1206f9f732df0a1783ed2e220bf9029"
 
 [[files]]
+file = "config/defaultoptions/extra/config/simplytooltips/config.toml"
+hash = "8c5645106049dc59d78900ceb07e4f4dd615d1c956f482e4341c1500da0d6aeb"
+
+[[files]]
 file = "config/defaultoptions/extra/config/smoothgui.json"
 hash = "bdeaf9c1f13689efec4c46cbe7da4884a7aa528edfdf7fda5c780cd9d45bf594"
 

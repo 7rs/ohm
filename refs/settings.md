@@ -237,6 +237,20 @@ Files: `config/defaultoptions/extra/shaderpacks/<zip name>.txt` (client settings
 - Mellow's shadow map has more than an on/off switch: `DYNAMIC_SHADOWS` (the switch, "Performance impact: EXTREME"), `SHADOW_MAP_RESOLUTION` (512, 1024, 2048, 4096, 8192; default 512, "High"), `SHADOW_FILTER` (Off, Simple, PCF, Auto; Auto is Simple at 512 and PCF above), `shadowDistance` (64 to 256; default 96, shipped 128), `ENTITY_SHADOWS`, `BLOCK_ENTITY_SHADOWS`, `GRASS_SHADOWS`, `COLORED_SHADOWS` (Medium), `PIXELATED_SHADOWS`. As shipped (switch on, 512, filter off since 2026-12-01 at the user's word, 128 blocks) it is the lowest resolution spread over a distance wider than the default, with no blur on the edges, so the edges of shadows are jagged (the option's text: the filter blurs the shadows "to make the jagged edges less noticeable"). Colored shadows were already off by default.
 - A file in `extra/` is never overwritten, so a pack update does not reset what a player changed; it also does not apply to an instance that already has the file.
 
+### Simply Tooltips
+
+File: `config/defaultoptions/extra/config/simplytooltips/config.toml` (a client mod that uses Fzzy Config; Default Options runs before it: the log of 2026-12-01 has Default Options at 01:46:04 and "Loaded config simplytooltips:config" at 01:46:08). The mod is in the pack as a dependency of Simply Swords (`refs/notes.md`). Chosen by the user (2026-12-01).
+
+| Key | Value | Reason |
+| --- | --- | --- |
+| `version` | `0` | The tag that the mod writes at the top of its file ("Don't change this"), kept so that the file is not read as unversioned (inferred). |
+| `general.applyTooltipsToVanillaItems` | `true` | The default is `false`: the mod then draws its tooltip only for modded items that have a theme file (Simply Swords, Simply Bows), says its page. With `true` vanilla items get it too. |
+| `general.applyTooltipsToModItems` | `true` | The default is `false`. With `true` every modded item gets the tooltip, not only the ones with a theme file. |
+
+- The other keys stay at their defaults (`enableTooltipRendering`, `scrollableTooltip` and `tooltipTabs` are `true`; layout and animation values).
+- The mod has two keys, `key.simplytooltips.cycle_tab` on G and `key.simplytooltips.capture_gif` on H. The pack leaves them as they are. By its page the H key saves a GIF of the tooltip on screen. Not checked: whether they can clash with TACZ's keys on G (fire select) and H (inspect); they act on a shown tooltip.
+- Not run. How the tooltip looks next to EMI, JEI and Durability Tooltip text was not checked (`refs/issues.md`).
+
 ### Create, Colorwheel
 
 Added 2026-11-23. Nothing is shipped. Create's and Colorwheel's configs are at their defaults (not read).
