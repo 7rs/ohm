@@ -196,8 +196,31 @@ File: `config/oculus.properties` (enforced, moved from `config/defaultoptions/ex
 | `maxShadowRenderDistance` | `0` | Maximum shadow render distance in chunks; `0` is "Disabled" (the slider runs from 0 to 32 and shows "Disabled" at 0: `IrisSodiumOptions` and `IrisVideoSettings` in the jar). Chosen by the user (2026-11-30); it was `16`. The default is 32. The slider is greyed out, and the pack's own value used, while a shader pack sets its own shadow distance (`options.iris.shadowDistance.disabled`); whether the shipped packs do was not read. |
 
 - `shaderPack` and `enableShaders` are not set: no shader pack is selected at first launch (2026-11-23). Players choose one in Options, Video Settings, Shader Packs.
-- Mellow's `DYNAMIC_SHADOWS` (shadow map shadows) is left off, its default. Turning it on is a per-pack option file (`shaderpacks/Mellow v3.5.zip.txt`, name follows the zip), not shipped; its tooltip rates the cost as EXTREME.
-- Complementary Reimagined's default `shadowDistance` of its HIGH profile is 192 blocks (12 chunks). The Max Shadow Distance option above does not limit it while the pack sets its own distance. The pack's default profile and `SHADER_STYLE` (Visual Style) are left at their defaults.
+- Mellow's `DYNAMIC_SHADOWS` (shadow map shadows) is on since 2026-12-01 (next section); its tooltip rates the cost as EXTREME.
+- Complementary Reimagined's default `shadowDistance` is 192 blocks (12 chunks); the pack sets 128 (8 chunks) since 2026-12-01 (next section). The Max Shadow Distance option above does not limit it while the pack sets its own distance. The pack's default profile and `SHADER_STYLE` (Visual Style) are left at their defaults.
+
+### Shader pack options
+
+Files: `config/defaultoptions/extra/shaderpacks/<zip name>.txt` (client settings: copied to `shaderpacks/` at first launch when absent; Oculus writes such a file only after the player changes an option, so the target is absent). The name follows the zip: `BSL_v10.1.zip.txt`, `BSL_v10.1 + Clrwl_1.0.5.zip.txt` (the zip that Colorwheel Patcher 1.0.5 builds at launch, same content), `ComplementaryReimagined_r5.10.zip.txt`, `Mellow v3.5.zip.txt`, `Solas Shader V3.9.zip.txt`. Rename a file when `packwiz update` changes its zip's name. Chosen by the user (2026-12-01); I Like Vanilla was removed the same day. Only keys that differ from the pack's own default are written; defaults and value lists were read from the `#define` and `const` lines and the `en_US.lang` of each zip. Not run in the game.
+
+| Request | BSL 10.1 | Solas 3.9 | Complementary Reimagined r5.10 | Mellow 3.5 |
+| --- | --- | --- | --- | --- |
+| TAA | on, default (`TAA`) | on, default (`TAA`) | off: `TAA_DEFINE=0` (default `-1`, set by detail quality) | off, default (`TAA_MODE` 0) |
+| FXAA | on, default (`FXAA`) | on: `FXAA=true` (default off) | off: `FXAA_DEFINE=-1` (default `1`) | no FXAA option; SMAA is off by default |
+| Waving grass, plants, crops, leaves, vines | on, default (`WAVING_GRASS`, `_CROP`, `_PLANT`, `_TALL_PLANT`, `_LEAF`, `_VINE`) | on, default (`WAVING_PLANTS`, `WAVING_LEAVES`) | off: `WAVING_FOLIAGE=false`, `WAVING_LEAVES=false` | off: `WAVY_PLANTS=false`, `WAVE_LEAVES=false` |
+| Shadow distance | 16 chunks, default (`shadowDistance` 256) | 16 chunks: `shadowDistance=256.0` (default 192.0) | 8 chunks: `shadowDistance=128.0` (default 192.0) | 8 chunks: `shadowDistance=128.0` (default 96.0) |
+| Real-time shadows | not asked | not asked | very low: `SHADOW_QUALITY=0` (default 2) | dynamic shadows on: `DYNAMIC_SHADOWS=true` (default off) |
+| Vignette | off: `VIGNETTE=false` (default on) | the pack has no vignette option | off: `VIGNETTE_R=false` (default on) | off, default (`VIGNETTE_OPACITY` 0.0) |
+| Bloom | on; the pack has no switch, only strength | on, default (`BLOOM`) | on, default (`BLOOM_ENABLED` 1) | on, default (`BLOOM`) |
+| Chromatic aberration | on: `CHROMATIC_ABERRATION=1` (0 to 4, default 0) | on: `CHROMATIC_ABERRATION=true` (strength 1.00) | on: `CHROMA_ABERRATION=1` (0 to 8, default 0) | on: `CHROMATIC_ABERRATION=true` (`CA_STRENGTH` 1.0) |
+| Motion blur | off, default | off, default | off, default (`MOTION_BLUR_EFFECT` -1) | off, default |
+| Water texture | off: `WATER_MODE` 0 ("Default", the pack's own water; 1 to 3 use the vanilla texture) is the default | off, default (`VANILLA_WATER`) | the pack has no such option | off: `WATER_TEXTURE_MODE=2` ("No Texture", default 1 "Tinted") |
+
+- The user asked for the strength of no effect, so chromatic aberration is the lowest "on" value (1 on BSL and Complementary, the default strength on Solas and Mellow). Raise it in the pack's screen.
+- "Water texture off" was read as "no vanilla water texture". BSL's `WATER_MODE` is named "Water Texture Mode"; its default 0 draws BSL's own water. Complementary has only "Water Style" and "Color Mode", Solas a "Vanilla Water Texture" switch (off by default), Mellow a "Water Texture Mode" with a "No Texture" value.
+- Mellow has no FXAA: its only other anti-aliasing is SMAA, off by default, so nothing is written. Solas has no vignette option.
+- The option files that the author's instance wrote on 2026-12-01 (`BSL_v10.1 + Clrwl_1.0.5.zip.txt` and the others) hold test values (TAA and waving off on BSL, `shadowMapResolution=512`): they were not copied.
+- A file in `extra/` is never overwritten, so a pack update does not reset what a player changed; it also does not apply to an instance that already has the file.
 
 ### Create, Colorwheel
 

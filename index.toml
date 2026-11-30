@@ -57,6 +57,26 @@ file = "config/defaultoptions/extra/options.txt"
 hash = "133beffa29b1d13a1917f8f9d462867c8fd4ac3d0c3adc883d585ad745a78df6"
 
 [[files]]
+file = "config/defaultoptions/extra/shaderpacks/BSL_v10.1 + Clrwl_1.0.5.zip.txt"
+hash = "a6e0b6d0be61566e1e987c68b00f21d8b001e83c481b7b334d6ed022938f8399"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/BSL_v10.1.zip.txt"
+hash = "a6e0b6d0be61566e1e987c68b00f21d8b001e83c481b7b334d6ed022938f8399"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/ComplementaryReimagined_r5.10.zip.txt"
+hash = "7597332772077c90f8d32099246104de4e9d815bc4a1629a57143e15e8335a9b"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/Mellow v3.5.zip.txt"
+hash = "6d1825ed48d1b64b230a1b2d12ba225522245def15882f6ffe25f9e0f101df8b"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/Solas Shader V3.9.zip.txt"
+hash = "d3a499a0a7370b41b95494ae7269bb4b67e0e2ea7423c498ab26cc95e4238a9f"
+
+[[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
 
@@ -1039,11 +1059,6 @@ metafile = true
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "5c17de8161b06a10dbd8e59645e7d7edfc583054009b5a787086d5f4fb1a77f1"
-metafile = true
-
-[[files]]
-file = "shaderpacks/i-like-vanilla.pw.toml"
-hash = "48c08db0619a6acef520439c96e96240d4920a07b93d8355678aded35f4417fb"
 metafile = true
 
 [[files]]

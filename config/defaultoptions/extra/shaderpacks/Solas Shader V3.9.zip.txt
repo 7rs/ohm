@@ -1,0 +1,3 @@
+FXAA=true
+shadowDistance=256.0
+CHROMATIC_ABERRATION=true

@@ -271,5 +271,4 @@ Installed mods by category. The human-facing version with links and badges is th
 | BSL Shaders | bsl-shaders | modrinth | - |
 | Complementary Shaders - Reimagined | complementary-reimagined | modrinth | github.com/ComplementaryDevelopment/ComplementaryReimagined |
 | Mellow | mellow | modrinth | codeberg.org/TheCMK/mellow-shader |
-| I Like Vanilla | i-like-vanilla | modrinth | github.com/What42Pizza/I-Like-Vanilla |
 | Solas Shader | solas-shader | modrinth | github.com/Septonious/Solas-Shader |

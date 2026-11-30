@@ -33,7 +33,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [item-rendering](#item-rendering) | 11-23 | Fast Items yes, Fast Item Frames no | Decided |
 | [igpu-culling](#igpu-culling) | 11-23 | Opticores not recommended | Pending, not added |
 | [opengl-context](#opengl-context) | 11-23 | ThreatenGL not recommended | Pending, not added |
-| [shader-packs](#shader-packs) | 11-23 | Complementary Reimagined, BSL, then Mellow, I Like Vanilla, Solas | Added |
+| [shader-packs](#shader-packs) | 11-23 | Complementary Reimagined, BSL, then Mellow, I Like Vanilla (removed 2026-12-01), Solas | Added |
 | [tacz-scope-shaders](#tacz-scope-shaders) | 11-23 | No mod fixes it; TACZ 1.2.0-hotfix installed 2026-12-01, untested | Decided |
 | [entity-model-support](#entity-model-support) | 11-23 | EMF, ETF, EntityModelShaderFix and six packs | Added |
 | [create-flywheel](#create-flywheel) | 11-23 | Create 6.0.8 (brings Flywheel) | Added |
@@ -97,7 +97,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Question: shader packs with shadows, reflections and a water surface on Oculus 1.8.0. 106 packs read, 54 ranked (gate: shadows, reflections and a water surface found in the code, and fit with Oculus 1.8.0).
 - Rules from the user: only packs that support Distant Horizons (zip has `dh_*` programs; DH draws LODs only with such packs; 37 packs were left on that basis, `dh_ranking.md`). Lightness mattered (`lightness.md`).
 - Top five under almost every weighting: Photon, Complementary Reimagined, Complementary Unbound, Solas, BSL. Complementary Reimagined and Unbound are one pack: the two r5.10 zips differ in one line (`SHADER_STYLE`). Add one only. Reimagined's default water has no waves; Unbound or "Reimagined + Waves" gives them.
-- Decision 2026-11-23 (user): Complementary Reimagined r5.10 and BSL added, plus Colorwheel Patcher. BSL is pinned to 10.1 because the patcher lists exactly that version. Mellow, I Like Vanilla and Solas were added the same day. All client-only. No shader pack is selected at first launch.
+- Decision 2026-11-23 (user): Complementary Reimagined r5.10 and BSL added, plus Colorwheel Patcher. BSL is pinned to 10.1 because the patcher lists exactly that version. Mellow, I Like Vanilla and Solas were added the same day; the user removed I Like Vanilla on 2026-12-01. All client-only. No shader pack is selected at first launch. The first-launch options of the four packs are in `refs/settings.md`.
 - Colorwheel: official support counted as a plus, but Colorwheel 1.3.2 crashes when a pack with `shaders/colorwheel.properties` is selected and no Flywheel is installed. That is why Create was added (see create-flywheel).
 - Ranked high but not added (the files give no reason; the user chose): Photon, Bliss, Lumina, Glimmer, Pegasus, Rethinking Voxels, MakeUp. Euphoria Patches is a mod project and was not compared.
 - Same stack, open report: scope rendering with TACZ (see tacz-scope-shaders).
