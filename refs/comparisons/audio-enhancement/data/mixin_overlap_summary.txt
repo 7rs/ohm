@@ -1,0 +1,31 @@
+=== HARD (same method; Redirect, ModifyConstant or Overwrite on either side)
+audioimp-2.0.1 | MinecraftMixin.class | Inject | Minecraft.tick <> AsyncParticles-20.1.4.4+1.20. | Redirect tick
+audioimp-2.0.1 | MusicManagerMixin.class | Redirect | MusicManager.stopPlaying <> VanillaBackport-forge-1.20.1- | Inject stopPlaying
+audioimp-2.0.1 | MusicManagerMixin.class | Redirect | MusicManager.tick <> VanillaBackport-forge-1.20.1- | Inject tick
+audioimp-2.0.1 | SoundEngineMixin.class | Redirect | SoundEngine.play <> AsyncParticles-20.1.4.4+1.20. | WrapMethod play
+audioimp-2.0.1 | SoundEngineMixin.class | Redirect | SoundEngine.play <> Botania-1.20.1-456-FORGE | Inject play
+audioimp-2.0.1 | SoundEngineMixin.class | Redirect | SoundEngine.play <> flerovium-forge-1.20.1-1.2.19 | Inject play
+spr-1.5.1 | LibraryMixin.class | Redirect | Library.init <> superbwarfare-0.8.9.2-mc1.20. | Inject init
+spr-1.5.1 | LibraryMixin.class | Redirect | Library.init <> superbwarfare-0.8.9.2-mc1.20. | Redirect init
+spr-1.5.1 | MinecraftMixin.class | Inject | Minecraft.clearLevel <> Fastquit-3.0.1+1.20.1forge | Redirect clearLevel
+
+=== same-method pairs on sound classes (candidate | kind | target.method | installed mod | kind), counts
+1x audioimp-2.0.1 | Inject | Listener.setListenerPosition | Immersive Vehicles-1.20.1-24. | Inject
+1x audioimp-2.0.1 | Inject | SoundEngine.calculateVolume | Botania-1.20.1-456-FORGE | ModifyArg
+1x audioimp-2.0.1 | Inject | SoundEngine.play | AsyncParticles-20.1.4.4+1.20. | WrapMethod
+1x audioimp-2.0.1 | Inject | SoundEngine.play | flerovium-forge-1.20.1-1.2.19 | Inject
+1x audioimp-2.0.1 | ModifyVariable | SoundEngine.calculateVolume | Botania-1.20.1-456-FORGE | ModifyArg
+1x audioimp-2.0.1 | Redirect | SoundEngine.play | AsyncParticles-20.1.4.4+1.20. | WrapMethod
+1x audioimp-2.0.1 | Redirect | SoundEngine.play | flerovium-forge-1.20.1-1.2.19 | Inject
+1x spr-1.5.1 | Inject | SoundEngine.play | AsyncParticles-20.1.4.4+1.20. | WrapMethod
+1x spr-1.5.1 | Inject | SoundEngine.play | flerovium-forge-1.20.1-1.2.19 | Inject
+1x spr-1.5.1 | Redirect | Library.init | superbwarfare-0.8.9.2-mc1.20. | Inject
+2x audioimp-2.0.1 | Inject | SoundEngine.calculateVolume | Botania-1.20.1-456-FORGE | Inject
+2x audioimp-2.0.1 | Inject | SoundEngine.play | Botania-1.20.1-456-FORGE | Inject
+2x audioimp-2.0.1 | ModifyVariable | SoundEngine.calculateVolume | Botania-1.20.1-456-FORGE | Inject
+2x audioimp-2.0.1 | Redirect | MusicManager.stopPlaying | VanillaBackport-forge-1.20.1- | Inject
+2x audioimp-2.0.1 | Redirect | SoundEngine.play | Botania-1.20.1-456-FORGE | Inject
+2x spr-1.5.1 | Inject | SoundEngine.play | Botania-1.20.1-456-FORGE | Inject
+2x spr-1.5.1 | Redirect | Library.init | superbwarfare-0.8.9.2-mc1.20. | Redirect
+3x audioimp-2.0.1 | Inject | MusicManager.tick | VanillaBackport-forge-1.20.1- | Inject
+6x audioimp-2.0.1 | Redirect | MusicManager.tick | VanillaBackport-forge-1.20.1- | Inject

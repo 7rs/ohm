@@ -78,7 +78,7 @@ hash = "17f32cc72ea8ea44022704dbc7a19c805c32fb84fc73270bf8e9ef316eee18e4"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
+hash = "44b7a1dc0728027b7c7f63f822c5d859a1964f4133b5c1fd73e6c9aede7ec4b7"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -167,6 +167,11 @@ hash = "b9e6e6a4a26ff1421620ea6cd99c0be1caaa66a1277c8cc72d2f64443be1fbcf"
 metafile = true
 
 [[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "d2465361aab788febe2b319413d169a28a7a8de84a7cc1da77e5489884917ea3"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
 metafile = true
@@ -189,6 +194,11 @@ metafile = true
 [[files]]
 file = "mods/attributefix.pw.toml"
 hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
+metafile = true
+
+[[files]]
+file = "mods/audio-improvements.pw.toml"
+hash = "052a1986403337f01bd0e31cf934b239a84a443335d6871d221ab2db7003e816"
 metafile = true
 
 [[files]]
@@ -767,6 +777,11 @@ hash = "0e4e32a1b974218110ad20c2545e57e748979dbc7b0e4981d474a6386b898c05"
 metafile = true
 
 [[files]]
+file = "mods/presence-footsteps-forge.pw.toml"
+hash = "54936963c5dd1d34a4b6539fedd9200e4520ebb1a78d55fd55448b6a99955630"
+metafile = true
+
+[[files]]
 file = "mods/punchy-fpa.pw.toml"
 hash = "5729c84a1b9460e19bcffcb0313f4b1a07582998d57e0d3fca4389eceafeb463"
 metafile = true
@@ -849,6 +864,21 @@ metafile = true
 [[files]]
 file = "mods/solix.pw.toml"
 hash = "f3eebcd5777b4fb0c893b167022ac40ea36288c22d543de47ecfa6e240e4c5df"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "3371f56ba0bf4db16d72a8e1e3ed9e805ef288269d836972bc79ff110899451d"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "4161cb1d17848008c1315f04b44557f41adb1581f8467354805dcb5e21212f10"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-perfected.pw.toml"
+hash = "2589757c9c6cdae74f1a72b13bca5c78203b26eea436145f88bde21ba418c159"
 metafile = true
 
 [[files]]

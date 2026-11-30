@@ -1,0 +1,8 @@
+mod,class,target,kind,method,at_value,at_target
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/ShadowInstanceToChannelMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,<init>,TAIL,
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,play,HEAD,
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,tick,INVOKE,Lnet/minecraft/client/sounds/SoundEngine;tickNonPaused()V
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,ModifyVariable,stop,HEAD,
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,stopAll,HEAD,
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,destroy,HEAD,
+sound_physics_perfected-1.17.5+1.20.1-forge,com/redsmods/sound_physics_perfected/mixin/client/SoundSystemMixin.class,net/minecraft/client/sounds/SoundEngine,Inject,loadLibrary,TAIL,
