@@ -57,10 +57,6 @@ file = "config/defaultoptions/extra/options.txt"
 hash = "133beffa29b1d13a1917f8f9d462867c8fd4ac3d0c3adc883d585ad745a78df6"
 
 [[files]]
-file = "config/defaultoptions/extra/shaderpacks/BSL_v10.1 + Clrwl_1.0.5.zip.txt"
-hash = "d2f74271c592af310bb9c395d8bcb8a08b33116a4db407a54add2d1236d75c3f"
-
-[[files]]
 file = "config/defaultoptions/extra/shaderpacks/BSL_v10.1.zip.txt"
 hash = "d2f74271c592af310bb9c395d8bcb8a08b33116a4db407a54add2d1236d75c3f"
 
