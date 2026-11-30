@@ -1,0 +1,17 @@
+id,product,variant,platform,slug,version,author,tags,catalogue_url,status,exclusion_reason
+C0,No pack,baseline,-,-,-,-,vanilla look; Fresh Animations animates the mobs,-,researched,
+C1,My Monster Girls,1.4.0,modrinth,my-monster-girls,1.4.0,ozzyv_,cursed;entities;vanilla-like;16x;audio,https://modrinth.com/resourcepack/my-monster-girls,researched,
+C2,(Pie's) Female Mobs,1.4,modrinth+curseforge,pies-female-mobs,1.4,P1nu6,entities;vanilla-like;cursed;models;fresh-animations-addon,https://modrinth.com/resourcepack/pies-female-mobs,researched,
+C3,Human Player Mobs,4.8.5,modrinth+curseforge,human-player-mobs,4.8.5,CmdrMCNuggets,entities;16x;vanilla-like;simplistic,https://modrinth.com/resourcepack/human-player-mobs,researched,
+C4,Cute Mob Models: Resource Pack,V.R1.0-1.20-1.20.1,modrinth+curseforge,cute-mob-models-resource-pack,V.R1.0-1.20-1.20.1,Tomanex;emmie_4,entities;simplistic;vanilla-like;16x;models;themed,https://modrinth.com/resourcepack/cute-mob-models-resource-pack,researched,
+C5,Zombie Girls,1.4,modrinth+curseforge,zombiegirls,1.4,Pitonixrex,audio;cursed;vanilla-like,https://modrinth.com/resourcepack/zombiegirls,researched,
+C6,fem-zombies air,1.0a,modrinth,fem-zombies-air,1.0a,redstonae,16x;cursed;entities,https://modrinth.com/resourcepack/fem-zombies-air,researched,
+C7,Et Animus Et Anima: Zombie Edition,1.0,modrinth+curseforge,et-animus-et-anima-zombie-edition,1.0,LorKutters,entities;tweaks;vanilla-like,https://modrinth.com/resourcepack/et-animus-et-anima-zombie-edition,researched,
+C8,Kawaii Cute Mobs (Girls),1.21.1,modrinth+curseforge,kawaii-cute-mobs-girls,1.21.1,RadientPrincess,decoration;64x,https://modrinth.com/resourcepack/kawaii-cute-mobs-girls,researched,
+C9,Creeper Girl,1.3.1,modrinth,creeper-girl,1.3.1,Pitonixrex,cursed;entities;models,https://modrinth.com/resourcepack/creeper-girl,researched,different mob: not a candidate for the zombie job; read for the zombie-family comparison only
+C10,Skeleton Girls,CurseForge only,curseforge,skeleton-grils,2023-05-11,Pitonixrex,one mob,https://www.curseforge.com/minecraft/texture-packs/skeleton-grils,listed not read,CurseForge page blocked (403); zip not read
+C11,Pigirls,CurseForge only,curseforge,pigirls,2023-09-09,Pitonixrex,one mob (piglins),https://www.curseforge.com/minecraft/texture-packs/pigirls,listed not read,CurseForge page blocked (403); zip not read
+C12,Spider Monster Girls / Creeper Monster Girl / Wither Monster Girl,2026-09-08,modrinth,spiders-monster-girls;creeper-monster-girl;wither-monster-girl,-,-,single mob packs,https://modrinth.com/resourcepack/spiders-monster-girls,listed not read,single-mob packs outside the zombie family; zips not read
+C13,(Pie's) Female Creeper / Female Enderman,2026-10,modrinth,pies-female-creeper;pies-female-enderman,-,P1nu6,single mob packs,https://modrinth.com/resourcepack/pies-female-enderman,listed not read,single-mob projects of the same author as C2; zips not read
+C14,CuteAnimeMobs,discontinued,curseforge,cuteanimemobs,2025-04-28,RayWhoTraces,discontinued,https://www.curseforge.com/minecraft/texture-packs/cuteanimemobs,excluded,discontinued by its author (the page title says so)
+C15,Fem Zombies+,3.0a,modrinth,fem-zombies-plus,3.0a,redstonae,16x;cursed;entities;models,https://modrinth.com/resourcepack/fem-zombies-plus,excluded,lists 1.21 and newer only on Modrinth (13037 downloads); no 1.20.1 file

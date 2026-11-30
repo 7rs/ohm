@@ -1,0 +1,16 @@
+assets/minecraft/optifine/cem/drowned.jem
+assets/minecraft/optifine/cem/drowned_outer.jem
+assets/minecraft/optifine/cem/enderman.jem
+assets/minecraft/optifine/cem/husk.jem
+assets/minecraft/optifine/cem/piglin.jem
+assets/minecraft/optifine/cem/piglin_brute.jem
+assets/minecraft/optifine/cem/skeleton.jem
+assets/minecraft/optifine/cem/snow_golem.jem
+assets/minecraft/optifine/cem/stray.jem
+assets/minecraft/optifine/cem/stray_outer.jem
+assets/minecraft/optifine/cem/wither_skeleton.jem
+assets/minecraft/optifine/cem/zombie.jem
+assets/minecraft/textures/entity/enderman/enderman.png
+assets/minecraft/textures/entity/enderman/enderman_eyes.png
+assets/minecraft/textures/entity/piglin/piglin.png
+assets/minecraft/textures/entity/zombie/zombie.png

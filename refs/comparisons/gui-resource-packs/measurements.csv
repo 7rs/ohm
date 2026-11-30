@@ -1,0 +1,28 @@
+id,criterion,value,type,source,source_url
+udr-1,pack_format,15,measured by reading,pack.mcmeta of UD Refined - Lite - 1.20.1.zip,https://cdn.modrinth.com/data/9NXbHzs3/versions/10sdlVtW/UD%20Refined%20-%20Lite%20-%201.20.1.zip
+udr-2,files in zip,1132 (1129 under assets),measured,7z listing,
+udr-3,size bytes,5769714,measured,Modrinth API file size (equals the downloaded file),
+udr-4,vanilla GUI PNGs replaced,49 of 86,measured by reading,zip against minecraft-1.20.1-client.jar,
+udr-5,installed-mod GUI PNGs replaced,create 22/38; entity_features 3/6; all other installed mods 0,measured by reading,zip against the 182 installed jars,
+udr-6,core shaders,rendertype_text.fsh and rendertype_text_intensity.fsh,measured by reading,zip,
+udr-7,lang keys blanked,14 of 16 (container titles and six mount entity names),measured by reading,assets/minecraft/lang/en_us.json,
+udr-8,newest 1.20.1 release,1.9 on 2025-11-04 (Modrinth and CurseForge),measured,Modrinth API and cfwidget,
+udr-9,downloads,309274 total; 27538 tagged 1.20.1; 611089 CurseForge total,measured,Modrinth API and cfwidget,
+udr-10,widgets.png present,yes,measured by reading,zip,
+jui-1,pack_format,9 (supported_formats 1 to 100),measured by reading,pack.mcmeta of JavaUI.zip,https://cdn.modrinth.com/data/NR2rahl9/versions/OE1OYINr/JavaUI.zip
+jui-2,files in zip,35 (33 assets; all under assets/minecraft/textures/gui/sprites),measured by reading,7z listing,
+jui-3,files under textures/gui/sprites in vanilla 1.20.1 client jar,0,measured by reading,minecraft-1.20.1-client.jar,
+jui-4,widgets.png present,no,measured by reading,zip,
+jui-5,shared files with UDR and with the 11 installed resource packs,0,measured by reading,path comparison,
+jui-6,installed jars reading minecraft sprite widgets,0 (Fzzy Config own sprites; Touhou Little Maid Java package),measured by reading,class strings of 182 jars,
+jui-7,downloads,26488,measured,Modrinth API,
+ud-1,newest 1.20.1 release,2.10 on 2026-11-13,measured,Modrinth API and cfwidget,
+ud-2,installed-mod GUI PNGs replaced,jei 46/49; ae2 38/39; sophisticatedcore 7/7; create 22/38; curios 2/2; emi 3/8; waystones 3/4; twilightforest 5/15; iceandfire 7/49; immersive_aircraft 1/4,measured by reading,zip against installed jars,
+ud-3,lang keys blanked,44 of 60,measured by reading,assets/minecraft/lang/en_us.json,
+udr-ud-1,shared paths between UDR and Unique Dark,307 of 1133,measured by reading,path comparison,
+ovl-1,shared paths between UDR and OreUI Recreation / Ore UI as Unintended,41 of 177 / 41 of 95 (both include widgets.png),measured by reading,path comparison,
+ovl-2,shared paths between UDR and installed resource packs,1 (assets/minecraft/lang/ja_jp.json with AzukiV57.zip),measured by reading,path comparison,
+ovl-3,Japanese Language Pack keys that match the blanked UDR keys,0 of 16,measured by reading,AzukiV57.zip assets/minecraft/lang/ja_jp.json,
+cost-1,asset entries in the 11 installed resource packs,7600,measured,7z listing,
+cost-2,jars containing the 0x404040 constant (text colour candidates),20 of 182,measured by reading,class constant pools,data/jars_with_0x404040_constant.tsv
+cost-3,OptiGUI Forge 1.20.1 versions,0,measured,Modrinth API,

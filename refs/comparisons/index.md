@@ -22,7 +22,7 @@ Each topic is `refs/comparisons/<topic>/`.
 | `gh_issues.md`, `gh_raw_*.txt` | Third-party problem reports |
 | `scripts/`, `data/` | Scripts that collected the data and the raw extracts |
 
-Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flywheel-shader-compat`, `mixin-library`, `pack-format-warning`, `tacz-scope-shaders`.
+Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flywheel-shader-compat`, `mixin-library`, `pack-format-warning`, `tacz-scope-shaders`. A comparison made after `mod-researcher` became a three-step task (2026-12-01) holds `comparison.md` and, where the result needs them, `scripts/` and `data/`.
 
 ## Overview
 
@@ -57,6 +57,8 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [debug-keybind](#debug-keybind) | 11-26 | Debug Keybind 5.0.0 pinned (9.1.1 needs BoxLib by hand) | Added 11-27 |
 | [backpacks](#backpacks) | 12-01 | Sophisticated Backpacks with Sophisticated Core (the user, 12-01) | Added 12-01 |
 | [audio-enhancement](#audio-enhancement) | 12-01 | AmbientSounds, Sound Physics Perfected, Audio Improvements, Presence Footsteps (the user, 12-01) | Added 12-01 |
+| [gui-resource-packs](#gui-resource-packs) | 12-01 | JavaUI does nothing on 1.20.1; Unique Dark Refined (Lite) leaves most modded screens light | Not added (the user, 12-01) |
+| [monster-girls-mobs](#monster-girls-mobs) | 12-01 | My Monster Girls: add only if broken Twilight Forest and skull textures and 10 mobs lost from Fresh Animations are accepted | Not added (the user, 12-01) |
 
 ## Rendering and display
 
@@ -264,6 +266,24 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Competitors: MAtmos 7.9 for ambience, Sounds or the Enhanced Audio resource pack for UI and effects, Sound Physics Perfected for reverb, Constant Music or True Adaptive Music for the music part of Audio Improvements. Footsteps: only Presence Footsteps (1.0.0 beta on 1.20.1) turned up.
 - Constraints (`refs/notes.md`): `side = "client"` by hand for ExtraSounds and AmbientSounds (the jars do not declare it); nothing needs a setting switched on; Sound Physics Remastered may create its config before Default Options runs (check the `Populated` line); test Sound Physics Remastered beside Superb Warfare (both patch `Library.init`) and Audio Improvements (both change `Channel.linearAttenuation`).
 - Decision 2026-12-01 (user): add AmbientSounds 6.3.11, Sound Physics Perfected 1.17.5 (the competitor, not Remastered; read before adding, `addendum_2026-12-01.md`: 0 hard conflicts), Audio Improvements 2.0.1 and Presence Footsteps [FORGE] 1.0.0 (a beta). Not taken: ExtraSounds Next, Sounds, Sound Physics Remastered. Presence Footsteps' F10 key is unbound in `keybindings.txt`; nothing else shipped. Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
+
+## Resource packs
+
+### gui-resource-packs
+
+- Question: add and enable Unique Dark Refined and JavaUI at first launch? (the user, 2026-12-01)
+- Result: reject JavaUI, hold Unique Dark Refined. JavaUI 1.0 (2025-01-16, `pack_format` 9) keeps all its textures under `textures/gui/sprites/`, the layout of 1.20.2 and later; 1.20.1 reads `widgets.png` and no installed mod uses the sprites, so the pack changes nothing (read from the zip). The 1.20.1 build of Unique Dark Refined is "UD Refined - Lite - 1.20.1" 1.9 (2025-11-04, 5.8 MB, `pack_format` 15): it replaces 49 of the 86 vanilla GUI textures, and also covers Create and the ETF icons, and leaves Sophisticated Backpacks, AE2, JEI, EMI, Curios, Mekanism, Botania, Iron's Spells, TACZ, Touhou Little Maid, Aether and Better Advancements light, so the interface would be half dark. Its language file blanks the container titles and the names of the horse, donkey, mule, llama and camel, and a core shader turns the `0x404040` label text white (inference: white on light in modded screens; Iris documents that it ignores resource-pack core shaders while a shader pack is on; not tested with Oculus). The full version is Patreon only.
+- Alternatives: Unique Dark Lite 2.10 (same author, 2026-11-13, 1.04 M Modrinth and 5.58 M CurseForge downloads) covers what Refined covers plus AE2 (38 of 39 GUI textures), JEI (46 of 49), Sophisticated Core (7 of 7, the Sophisticated Backpacks library), Curios (2 of 2), Waystones (3 of 4) and EMI (3 of 8); Default Dark Mode (frozen in 2023) with its Expansion (2026.9.1: Mekanism, Botania, TACZ, Aether; `pack_format` 18); "no pack". Two packs that both change `widgets.png` cannot be stacked: the top one wins whole files.
+- Constraints: if one is added later, `side = "client"`, and it sits between `file/Visual Titles 1.3.zip` and `file/AzukiV57.zip` in the `resourcePacks` key of `extra/options.txt`; `incompatibleResourcePacks` stays as it is for a `pack_format` 15 pack. The only shared file with an installed pack is `ja_jp.json` (Japanese Language Pack, which lacks those keys). Nothing was run in the game; legibility with and without a shader pack is untested.
+- Decision 2026-12-01 (user): none of them is added. Files: `refs/comparisons/gui-resource-packs/`.
+
+### monster-girls-mobs
+
+- Question: add and enable My Monster Girls 1.4.0? (the user, 2026-12-01)
+- Result: add only on conditions. The pack (2025-09-18, 3.3 MB, `pack_format` 15, no repository or tracker, 151 k downloads, Modrinth only) replaces zombie, husk, drowned, skeleton, stray, wither skeleton, enderman, piglin, piglin brute, warden and snow golem with 13 `.jem` models, 24 PNGs and 68 mono `.ogg`. It needs only EMF and ETF (installed), not ESF and not Fresh Animations. It must sit directly after `file/Piglin-Chan.zip`, above Fresh Animations (16 shared paths: Fresh Animations loses 10 mobs) and above Piglin-Chan (both ship `piglin.png`, 64x64 against 128x128; Piglin-Chan keeps only the zombified piglin). The textures on the vanilla paths of zombie, skeleton and piglin are 128x128 atlases, so Twilight Forest (Rising Zombie, Loyal Zombie, Lich Minion, skull candles), vanilla skull blocks, Iron's Spells summons and Simply Swords' Caelestis Hollow probably show scrambled textures (inference). Six mobs have emissive `_e` textures that do not glow under Flerovium (issue 56). The content is textures, models and sounds only; the models have a modelled bust and hips, nothing explicit was seen, the Modrinth tag is "cursed".
+- Alternatives: (Pie's) Female Mobs 1.4 (7 mobs, no sounds, needs Respackopts, which needs Connector, not in the pack), Human Player Mobs 4.8.5 (not a drop-in: four packs plus micro packs), Cute Mob Models 1.0 (replaces the Melody packs), Zombie Girls 1.4 (zombie, husk and drowned only), "no pack" (keeps Fresh Animations and Piglin-Chan intact). The CurseForge listing was not found.
+- Constraints: no overlap with Iron Girl, Fresh Maids or the Melody packs, and no sound overlap with any installed pack. Presence Footsteps targets all entities and may mask or double the zombie and husk steps (unresolved).
+- Decision 2026-12-01 (user): not added. Files: `refs/comparisons/monster-girls-mobs/`.
 
 ## Statements in the comparisons that are out of date
 

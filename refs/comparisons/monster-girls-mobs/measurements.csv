@@ -1,0 +1,66 @@
+id,criterion,value,type,source,source_url
+C1,downloads_modrinth_total,151470,measured,Modrinth API project,https://api.modrinth.com/v2/project/my-monster-girls
+C1,downloads_1.4.0,56606,measured,Modrinth API versions,https://api.modrinth.com/v2/project/my-monster-girls/version
+C1,downloads_1.0.0 (1.21 only),65398,measured,Modrinth API versions,https://api.modrinth.com/v2/project/my-monster-girls/version
+C1,followers,461,measured,Modrinth API project,https://api.modrinth.com/v2/project/my-monster-girls
+C1,last_release,2025-09-18,measured,Modrinth API versions,https://api.modrinth.com/v2/project/my-monster-girls/version
+C1,days_since_last_release_on_2026-12-01,439,measured,calculated,-
+C1,published,2025-03-28,measured,Modrinth API project,https://api.modrinth.com/v2/project/my-monster-girls
+C1,versions_for_1.20.1,5 (1.1.0 1.1.1 1.2.0 1.3.0 1.4.0),measured,Modrinth API versions,https://api.modrinth.com/v2/project/my-monster-girls/version
+C1,file_size_bytes,3301122,measured,zip,https://cdn.modrinth.com/data/rt3HXdnx/versions/OHcyaMHu/MyMonsterGirls.zip
+C1,sha1,b5933995aadaeac696d82e149240f34fb35f8198,measured,sha1sum of the download = Modrinth hash,-
+C1,files_in_zip,108,measured,unzip listing,data/mmg_1.4.0_file_list.tsv
+C1,jem_models,13,measured,zip,data/mmg_jem_summary.md
+C1,png_textures,24 (+pack.png),measured,zip,data/mmg_1.4.0_file_list.tsv
+C1,ogg_sounds,68,measured,zip,data/mmg_sound_events.md
+C1,ogg_channels,68 of 68 mono,measured by reading,Vorbis identification header,-
+C1,pack_format,15 (no supported_formats; no overlays),measured by reading,pack.mcmeta,-
+C1,dependencies_listed_on_platform,none,measured,Modrinth API versions,-
+C1,requires,EMF + ETF (13 jem models); not ESF; not Fresh Animations,measured by reading,zip contents,-
+C1,cubes_per_model,zombie 56; skeleton 64; enderman 68; drowned 69; warden 98; piglin 59; husk 53; stray 64; wither_skeleton 60; snow_golem 32,measured by reading,jem files,data/mmg_jem_summary.md
+C1,fresh_animations_cubes_for_same_mobs,7 to 18 cubes and 45 to 92 animation expressions per mob,measured by reading,FA jem and jpm,-
+C1,animation_blocks_in_jem,1 per model (2 for warden and snow golem); zombie and snow golem read,measured by reading,jem files,-
+C1,emissive_textures,6 mobs (zombie drowned enderman piglin brute stray),measured by reading,*_e.png,data/mmg_1.4.0_file_list.tsv
+C1,shared_paths_with_fresh_animations,16 (12 jem + 4 textures),measured by reading,path comparison,data/overlap_mmg_vs_fresh-animations.txt
+C1,shared_paths_with_piglin_chan,1 (textures/entity/piglin/piglin.png),measured by reading,path comparison,data/overlap_mmg_vs_piglin-chan.txt
+C1,shared_paths_with_other_installed_packs,0 except identical emissive.properties,measured by reading,path comparison,-
+C1,shared_sound_paths_with_installed_packs,0,measured by reading,path comparison,-
+C1,texture_size_on_shared_vanilla_paths,128x128 (zombie piglin enderman enderman_eyes skeleton) vs 64x64 or 64x32 in FA and Piglin-Chan,measured by reading,PNG headers,-
+C1,vanilla_skull_textures_1.20.1,skeleton/skeleton.png zombie/zombie.png piglin/piglin.png (also wither_skeleton),measured by reading,SkullBlockRenderer bytecode,-
+C1,twilight_forest_uses_vanilla_zombie_png,3 renderers (Rising Zombie Loyal Zombie Lich Minion),measured by reading,TFClientSetup bytecode,-
+C1,presence_footsteps_default_selector,ALL,measured by reading,PFConfig bytecode,-
+C1,flerovium_issue_56,open (updated 2026-02-27; 1 comment),measured,GitHub API,https://api.github.com/repos/MoePus/Flerovium/issues/56
+C1,curseforge_listing,not found,measured,curse.tools proxy search returned 0; website 403,-
+C2,downloads_modrinth_total,1891,measured,Modrinth API,https://api.modrinth.com/v2/project/pies-female-mobs
+C2,downloads_curseforge,5278,measured,curse.tools proxy,-
+C2,last_release,2026-11-26,measured,Modrinth API,-
+C2,requires,EMF ETF Respackopts (needs Sinytra Connector on Forge),claimed,project page,-
+C2,mobs,allay creeper skeleton wither_skeleton enderman zombie snow_golem,measured by reading,zip,-
+C2,sounds,0,measured by reading,zip,-
+C2,pack_format,15,measured by reading,pack.mcmeta,-
+C3,downloads_modrinth_total,96169,measured,Modrinth API,https://api.modrinth.com/v2/project/human-player-mobs
+C3,downloads_curseforge,515327 (modified 2026-09-19),measured,curse.tools proxy,-
+C3,last_release,2026-11-28 (4.8.5),measured,Modrinth API,-
+C3,files_and_size,2180 files; 7919264 bytes,measured,zip,-
+C3,shared_paths_with_fresh_animations,17 base-level paths,measured by reading,path comparison,-
+C3,requires,OptiFine or EMF+ETF+NoPackCompatCheck; 4-pack set with micro-packs for 1.20.1 (Mediafire),claimed,project page,-
+C4,downloads_modrinth_total,50064,measured,Modrinth API,https://api.modrinth.com/v2/project/cute-mob-models-resource-pack
+C4,downloads_curseforge,826157,measured,curse.tools proxy,-
+C4,last_release,2025-12-17 (project updated 2026-10-09),measured,Modrinth API,-
+C4,files_in_zip,1118; 4 ogg; pack_format 15,measured by reading,zip,-
+C4,shared_paths_with_installed_packs,Fresh Animations 191; Melody's Villagers 67; Illagers 43; Iron Girl 6; Witches 5; Traders 5; Piglin-Chan 3; MMG 19,measured by reading,path comparison,-
+C5,downloads_modrinth_total,34144,measured,Modrinth API,https://api.modrinth.com/v2/project/zombiegirls
+C5,downloads_curseforge,115530 (modified 2023-07-15),measured,curse.tools proxy,-
+C5,last_release,2024-04-13 (1.4),measured,Modrinth API,-
+C5,mobs_and_sounds,zombie husk drowned; 53 ogg; pack_format 15,measured by reading,zip,-
+C5,shared_paths_with_mmg,58,measured by reading,path comparison,-
+C6,downloads_modrinth_total,3405,measured,Modrinth API,https://api.modrinth.com/v2/project/fem-zombies-air
+C6,last_release,2025-11-24,measured,Modrinth API,-
+C6,requires,EMF + ETF (required on Modrinth); pack_format 3,measured,Modrinth API and zip,-
+C7,downloads_modrinth_total,284,measured,Modrinth API,https://api.modrinth.com/v2/project/et-animus-et-anima-zombie-edition
+C7,last_release,2026-05-22,measured,Modrinth API,-
+C7,pack_format,84 (listed formats 9 to 84),measured by reading,pack.mcmeta,-
+C8,downloads_modrinth_total,5807,measured,Modrinth API,https://api.modrinth.com/v2/project/kawaii-cute-mobs-girls
+C8,pack_format,22; textures only; no zombie,measured by reading,zip,-
+C9,downloads_modrinth_total,61656,measured,Modrinth API,https://api.modrinth.com/v2/project/creeper-girl
+C9,last_release,2026-01-15,measured,Modrinth API,-
