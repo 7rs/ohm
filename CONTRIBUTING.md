@@ -71,7 +71,7 @@ This and [documentation](#documentation) are the only direct pushes to `dev`. A 
 
 ## Documentation
 
-A change that touches only `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `docs/` or `refs/` is pushed to `dev` directly, without a topic branch. A change to `CLAUDE.md` alone is one of these.
+A change that touches only `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `.claude/` (the subagents), `docs/` or `refs/` is pushed to `dev` directly, without a topic branch. A change to `CLAUDE.md` alone is one of these.
 
 If a Claude Code cloud session starts on a `ccr-*` branch, do not rename it for such a change: switch to `dev`, bring it up to date with `origin/dev`, then commit and push `dev`.
 
