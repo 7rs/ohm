@@ -33,8 +33,8 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [item-rendering](#item-rendering) | 11-23 | Fast Items yes, Fast Item Frames no | Decided |
 | [igpu-culling](#igpu-culling) | 11-23 | Opticores not recommended | Pending, not added |
 | [opengl-context](#opengl-context) | 11-23 | ThreatenGL not recommended | Pending, not added |
-| [shader-packs](#shader-packs) | 11-23 | Complementary Reimagined, BSL, then Mellow, I Like Vanilla, Solas | Added |
-| [tacz-scope-shaders](#tacz-scope-shaders) | 11-23 | No mod fixes it; TACZ 1.2.0 untested | Pending |
+| [shader-packs](#shader-packs) | 11-23 | Complementary Reimagined, BSL, then Mellow, I Like Vanilla (removed 2026-12-01), Solas | Added |
+| [tacz-scope-shaders](#tacz-scope-shaders) | 11-23 | No mod fixes it; TACZ 1.2.0-hotfix installed 2026-12-01, untested | Decided |
 | [entity-model-support](#entity-model-support) | 11-23 | EMF, ETF, EntityModelShaderFix and six packs | Added |
 | [create-flywheel](#create-flywheel) | 11-23 | Create 6.0.8 (brings Flywheel) | Added |
 | [flywheel-shader-compat](#flywheel-shader-compat) | 11-23 | Iris & Oculus Flywheel Compat: never add | Rule stands |
@@ -55,8 +55,8 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [difficulty-mods](#difficulty-mods) | 11-25 | L2Hostility, Cold Sweat, Cataclysm, No Mindless Shooting | Scaling added 11-26 (L2Hostility, Improved Mobs); rest pending |
 | [ultra-high-res-screenshot](#ultra-high-res-screenshot) | 11-25 | HiResShot after a scratch-instance test; Forgeshot as fallback | Pending, not added |
 | [debug-keybind](#debug-keybind) | 11-26 | Debug Keybind 5.0.0 pinned (9.1.1 needs BoxLib by hand) | Added 11-27 |
-| [backpacks](#backpacks) | 12-01 | Hold; Sophisticated Backpacks if one is wanted, "neither" is valid | Pending, not added |
-| [audio-enhancement](#audio-enhancement) | 12-01 | AmbientSounds and ExtraSounds Next if wanted; Sound Physics Remastered after a test; Sounds and Audio Improvements skipped | Pending, not added |
+| [backpacks](#backpacks) | 12-01 | Sophisticated Backpacks with Sophisticated Core (the user, 12-01) | Added 12-01 |
+| [audio-enhancement](#audio-enhancement) | 12-01 | AmbientSounds, Sound Physics Perfected, Audio Improvements, Presence Footsteps (the user, 12-01) | Added 12-01 |
 
 ## Rendering and display
 
@@ -99,7 +99,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Question: shader packs with shadows, reflections and a water surface on Oculus 1.8.0. 106 packs read, 54 ranked (gate: shadows, reflections and a water surface found in the code, and fit with Oculus 1.8.0).
 - Rules from the user: only packs that support Distant Horizons (zip has `dh_*` programs; DH draws LODs only with such packs; 37 packs were left on that basis, `dh_ranking.md`). Lightness mattered (`lightness.md`).
 - Top five under almost every weighting: Photon, Complementary Reimagined, Complementary Unbound, Solas, BSL. Complementary Reimagined and Unbound are one pack: the two r5.10 zips differ in one line (`SHADER_STYLE`). Add one only. Reimagined's default water has no waves; Unbound or "Reimagined + Waves" gives them.
-- Decision 2026-11-23 (user): Complementary Reimagined r5.10 and BSL added, plus Colorwheel Patcher. BSL is pinned to 10.1 because the patcher lists exactly that version. Mellow, I Like Vanilla and Solas were added the same day. All client-only. No shader pack is selected at first launch.
+- Decision 2026-11-23 (user): Complementary Reimagined r5.10 and BSL added, plus Colorwheel Patcher. BSL is pinned to 10.1 because the patcher lists exactly that version. Mellow, I Like Vanilla and Solas were added the same day; the user removed I Like Vanilla on 2026-12-01. All client-only. No shader pack is selected at first launch. The first-launch options of the four packs are in `refs/settings.md`.
 - Colorwheel: official support counted as a plus, but Colorwheel 1.3.2 crashes when a pack with `shaders/colorwheel.properties` is selected and no Flywheel is installed. That is why Create was added (see create-flywheel).
 - Ranked high but not added (the files give no reason; the user chose): Photon, Bliss, Lumina, Glimmer, Pegasus, Rethinking Voxels, MakeUp. Euphoria Patches is a mod project and was not compared.
 - Same stack, open report: scope rendering with TACZ (see tacz-scope-shaders).
@@ -108,7 +108,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 ### tacz-scope-shaders
 
 - Problem: a TACZ scope with a shader pack and Distant Horizons shows a black band or rendering errors (TACZ issue 662, Oculus issue 797; out-of-memory with separate entity draws, TACZ issue 755, closed).
-- Result: no mod fixes it and no config setting was found. Installed: TACZ 1.1.8-hotfix2, LR Tactical 0.4.3. Closest fix is TACZ 1.2.0 (2026-11-06) and 1.2.0-hotfix, which needs LR Tactical 0.4.4. Whether 1.2.0 clears the band is unknown. It is a content update and an add-on rejected earlier breaks on 1.2.x, so test in a scratch world. Simple Enemy, Combined Arms and Superb Warfare were checked only against 1.1.8-hotfix2 (see mob-difficulty). The user decides.
+- Result: no mod fixes it and no config setting was found. Installed: TACZ 1.1.8-hotfix2, LR Tactical 0.4.3. Closest fix is TACZ 1.2.0 (2026-11-06) and 1.2.0-hotfix, which needs LR Tactical 0.4.4. Whether 1.2.0 clears the band is unknown. It is a content update and an add-on rejected earlier breaks on 1.2.x, so test in a scratch world. Simple Enemy, Combined Arms and Superb Warfare were checked only against 1.1.8-hotfix2 (see mob-difficulty). Decision 2026-12-01 (user): update TACZ to 1.2.0-hotfix, on the branch that was open, as long as it cures the crash. Installed now: TACZ 1.2.0-hotfix and LR Tactical 0.3.0 (pinned: the "Installed" line above predates both; 0.4.4 would break the Knifes pack). Combined Arms, TACZ-Sound Attracts Zombies, LR Tactical and Superb Warfare references to TACZ were re-checked against the new jar (`refs/notes.md`). Nothing run in the game.
 - Rejected: TaCZ:Accel (performance add-on, no claim of a fix), TACZ PIP (1.21.1 only), [TaCZ] Optimization (targets 1.1.8 `BulletHoleParticle`), CGC Compat: Shader (other gun mod), Shader Carry (Fabric, Carry On).
 
 ### entity-model-support
@@ -255,7 +255,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Result: hold. If a backpack is wanted, Sophisticated Backpacks 3.26.22.2264 with Sophisticated Core 1.5.42.2509 (a second mod): 0 hard conflicts against 176 installed jars, about 45 upgrades against Traveler's about 15, up to 120 slots, no passive buffs. Traveler's Backpack 1.20.1-9.1.59 is one jar with sleeping bags, two tanks, tool slots, about 40 skins and its own Curios `back` slot, but its passive abilities are on by default (bat night vision, dragon regeneration and strength). "Neither" is valid: the pack has no storage mod, so capacity stays scarce. Never both: both open on B and both give mobs backpacks.
 - Others on Forge 1.20.1: Backpacked (CurseForge only, jar not read), L2 Backpack (uses the installed L2 Library, 0.15 M downloads), Packed Up (needs SuperMartijn642's Core Lib), Reliable Backpacks, yyz's Backpack (beta), Modular Backpacks; none recommended (`products.csv`).
 - Constraints (`refs/notes.md`): GraveStone Mod and Traveler's `backpackDeathPlace` (default true) may both claim the backpack; Sophisticated Backpacks buffs mobs that carry one (on by default) beside L2Hostility and Improved Mobs; the keys B, Z, C and X clash with kept keys, which means a rebind only.
-- Decision: pending (user). Nothing run in the game. Files: `refs/comparisons/backpacks/`.
+- Decision 2026-12-01 (user): add Sophisticated Backpacks 3.26.22.2264 with Sophisticated Core 1.5.42.2509; Traveler's Backpack not taken. Mobs that carry backpacks and the passive effects: the user did not decide, defaults kept. Nothing shipped except records; nothing run in the game. Files: `refs/comparisons/backpacks/`.
 
 ### audio-enhancement
 
@@ -263,7 +263,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Result: only ExtraSounds Next 1.5.6 and Sounds 2.2.1 do the same job (UI and interaction sounds, shared hooks, every click would play twice): ExtraSounds Next wins (Sounds is frozen since 2024-11 and needs MRU, all beta). AmbientSounds 6.3.11 (ambience, client, 53 MB, needs CreativeCore, installed) overlaps none of the others. Sound Physics Remastered 1.5.1 (reverb and occlusion, alpha, 1.20.1 code on a branch named `outdated/1.20.1`): test first with TACZ and Superb Warfare gunfire, a Create machine room and a mob crowd; Sound Physics Perfected 1.17.5 is the competitor and was not read. Audio Improvements 2.0.1 (engine tweaks, speed of sound, Doppler, music disc fade): skip unless wanted; open issue 8 says TACZ gun sounds get muffled. AmbientSounds, Sound Physics Remastered and Audio Improvements can run together. 0 hard conflicts for all five against 176 jars.
 - Competitors: MAtmos 7.9 for ambience, Sounds or the Enhanced Audio resource pack for UI and effects, Sound Physics Perfected for reverb, Constant Music or True Adaptive Music for the music part of Audio Improvements. Footsteps: only Presence Footsteps (1.0.0 beta on 1.20.1) turned up.
 - Constraints (`refs/notes.md`): `side = "client"` by hand for ExtraSounds and AmbientSounds (the jars do not declare it); nothing needs a setting switched on; Sound Physics Remastered may create its config before Default Options runs (check the `Populated` line); test Sound Physics Remastered beside Superb Warfare (both patch `Library.init`) and Audio Improvements (both change `Channel.linearAttenuation`).
-- Decision: pending (user). Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
+- Decision 2026-12-01 (user): add AmbientSounds 6.3.11, Sound Physics Perfected 1.17.5 (the competitor, not Remastered; read before adding, `addendum_2026-12-01.md`: 0 hard conflicts), Audio Improvements 2.0.1 and Presence Footsteps [FORGE] 1.0.0 (a beta). Not taken: ExtraSounds Next, Sounds, Sound Physics Remastered. Presence Footsteps' F10 key is unbound in `keybindings.txt`; nothing else shipped. Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
 
 ## Statements in the comparisons that are out of date
 

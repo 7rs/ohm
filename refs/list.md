@@ -59,6 +59,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Simply Swords | simply-swords | modrinth | github.com/Sweenus/SimplySwords |
 | Doggy Talents Next | doggy-talents-next | modrinth | github.com/DashieDev/DoggyTalentsNext |
 | Spartan Shields | spartan-shields | modrinth | github.com/ObliviousSpartan/SpartanShields |
+| Sophisticated Backpacks | sophisticated-backpacks | modrinth | github.com/P3pp3rF1y/SophisticatedBackpacks |
 
 ## Addon/Plugin
 
@@ -87,6 +88,10 @@ Installed mods by category. The human-facing version with links and badges is th
 | Bedrockoid | bedrockoid | modrinth | github.com/SashaKYotoz/Bedrockoid |
 | Almost Unified | almostunified | modrinth | github.com/AlmostReliable/almostunified |
 | Almost Unify Everything | almost-unify-everything | modrinth | git.karmakrafts.dev/kk/mc-projects/almost-unify-everything |
+| AmbientSounds | ambientsounds | modrinth | github.com/CreativeMD/AmbientSounds |
+| Sound Physics Perfected | sound-physics-perfected | modrinth | github.com/FalseMSP/SoundPhysicsPerfected |
+| Audio Improvements | audio-improvements | modrinth | github.com/NamelessJu/MC-Audio-Improvements-Mod |
+| Presence Footsteps [FORGE] | presence-footsteps-forge | modrinth | - |
 
 ## QoL
 
@@ -247,6 +252,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | OctoLib (ShatterLib) | shatterbyte-lib | modrinth | github.com/Octo-Studios/octo-lib |
 | YUNG's API | yungs-api | modrinth | github.com/YUNG-GANG/YUNGs-API |
 | YetAnotherConfigLib (YACL) | yacl | modrinth | github.com/isXander/YetAnotherConfigLib |
+| Sophisticated Core | sophisticated-core | modrinth | github.com/P3pp3rF1y/SophisticatedCore |
 
 ## Resource Pack
 
@@ -271,5 +277,4 @@ Installed mods by category. The human-facing version with links and badges is th
 | BSL Shaders | bsl-shaders | modrinth | - |
 | Complementary Shaders - Reimagined | complementary-reimagined | modrinth | github.com/ComplementaryDevelopment/ComplementaryReimagined |
 | Mellow | mellow | modrinth | codeberg.org/TheCMK/mellow-shader |
-| I Like Vanilla | i-like-vanilla | modrinth | github.com/What42Pizza/I-Like-Vanilla |
 | Solas Shader | solas-shader | modrinth | github.com/Septonious/Solas-Shader |

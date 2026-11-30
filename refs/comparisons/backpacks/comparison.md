@@ -1,6 +1,6 @@
 # Backpacks: Traveler's Backpack, Sophisticated Backpacks, or neither
 
-Decision: pending (user).
+Decision 2026-12-01 (user): Sophisticated Backpacks with Sophisticated Core added; Traveler's Backpack not taken.
 
 Research date: 2026-12-01. Nothing was run in the game. Result is provisional: one discovery round on Modrinth plus CurseForge lookups by name (see Coverage). Evidence labels: Measured (counts, dates, hashes, API data), Measured by reading (jar contents, mixin targets, config source, key codes), Claimed (author text), inference (reasoned, not checked).
 

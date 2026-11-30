@@ -1,6 +1,6 @@
 # Audio enhancement mods (Forge 1.20.1)
 
-Decision: pending (user).
+Decision 2026-12-01 (user): AmbientSounds, Sound Physics Perfected, Audio Improvements and Presence Footsteps [FORGE] added (see `addendum_2026-12-01.md`); ExtraSounds Next, Sounds and Sound Physics Remastered not taken.
 
 Research date: 2026-12-01. Nothing was run in the game. Result is provisional: one discovery round on Modrinth only (see `coverage_report.md`). The user has not approved anything; nothing was added, removed or updated.
 

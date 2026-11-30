@@ -9,12 +9,12 @@ file = "config/bedrockoid-config.toml"
 hash = "f7491e0f61b0a687aacaa8ae7df0221083e21b274463db11d7f5b426463b59b0"
 
 [[files]]
-file = "config/defaultoptions/extra/config/DistantHorizons.toml"
-hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
+file = "config/chloride-client.toml"
+hash = "4e3edaf6efa7c3febef69f4731f2fd64e7c08f12648b58c52d99dc6644478d2e"
 
 [[files]]
-file = "config/defaultoptions/extra/config/chloride-client.toml"
-hash = "4e3edaf6efa7c3febef69f4731f2fd64e7c08f12648b58c52d99dc6644478d2e"
+file = "config/defaultoptions/extra/config/DistantHorizons.toml"
+hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
@@ -33,12 +33,12 @@ file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
 hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
 
 [[files]]
-file = "config/defaultoptions/extra/config/oculus.properties"
-hash = "4f1f4962731c125d66126a67157d695715f92234d4976e6c5d6e946cc1044762"
-
-[[files]]
 file = "config/defaultoptions/extra/config/renderscale.json5"
 hash = "6da8f1a38d56f5caf49335536d27e501d1206f9f732df0a1783ed2e220bf9029"
+
+[[files]]
+file = "config/defaultoptions/extra/config/simplytooltips/config.toml"
+hash = "8c5645106049dc59d78900ceb07e4f4dd615d1c956f482e4341c1500da0d6aeb"
 
 [[files]]
 file = "config/defaultoptions/extra/config/smoothgui.json"
@@ -61,8 +61,24 @@ file = "config/defaultoptions/extra/options.txt"
 hash = "133beffa29b1d13a1917f8f9d462867c8fd4ac3d0c3adc883d585ad745a78df6"
 
 [[files]]
+file = "config/defaultoptions/extra/shaderpacks/BSL_v10.1.zip.txt"
+hash = "13078b0035bce2659ebaf4306aaaca09ad63b5f658add0386ebfc85456e903ca"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/ComplementaryReimagined_r5.10.zip.txt"
+hash = "d3241bdcc096b8ba111ea350949cc5c2e559a258df7ec81661191ed1860baf58"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/Mellow v3.5.zip.txt"
+hash = "5682a6c89c5da82a3eb61268d38608dfe99fd4927e18a22d5d875c6363e1d369"
+
+[[files]]
+file = "config/defaultoptions/extra/shaderpacks/Solas Shader V3.9.zip.txt"
+hash = "17f32cc72ea8ea44022704dbc7a19c805c32fb84fc73270bf8e9ef316eee18e4"
+
+[[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c7b25c442dccd82cf7647c3f7274233223b4e5d182850994a23ff1a8381580d5"
+hash = "44b7a1dc0728027b7c7f63f822c5d859a1964f4133b5c1fd73e6c9aede7ec4b7"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -71,6 +87,10 @@ hash = "5d44bce88836a2edea1594941b03834564cccd32a58287f39083371f04dab219"
 [[files]]
 file = "config/modernfix-mixins.properties"
 hash = "44f4a418feecf1b88f752507502653426c282f69460246c06ebbd46279733a1a"
+
+[[files]]
+file = "config/oculus.properties"
+hash = "4f1f4962731c125d66126a67157d695715f92234d4976e6c5d6e946cc1044762"
 
 [[files]]
 file = "config/playerrevive.json"
@@ -147,6 +167,11 @@ hash = "b9e6e6a4a26ff1421620ea6cd99c0be1caaa66a1277c8cc72d2f64443be1fbcf"
 metafile = true
 
 [[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "d2465361aab788febe2b319413d169a28a7a8de84a7cc1da77e5489884917ea3"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
 metafile = true
@@ -169,6 +194,11 @@ metafile = true
 [[files]]
 file = "mods/attributefix.pw.toml"
 hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
+metafile = true
+
+[[files]]
+file = "mods/audio-improvements.pw.toml"
+hash = "052a1986403337f01bd0e31cf934b239a84a443335d6871d221ab2db7003e816"
 metafile = true
 
 [[files]]
@@ -747,6 +777,11 @@ hash = "0e4e32a1b974218110ad20c2545e57e748979dbc7b0e4981d474a6386b898c05"
 metafile = true
 
 [[files]]
+file = "mods/presence-footsteps-forge.pw.toml"
+hash = "54936963c5dd1d34a4b6539fedd9200e4520ebb1a78d55fd55448b6a99955630"
+metafile = true
+
+[[files]]
 file = "mods/punchy-fpa.pw.toml"
 hash = "5729c84a1b9460e19bcffcb0313f4b1a07582998d57e0d3fca4389eceafeb463"
 metafile = true
@@ -832,6 +867,21 @@ hash = "f3eebcd5777b4fb0c893b167022ac40ea36288c22d543de47ecfa6e240e4c5df"
 metafile = true
 
 [[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "3371f56ba0bf4db16d72a8e1e3ed9e805ef288269d836972bc79ff110899451d"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "4161cb1d17848008c1315f04b44557f41adb1581f8467354805dcb5e21212f10"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-perfected.pw.toml"
+hash = "2589757c9c6cdae74f1a72b13bca5c78203b26eea436145f88bde21ba418c159"
+metafile = true
+
+[[files]]
 file = "mods/spartan-shields.pw.toml"
 hash = "031ac3ccf10d474da8a854c8fe2490e81d4f514505c638e334ac06939bd13635"
 metafile = true
@@ -878,7 +928,7 @@ metafile = true
 
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
-hash = "42265150218eb6dbc6d819c330e69c60968889423ff47cd8573933dc80b8895c"
+hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
 metafile = true
 
 [[files]]
@@ -1039,11 +1089,6 @@ metafile = true
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "5c17de8161b06a10dbd8e59645e7d7edfc583054009b5a787086d5f4fb1a77f1"
-metafile = true
-
-[[files]]
-file = "shaderpacks/i-like-vanilla.pw.toml"
-hash = "48c08db0619a6acef520439c96e96240d4920a07b93d8355678aded35f4417fb"
 metafile = true
 
 [[files]]

@@ -115,7 +115,7 @@ Sensitivity (top 10 under five weightings, rescored from `features.csv`; weights
 ## What adding a pack changes in this repository (not done)
 
 - `packwiz modrinth add <URL>` files a shader under `shaderpacks/`. CLAUDE.md has no `shaderpacks/` entry in Structure and no rule for first-launch selection; both need a record when a pack is added.
-- First-launch selection would be `shaderPack=<file name>` and `enableShaders=true` in `config/defaultoptions/extra/config/oculus.properties` (the file exists and holds `maxShadowRenderDistance=16`). The zip name changes with every `packwiz update`, so the key must be updated with it, as for `resourcePacks`.
+- First-launch selection would be `shaderPack=<file name>` and `enableShaders=true` in `config/oculus.properties` (the file exists and holds `maxShadowRenderDistance=0`; it was `config/defaultoptions/extra/config/oculus.properties` with `16` when this was written, and moved on 2026-11-30 because Oculus creates its file before Default Options runs, so a first-launch selection would have been skipped there too). The zip name changes with every `packwiz update`, so the key must be updated with it, as for `resourcePacks`.
 - `refs/list.md`, `README.md`, `refs/settings.md`, `refs/notes.md` and `refs/issues.md` need entries per pack.
 - Each shader is client-only. The server needs nothing.
 
