@@ -1,20 +1,20 @@
 # Mod List
 
 - Installed from CurseForge: The Twilight Forest, IceAndFire Community Edition, Catalogue, Solix, AllTheLeaks, JEI/EMI Optimizations, Weather Refined, All Japanese Translate. All others come from Modrinth.
-- A missing link has no icon. `-` in Last Updated means no public repository. In the right-hand Links column each link is on its own line; the icons of the left one stay on one line.
+- A missing link has no icon. `-` in Last Updated means no public repository. In the Sites column each link is on its own line; the icons of the Links column stay on one line.
 - Last Updated is the last commit on the repository's default branch (Shields.io, date only). It is not a release date.
-- The right-hand Links column holds the official site (`Site`, at most one) and every wiki or documentation page found, one link per wiki, labeled by what it is: `Official Wiki` and `Official Docs` (run or linked by the author), `Fandom Wiki`, `wiki.gg Wiki`, `Miraheze Wiki`, `FTB Wiki`, `Minecraft Japan Wiki`, or the wiki's own name. A wiki need not be official. Repository pages are not repeated there. `-` means none was found.
+- The Sites column holds the official site (`Site`, at most one) and every wiki or documentation page found, one link per wiki, labeled by what it is: `Official Wiki` and `Official Docs` (run or linked by the author), `Fandom Wiki`, `wiki.gg Wiki`, `Miraheze Wiki`, `FTB Wiki`, `Minecraft Japan Wiki`, or the wiki's own name. A wiki need not be official. Repository pages are not repeated there. `-` means none was found.
 
 ## Main Feature
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | The Aether | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/aether) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/aether) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/The-Aether-Team/The-Aether) | ![last commit](https://img.shields.io/github/last-commit/The-Aether-Team/The-Aether?label=) | [Site](https://aether-mod.net/)<br/>[Official Wiki](https://aether.wiki.gg/)<br/>[Fandom Wiki](https://aether.fandom.com/)<br/>[Fandom Wiki (Archive)](https://aether-archive.fandom.com/)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/The_Aether) |
 | The Twilight Forest | [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/TeamTwilight/twilightforest) | ![last commit](https://img.shields.io/github/last-commit/TeamTwilight/twilightforest?label=) | [Fandom Wiki](https://twilightforest.fandom.com/)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/Twilight_Forest)<br/>[Minecraft Japan Wiki](https://minecraftjapan.miraheze.org/wiki/MOD%E8%A7%A3%E8%AA%AC/The%20Twilight%20Forest) |
 
 ## Sub Feature
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Deeper and Darker | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/deeperdarker) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/deeperdarker) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/KyaniteMods/DeeperAndDarker) | ![last commit](https://img.shields.io/github/last-commit/KyaniteMods/DeeperAndDarker?label=) | [Site](https://kyanitemods.dev/mod/deeperdarker)<br/>[Official Wiki](https://github.com/KyaniteMods/DeeperAndDarker/wiki) |
 | End Remastered | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/endrem) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/endremastered) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/Jack-Bagel/End-Remastered) | ![last commit](https://img.shields.io/github/last-commit/Jack-Bagel/End-Remastered?label=) | [Fandom Wiki](https://endremastered.fandom.com/) |
@@ -31,7 +31,7 @@
 
 ## Concepts/Mechanics
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Create | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/create) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/create) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/Creators-of-Create/Create) | ![last commit](https://img.shields.io/github/last-commit/Creators-of-Create/Create?label=) | [Official Wiki](https://wiki.createmod.net/)<br/>[Fandom Wiki](https://create.fandom.com/)<br/>[Miraheze Wiki](https://createmodminecraft.miraheze.org/)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/Create)<br/>[Minecraft Japan Wiki](https://minecraftjapan.miraheze.org/wiki/MOD%E8%A7%A3%E8%AA%AC/Create) |
 | Mekanism | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/mekanism) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/mekanism) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/mekanism/Mekanism) | ![last commit](https://img.shields.io/github/last-commit/mekanism/Mekanism?label=) | [Site](https://www.mekanism.com/)<br/>[Official Wiki](https://wiki.aidancbrady.com/wiki/Main_Page)<br/>[Fandom Wiki](https://mekanism.fandom.com/)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/Mekanism)<br/>[Minecraft Japan Wiki](https://minecraftjapan.miraheze.org/wiki/MOD%E8%A7%A3%E8%AA%AC/Mekanism) |
@@ -50,7 +50,7 @@
 
 ## Item/Mob
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Guard Villagers | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/guard-villagers) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/guard-villagers) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/seymourimadeit/guardvillagers) | ![last commit](https://img.shields.io/github/last-commit/seymourimadeit/guardvillagers?label=) | - |
 | Waystones | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/waystones) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/waystones) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/TwelveIterations/Waystones) | ![last commit](https://img.shields.io/github/last-commit/TwelveIterations/Waystones?label=) | [Site](https://mods.twelveiterations.com/minecraft/waystones) |
@@ -61,7 +61,7 @@
 
 ## Addon/Plugin
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Create Crafts & Additions | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/createaddition) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/createaddition) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/mrh0/createaddition) | ![last commit](https://img.shields.io/github/last-commit/mrh0/createaddition?label=) | [Create Addons Wiki (Miraheze)](https://createmodaddons.miraheze.org/wiki/Create_Crafts_%26_Additions)<br/>[Create Addons Wiki (Fandom)](https://create-addons.fandom.com/wiki/Create:_Crafts_%26_Additions)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/Create_Crafts_%26_Additions) |
 | Create: Steam 'n' Rails | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/create-steam-n-rails) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/Layers-of-Railways/Railway) | ![last commit](https://img.shields.io/github/last-commit/Layers-of-Railways/Railway?label=) | [Official Wiki](https://github.com/Layers-of-Railways/Railway/wiki) |
@@ -80,7 +80,7 @@
 
 ## Change
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Vanilla Backport | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/vanillabackport) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/vanilla-backport) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/ItsBlackGear/VanillaBackport) | ![last commit](https://img.shields.io/github/last-commit/ItsBlackGear/VanillaBackport?label=) | [Official Wiki](https://github.com/ItsBlackGear/VanillaBackport/wiki) |
 | Bedrockoid | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/bedrockoid) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/bedrockoid) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/SashaKYotoz/Bedrockoid) | ![last commit](https://img.shields.io/github/last-commit/SashaKYotoz/Bedrockoid?label=) | - |
@@ -93,7 +93,7 @@
 
 ## QoL
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | InvMove | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/invmove) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/invmove) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/PieKing1215/InvMove) | ![last commit](https://img.shields.io/github/last-commit/PieKing1215/InvMove?label=) | - |
 | Mouse Tweaks | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/mouse-tweaks) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/YaLTeR/MouseTweaks) | ![last commit](https://img.shields.io/github/last-commit/YaLTeR/MouseTweaks?label=) | [FTB Wiki](https://ftb.fandom.com/wiki/Mouse_Tweaks) |
@@ -110,7 +110,7 @@
 
 ## UI Improvement
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | EMI | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/emi) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/emi) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/emilyploszaj/emi) | ![last commit](https://img.shields.io/github/last-commit/emilyploszaj/emi?label=) | [Official Wiki](https://github.com/emilyploszaj/emi/wiki) |
 | Just Enough Items (JEI) | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/jei) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/jei) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/mezz/JustEnoughItems) | ![last commit](https://img.shields.io/github/last-commit/mezz/JustEnoughItems?label=) | [Official Wiki](https://github.com/mezz/JustEnoughItems/wiki)<br/>[FTB Wiki](https://ftb.fandom.com/wiki/JEI) |
@@ -133,7 +133,7 @@
 
 ## Graphic
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Distant Horizons | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/distanthorizons) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/distant-horizons) [![GitLab](https://cdn.simpleicons.org/gitlab?size=16)](https://gitlab.com/distant-horizons-team/distant-horizons) | ![last commit](https://img.shields.io/gitlab/last-commit/distant-horizons-team%2Fdistant-horizons?label=) | [Official Wiki](https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/home) |
 | Better Biome Blend | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/better-biome-blend) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/better-biome-blend) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/FionaTheMortal/better-biome-blend) | ![last commit](https://img.shields.io/github/last-commit/FionaTheMortal/better-biome-blend?label=) | - |
@@ -147,7 +147,7 @@
 
 ## Fix/Patch
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | No Telemetry | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/no-telemetry) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/no-telemetry) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/kb-1000/no-telemetry) | ![last commit](https://img.shields.io/github/last-commit/kb-1000/no-telemetry?label=) | - |
 | Yeetus Experimentus | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/yeetus-experimentus) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/nanite/Yeetus-Experimentus) | ![last commit](https://img.shields.io/github/last-commit/nanite/Yeetus-Experimentus?label=) | - |
@@ -163,7 +163,7 @@
 
 ## Graphic Optimization
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Embeddium | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/embeddium) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/embeddium) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/FiniteReality/embeddium) | ![last commit](https://img.shields.io/github/last-commit/FiniteReality/embeddium?label=) | [Official Wiki](https://github.com/FiniteReality/embeddium/wiki) |
 | Flerovium | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/flerovium) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/flerovium) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/MoePus/Flerovium) | ![last commit](https://img.shields.io/github/last-commit/MoePus/Flerovium?label=) | - |
@@ -183,7 +183,7 @@
 
 ## Optimization
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | ModernFix | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/modernfix) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/modernfix) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/embeddedt/ModernFix) | ![last commit](https://img.shields.io/github/last-commit/embeddedt/ModernFix?label=) | [Official Wiki](https://github.com/embeddedt/ModernFix/wiki) |
 | HU: Harium | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/harium) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/harium) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/JustHari01/Harium) | ![last commit](https://img.shields.io/github/last-commit/JustHari01/Harium?label=) | - |
@@ -210,7 +210,7 @@
 
 ## Library
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Cloth Config API | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/cloth-config) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/cloth-config) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/shedaniel/cloth-config) | ![last commit](https://img.shields.io/github/last-commit/shedaniel/cloth-config?label=) | [Official Docs](https://shedaniel.gitbook.io/cloth-config/) |
 | Resourceful Config | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/mod/resourceful-config) [![CurseForge](https://cdn.simpleicons.org/curseforge?size=16)](https://www.curseforge.com/minecraft/mc-mods/resourceful-config) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/Team-Resourceful/Resourceful-Config) | ![last commit](https://img.shields.io/github/last-commit/Team-Resourceful/Resourceful-Config?label=) | [Official Wiki](https://config.wiki.teamresourceful.com/) |
@@ -254,7 +254,7 @@
 
 ## Resource Pack
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | Fluid & Foolish | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/resourcepack/fluid-foolish) | - | - |
 | Fresh Animations | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/resourcepack/fresh-animations) | - | - |
@@ -270,7 +270,7 @@
 
 ## Shader Pack
 
-| Name | Links | Last Updated | Links |
+| Name | Links | Last Updated | Sites |
 | --- | --- | --- | --- |
 | BSL Shaders | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/shader/bsl-shaders) | - | [Site](https://capttatsu.com/bslshaders/) |
 | Complementary Shaders - Reimagined | [![Modrinth](https://cdn.simpleicons.org/modrinth?size=16)](https://modrinth.com/shader/complementary-reimagined) [![GitHub](https://cdn.simpleicons.org/github/181717/white?size=16)](https://github.com/ComplementaryDevelopment/ComplementaryReimagined) | ![last commit](https://img.shields.io/github/last-commit/ComplementaryDevelopment/ComplementaryReimagined?label=) | [Site](https://www.complementary.dev/shaders/) |
