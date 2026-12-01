@@ -1,0 +1,29 @@
+repo	issue	state	opened	versions_or_scope	report	status_in_comparison
+jaquadro/StorageDrawers	1305	open	2026-09-18	1.20.1 Forge 12.15.0, Create 6.0.8, server	Unsided item handler lookup returns null; Create Threshold Switch crashes on drawers	Claimed report; fixed by 12.15.1 commit fa13651 (read); issue not closed
+jaquadro/StorageDrawers	1306	open	2026-09-24	1.20.1 Forge, Jade	Not working right with Jade; a comment on 2026-10-06 on 12.15.1 says exact item counts no longer show	Claimed
+jaquadro/StorageDrawers	1256	open	2025-08-14	1.20.1 Forge, wailaStackRemainder	Only the count shows in the tooltip, not stacks; the option does not work	Claimed
+jaquadro/StorageDrawers	1309	open	2026-10-22	1.20.1 Forge 47.4.23, SD 12.15.1, Tinkers' Smeltery	Push upgrade (III) duplicates items with a smeltery controller	Claimed; not reproduced
+jaquadro/StorageDrawers	1311	open	2026-10-27	1.20.1 Forge, SD 12.14.3	After restart the storage limit of all drawers becomes one stack	Claimed; version before 12.15
+jaquadro/StorageDrawers	1130	open	2024-05-25	1.20.1 Forge 47.2.0, SD 12.0.3, Mekanism 10.4.6, server	Watchdog kills the server; crash report points at a Mekanism logistical transporter inserting into a drawer	Claimed; no maintainer reply; old version
+jaquadro/StorageDrawers	1074	open	2023-05-15	MC 1.19.2, AE2 12.9.2	AE2 export bus into a 1x1 drawer keeps voiding items	Claimed; 1.19.2
+jaquadro/StorageDrawers	1216	open	2025-03-15	version not stated	FPS falls to 30-40 when item icons are visible; 160-180 with the Shroud key	Claimed; no measurement
+jaquadro/StorageDrawers	1143	closed	2024-08-28	1.20.1 Forge, EMI	EMI waits for recipe data with Storage Drawers installed	Closed the same day; cause not recorded
+jaquadro/StorageDrawers	1291	open	2026-01-09	Forge, version not shown	Hopper into a framed trim crashes	Claimed; framed trim only
+jaquadro/StorageDrawers	1182	open	2024-11-17	Fabric 1.20.1	Full void drawers do not take items from automation	Fabric only; not checked on Forge
+jaquadro/StorageDrawers	1172	open	2024-11-02	Fabric 1.20.1 with Create 0.5.1f	Drawer controller refuses items from a Create funnel with a void upgrade	Fabric only; not checked on Forge
+jaquadro/StorageDrawers	1243	open	2025-07-13	1.21	Duplication with AE2	Other version; excluded
+jaquadro/StorageDrawers	1168	closed	2024-10-25	Fabric 1.20.1 with Sodium	Rendering issues	Fabric only; excluded
+P3pp3rF1y/SophisticatedStorage	868	closed	2026-05-13	server, hopper and furnace upgrades	Extreme lag on servers from upgrade inventory checks	Claimed; closed 2026-06-02; version not read
+P3pp3rF1y/SophisticatedStorage	871	closed	2026-05-20	EMI 1.1.24, SS 1.5.48, Chipped 4.0.2	Memory growth and lag spikes with EMI	Claimed; SS 1.5.48 is not the 1.20.1 line; closed
+P3pp3rF1y/SophisticatedStorage	800	open	2026-01-29	Lithium	Lithium's hopper optimization stops SS hoppers	Claimed; relevant to Harium's Lithium hopper mixins
+P3pp3rF1y/SophisticatedStorage	928	open	2026-09-11	Forge 1.20.1	Hoppers and chutes do not interact with SS, not on NeoForge 1.21	Claimed
+P3pp3rF1y/SophisticatedStorage	932	closed	2026-09-22	Sodium	ConcurrentModificationException in BarrelBakedModelBase	Claimed; closed
+Buuz135/FunctionalStorage	470	open	2025-11-02	1.20.1	Drawers moved by Create cause item duplication	Claimed
+Buuz135/FunctionalStorage	474	open	2025-11-23	1.20.1	Controller connects to all inventories, not only drawers	Claimed
+Buuz135/FunctionalStorage	491	closed	2026-03-08	1.20.1	Duplication through block moving	Claimed; closed
+Buuz135/FunctionalStorage	488	closed	2026-02-02	1.20.1 with Carry On	Ghost inventories, item loss and duplication	Claimed; closed; Carry On not installed
+Buuz135/FunctionalStorage	562	open	2026-11-19	1.20.1	Client crash on a Configuration Tool with a bad NBT value	Claimed
+Buuz135/FunctionalStorage	231	open	2023-11-24	1.20.1 with shaders	Custom highlight regions bob with shaders	Claimed
+progwml6/ironchest	311	open	2023-12-19	1.20.1	Iron Chests killing server TPS	Claimed; no version detail
+progwml6/ironchest	331	open	2025-10-11	Create contraption	Iron Chests not recognized as inventories on a Create contraption	Claimed
+progwml6/ironchest	315	closed	2024-06-29	AE2	Chests not accessible to AE2	Closed

@@ -301,3 +301,10 @@ The user named it to add. The comparison `nuclear-tech` (`refs/comparisons/index
 
 - Do not add HBM's Nuclear Tech Modernized 0.2.1-alpha now: pre-alpha ("DO NOT use it in your important worlds"), a second radiation system beside Mekanism, nukes that remove terrain, and tags shared with Mekanism, Superb Warfare and Ad Astra (lead, steel, uranium). The newer 0.3.0-beta.2 is on GitHub only (not takeable by packwiz); Space-Modernized (its addon) adds 11 dimensions and overlaps Ad Astra.
 - If it is added later: Alt+0 (`open_config`) breaks the number-key rule (unbind in `extra/options.txt` as a Key Binding Patch line), its R raw listener cannot be unbound by a file, and `deduplicateShuffledTemplatePoolElementList` stays off (20 jigsaw structures). Other HBM ports share the modId `hbm`: never install two.
+
+## Reviewed 2026-12-01: Storage Drawers (not added, decision pending)
+
+The user asked whether to add Storage Drawers. The comparison `bulk-storage` (`refs/comparisons/index.md`) recommends Storage Drawers 12.15.1 after a scratch-world run; nothing is added until the user decides.
+
+- Storage Drawers 12.15.1 needs no library (Chameleon is bundled), has no Mixin and no key binding, and has 0 hard conflicts against the installed jars. Its risks are behavior: Push and Pull upgrades (new in 12.15, a duplication claim), Create, AE2 and Mekanism transfers, rendering of up to 4 item models per drawer. Check them in a scratch world first (`refs/comparisons/bulk-storage/comparison.md`).
+- Never install Sophisticated Storage beside it (two storage block systems); Sophisticated Storage uses Sophisticated Core, which is installed. Functional Storage needs Titanium, a new library: not now. Iron Chests: reject.

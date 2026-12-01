@@ -63,6 +63,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [dimension-rpg](#dimension-rpg) | 12-01 | DivineRPG: hold (a second whole-world mod, frozen 1.20 branch, inventory-swap crash) | Not added (the user chose the other two, 12-01) |
 | [terraria-bosses](#terraria-bosses) | 12-01 | Terramity: add with conditions (needs Caelus API, 7 keys, third gun system, no release since 2025-01) | Added 12-01 |
 | [nuclear-tech](#nuclear-tech) | 12-01 | HBM's Nuclear Tech Modernized: hold (pre-alpha, duplicates Mekanism radiation, terrain-removing nukes) | Pending, not added |
+| [bulk-storage](#bulk-storage) | 12-01 | Storage Drawers 12.15.1: hold until a scratch-world run; Functional Storage, Sophisticated Storage and Iron Chests not now | Pending, not added |
 
 ## Rendering and display
 
@@ -304,6 +305,16 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Constraints (`refs/notes.md`): `side = "client"` by hand for ExtraSounds and AmbientSounds (the jars do not declare it); nothing needs a setting switched on; Sound Physics Remastered may create its config before Default Options runs (check the `Populated` line); test Sound Physics Remastered beside Superb Warfare (both patch `Library.init`) and Audio Improvements (both change `Channel.linearAttenuation`).
 - Decision 2026-12-01 (user): add AmbientSounds 6.3.11, Sound Physics Perfected 1.17.5 (the competitor, not Remastered; read before adding, `addendum_2026-12-01.md`: 0 hard conflicts), Audio Improvements 2.0.1 and Presence Footsteps [FORGE] 1.0.0 (a beta). Not taken: ExtraSounds Next, Sounds, Sound Physics Remastered. Presence Footsteps' F10 key is unbound in `keybindings.txt`; nothing else shipped. Nothing run in the game; CurseForge was not checked. Files: `refs/comparisons/audio-enhancement/`.
 
+### bulk-storage
+
+- Question: add Storage Drawers? (the user, 2026-12-01). No comparison covered storage blocks; `backpacks` (Sophisticated Backpacks and Core, added the same day) is the only storage one. Run by `records-checker` and then `mod-researcher` (haiku, `effort: xhigh`); the records brief was spot-checked.
+- Result: hold; add Storage Drawers 12.15.1 after a scratch-world run, not blind. 12.15.1 (2026-09-28, release, same file on Modrinth and CurseForge, 4.44 M and 244 M downloads, author Texelsaur) has no dependency (Chameleon code is bundled, 45 classes), 0 Mixins and 0 key bindings (its key items are items). It draws up to 4 3D item models and the quantity text per drawer within 20 blocks.
+- Alternatives: Functional Storage 1.2.14 (beta, needs Titanium 3.8.37, a new library): not now. Sophisticated Storage 1.5.25.2254 (needs Sophisticated Core, installed; slot storage, never beside drawers): only if slot storage is wanted. Iron Chests 14.4.4 (2023): reject. Iron Chests: Restocked 5.0.2 (2023-07): not chosen. "No mod" is viable: Create's item vault (20 stacks per block by default), Mekanism's bins (4,096 to 262,144 items by tier) and AE2 are installed.
+- Conflicts: 0 hard Mixin conflicts against 194 jars (4,997 Mixin rows); no installed Mixin targets a storage mod class; no tag overlap with Almost Unified. Create threshold switch crash (issue 1305, 12.15.0) was fixed by commit `fa13651` in 12.15.1 (the issue is still open; the link is inference). Claimed, not reproduced: duplication of the new Push and Pull upgrades with a smeltery (issue 1309, 12.15.1; Tinkers' Construct is not installed), a Mekanism logistical transporter freeze (issue 1130, 12.0.3, 2024), Jade count display problems on 1.20.1 (issues 1256, 1306), an FPS cost (issue 1216). Untested: a hopper into a drawer beside Harium's Lithium hopper Mixins, GraveStone with a broken drawer (its contents are in the item's NBT), AE2's storage bus, Create's packager and Mekanism's transporters on drawers (all use the standard item capability: inference). Optimized Block Entities and Chloride's fast chests do not touch drawers (read).
+- Settings: none required, nothing for keys. If the scratch test shows Push and Pull duplication: `enableUpgrade = false` in the config group `Upgrades`, sections `Push` and `Pull`, in `config/` (file expected `storagedrawers-common.toml`, not verified).
+- Scratch-world test (five checks in `comparison.md`): clean log and Jade counts; vanilla hopper, Mekanism transporter, AE2 storage bus, Create packager and funnel into and out of drawers; Push and Pull upgrades; frame time with 40 or more drawers in view, with and without a shader pack; save and reload.
+- Decision: pending (user). Open questions: add now or after the scratch test, allow Push and Pull or switch them off from the start. Files: `refs/comparisons/bulk-storage/`.
+
 ## Resource packs
 
 ### gui-resource-packs
@@ -329,6 +340,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - "The Immersive Vehicles content pack is chosen later" (vehicles): chosen in iv-car-packs.
 - "The pack's GeckoLib 4.8.5 wins over Superb Warfare's bundled 4.4.6" (superb-warfare, content-additions): it wins, and Superb Warfare 0.8.9.2 then crashes at launch on 4.8.5. The pack pins GeckoLib 4.8.4 (`refs/notes.md`, `refs/issues.md`).
 - "RenderScale is not installed" (ultra-high-res-screenshot): RenderScale 2.0.0-beta.1 was added 2026-11-26.
+- "The pack has no backpack and no storage mod today" and "No installed backpack or storage mod exists" (backpacks, `comparison.md` and `00_scope.md`): Sophisticated Backpacks and Sophisticated Core were added 2026-12-01.
 - Jar and metafile counts (91, 111, 118, 124, 132, 135) are snapshots; 136 on 2026-11-25.
 
 ## Interrupted runs (2026-11-26)
