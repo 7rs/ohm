@@ -13,6 +13,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | --- | --- | --- | --- |
 | The Aether | aether | modrinth | github.com/The-Aether-Team/The-Aether |
 | The Twilight Forest | the-twilight-forest | curseforge | github.com/TeamTwilight/twilightforest |
+| Ad Astra | ad-astra | modrinth | github.com/terrarium-earth/Ad-Astra |
 
 ## Sub Feature
 
@@ -29,6 +30,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Mowzie's Mobs | mowzies-mobs | modrinth | github.com/BobMowzie/MowziesMobs |
 | IceAndFire Community Edition | iceandfire-ce | curseforge | github.com/IAFEnvoy/IceAndFire-CE |
 | Wither: Reincarnated | wither-reincarnated | modrinth | - |
+| Terramity | terramity | modrinth | - |
 | Enhanced Celestials 2: Default Lunar Events | enhanced-celestials-2-default-lunar-events | modrinth | - |
 
 ## Concepts/Mechanics
@@ -253,6 +255,9 @@ Installed mods by category. The human-facing version with links and badges is th
 | YUNG's API | yungs-api | modrinth | github.com/YUNG-GANG/YUNGs-API |
 | YetAnotherConfigLib (YACL) | yacl | modrinth | github.com/isXander/YetAnotherConfigLib |
 | Sophisticated Core | sophisticated-core | modrinth | github.com/P3pp3rF1y/SophisticatedCore |
+| Botarium | botarium | modrinth | github.com/terrarium-earth/Botarium |
+| Resourceful Lib | resourceful-lib | modrinth | github.com/Team-Resourceful/ResourcefulLib |
+| Caelus API | caelus | modrinth | github.com/TheIllusiveC4/Caelus |
 
 ## Resource Pack
 

@@ -124,4 +124,4 @@ Scale of the installed whole-world mods, counted the same way (Measured by readi
 
 Hashes (SHA-512 prefix, Modrinth files): 1.10.7.5 `a292787ae2c8`, 1.10.7.6 `ec6f593d02099`.
 
-Decision: pending (user).
+Decision 2026-12-01 (user): not added; the user chose Ad Astra and Terramity only. The hold stands.

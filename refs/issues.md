@@ -359,6 +359,17 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
 - AmbientSounds is a 53 MB jar (client). Whether it and Sound Physics Perfected, which both change the sound engine, work with the pack's other sound code (Superb Warfare, TACZ, Immersive Vehicles) was not run. (`unverified`)
 - Presence Footsteps [FORGE] 1.0.0 is a beta and an unofficial port (Modrinth only, no repository). It has no Mixin. Its settings key (F10) is unbound; the footstep sounds of modded blocks depend on its block map and were not checked. (`unverified`)
 
+## Ad Astra, Terramity (added 2026-12-01)
+
+- Ad Astra is pinned to 1.15.20 (`pin = true`). Open issue 813 (one report, no reply) says 1.15.21 empties `minecraft:fluid/water` and breaks Mekanism's `water_hydrogen` recipe, and 1.15.20 does not. The jar diff shows only 8 changed class files, so the cause was not found. Check the issue before unpinning. (`unverified`)
+- Ad Astra's own Mekanism crushing recipe uses the tag `forge:sandstone/venus_sandstone`, which nothing defines (read from the jar). Expect the "Broken tags in Mekanism recipes" chat warning on world load (issues 719 and 723, open). (`open`)
+- Ad Astra: with Complementary the orbit sky fades to gray (issue 559, Forge 1.20.1, the maintainer says he cannot fix it). BSL, Complementary Reimagined, Mellow and Solas were not tried with the Moon sky. Distant Horizons with 11 more dimensions and Oculus with planet skies were not run. (`unverified`)
+- Ad Astra: steel (Mekanism, Superb Warfare, Spartan Shields), `plates/iron` (Create), `rods/iron` (Create Crafts & Additions) and the fluid tags `hydrogen` and `oxygen` (Mekanism) overlap its own tags. Whether Almost Unified covers steel was not read; issue 769 (open) is a unified pack where Ad Astra steel turns into another mod's steel and will not compress. (`unverified`)
+- Ad Astra planets are not in L2 Hostility's dimension map, so planet mobs start near level 20 (default for an unmapped dimension, read from its default branch, not the 2.5.19 tag). No override is shipped. (`unverified`)
+- Terramity: no release since 2025-01-05, no repository (bugs go to a Discord), and a "v1.0 rework" announced and not shipped, which may break items or saves (inference). (`by design`)
+- Terramity is a third gun system next to TaCZ and Superb Warfare (right click fires); whether its handler ignores a TaCZ gun in hand is inference. It overrides the vanilla loot tables `entities/hoglin` (the hoglin loses leather), `entities/villager` and `blocks/spawner` (no installed jar ships those paths), injects a biome into the overworld noise settings and has 2 core shaders. Behavior with Distant Horizons, Turbo for DH, Oculus and Deeper and Darker was not run. (`unverified`)
+- Terramity bosses (450 to 1000 health) have no data in L2 Hostility or Improved Mobs, so they get the generic rules; the scaling on top was not computed. GraveStone Mod with Terramity's 179 Curios accessories was not tested. (`unverified`)
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)
