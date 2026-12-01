@@ -2,7 +2,7 @@
 
 Date: 2026-12-01. Researcher: `mod-researcher`. Nothing was run in the game, nothing was added, and the user has not approved anything.
 
-Decision: pending (user).
+Decision 2026-12-01 (user): added; Ad Astra 1.15.20 pinned, R unbound, V kept, no L2 Hostility override (the run's recommendations; the user did not answer those questions).
 
 ## Question
 
@@ -156,4 +156,4 @@ Nothing is needed for the mod to do its job (the oxygen, temperature and gravity
 - Whether 1.15.21's reported empty water tag (issue 813) happens here; it needs a world load with Mekanism and a look at the log ("Empty tag: TagKey[minecraft:fluid / minecraft:water]").
 - Evidence files: `scripts/mixin_hard.js`, `data/mixin_candidates.csv`, `data/mixin_hard_result.txt`, `data/tag_overlap.txt`, `data/adastra_issues_extract.txt`.
 
-Decision: pending (user).
+Decision 2026-12-01 (user): added; Ad Astra 1.15.20 pinned, R unbound, V kept, no L2 Hostility override (the run's recommendations; the user did not answer those questions).

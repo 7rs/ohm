@@ -2,7 +2,7 @@
 
 Date: 2026-12-01. Nothing was run in the game. Nothing was added, removed or updated: the user has not approved anything. Evidence levels: Measured (counts, dates, hashes), Measured by reading (class files, config keys, zip contents), Claimed (an author's statement), inference (reasoned, not checked).
 
-Decision: pending (user).
+Decision 2026-12-01 (user): added with Caelus API 3.2.0; no key unbound, no config shipped.
 
 ## Question
 
@@ -149,7 +149,7 @@ Modrinth search (facets: version 1.20.1, loader forge, type mod), one term per q
 3. Accept a mod with no release since 2025-01-05 and a pending 1.0 rework?
 4. Leave `Mob Griefing` and the boss health at their defaults, or ship values?
 
-Decision: pending (user).
+Decision 2026-12-01 (user): added with Caelus API 3.2.0; no key unbound, no config shipped.
 
 ## Files
 
