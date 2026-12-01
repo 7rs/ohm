@@ -316,3 +316,11 @@ The user named it to add. The comparison `model-gap-fix` (`refs/comparisons/inde
 - If it is added: Modrinth `modelfix` 1.15 (`og4A1nN8`, Forge, `side = "client"`), at the defaults, no config shipped. It has no dependency and no key binding. Do not take the 1.14 build (expansion on by default) or any Fabric or 1.21 build. Excluded alternatives: Item Stitching Fix (1.16.4 to 1.19), No Gaps in Yo Items (Fabric), UV Fixes (1.17), Better Mipmaps (Fabric).
 - Check before adding (about 15 minutes, BSL on and off): block seams and flat items in hand, and a torch in hand in a dark cave with Oculus (its tracker issue 61 reports a white line there). Reject if the white line appears or the seams do not change.
 - Raising `mipmapLevels` above 0 raises the atlas bleeding risk with this mod (inference); the pack ships 0. Create 6.0.8 calls the same `uvShrinkRatio` for its fluid meshes, so fluid UVs change with it (not run).
+
+## Reviewed 2026-12-01: render distance (Farsight, Better FPS; not added, decision pending)
+
+The user asked whether Farsight and Better FPS - Render Distance are meaningful. The comparison `render-distance` (`refs/comparisons/index.md`) recommends rejecting both; nothing is added until the user decides.
+
+- Do not add Farsight 5.8: at `renderDistance` 8 it keeps chunks only to 18 (not 64), so nothing new is drawn unless the server's view distance is below 8; its chunk preview fills `farsightpreview/` with no cleanup; it needs Cupboard.
+- Do not add Better FPS - Render Distance 6.0: two `@Redirect`s on `OptionGroup$Builder.add` in `SodiumGameOptionPages.general` clash with Oculus 1.8.0 (hard conflict, found by hand). If the user overrides this: set `verticalScaling` 1.0 and `horizontalScaling` 1.0 (the author's advice beside Distant Horizons) and test the conflict in a scratch instance first. Cupboard 4.2 would come with it.
+- Do not add DRD - Dynamic Render Distance (hard conflict with Embeddium's `@Redirect` of `getEffectiveRenderDistance`) or DynamicRenderDistance (run-time distance against the fixed 8; F8 default key).
