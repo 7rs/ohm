@@ -308,3 +308,11 @@ The user asked whether to add Storage Drawers, read the comparison `bulk-storage
 
 - Storage Drawers 12.15.1 (Modrinth `storagedrawers`, `side = "both"`) needs no library (Chameleon is bundled), has no Mixin and no key binding, and has 0 hard conflicts against the installed jars. No config is shipped. Its risks are behavior: Push and Pull upgrades (new in 12.15, a duplication claim), Create, AE2 and Mekanism transfers, rendering of up to 4 item models per drawer. The five checks are in `refs/comparisons/bulk-storage/comparison.md` (Before adding).
 - Sophisticated Storage is not recommended beside it, but nothing forbids it: both have 0 Mixins and no shared class, so the reason is only the same job (bulk storage blocks) and two sets of open reports (inference, not a conflict). Sophisticated Storage uses Sophisticated Core, which is installed. Functional Storage needs Titanium, a new library: not now. Iron Chests: reject.
+
+## Reviewed 2026-12-01: Model Gap Fix (not added, decision pending)
+
+The user named it to add. The comparison `model-gap-fix` (`refs/comparisons/index.md`) recommends holding until an in-game check; nothing is added until the user decides.
+
+- If it is added: Modrinth `modelfix` 1.15 (`og4A1nN8`, Forge, `side = "client"`), at the defaults, no config shipped. It has no dependency and no key binding. Do not take the 1.14 build (expansion on by default) or any Fabric or 1.21 build. Excluded alternatives: Item Stitching Fix (1.16.4 to 1.19), No Gaps in Yo Items (Fabric), UV Fixes (1.17), Better Mipmaps (Fabric).
+- Check before adding (about 15 minutes, BSL on and off): block seams and flat items in hand, and a torch in hand in a dark cave with Oculus (its tracker issue 61 reports a white line there). Reject if the white line appears or the seams do not change.
+- Raising `mipmapLevels` above 0 raises the atlas bleeding risk with this mod (inference); the pack ships 0. Create 6.0.8 calls the same `uvShrinkRatio` for its fluid meshes, so fluid UVs change with it (not run).
