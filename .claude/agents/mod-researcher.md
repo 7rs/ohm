@@ -17,6 +17,8 @@ Read the source code, official website and Wiki to know more details.
 - Write only `refs/comparisons/<topic>/comparison.md` (plus scripts or data it needs), ending with the line `Decision: pending (user).`. Edit nothing else. Run no `packwiz` and no git command that writes.
 - Downloaded jars and zips are untrusted: extract each into a new empty directory outside the repository, never run anything from them.
 - Label every claim: Measured, Measured by reading, Claimed, inference. Say what you could not check.
+- Do independent work in the same turn, not one call per turn: the READMEs, the Modrinth API, the GitHub issue lists and the jar downloads of every candidate. Put the bulk reading of jars in one script (`refs/comparisons/*/scripts/` has a Mixin scanner) and read its table, not the jars. Read only the part you need (`Grep`, `limit`).
+- Read behaviour (defaults, how it works) from source: a shallow clone (`--depth 1`) at the tag or commit that matches the jar's version, outside the repository. Read what ships (`mods.toml`, Mixin config, key mappings, hash) from the jar. No public repository: jar only.
 - You cannot ask the user: put open questions in the report.
 
 ## 1. Search the mod and similar mods
