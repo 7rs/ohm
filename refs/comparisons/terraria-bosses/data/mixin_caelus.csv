@@ -1,0 +1,6 @@
+mod,class,target,kind,method,at_value,at_target
+caelus-forge-3.2.0+1.20.1,top/theillusivec4/caelus/mixin/core/MixinCaelusApi.class,top/theillusivec4/caelus/api/CaelusApi,Inject,getInstance,HEAD,
+caelus-forge-3.2.0+1.20.1,top/theillusivec4/caelus/mixin/core/MixinCapeLayer.class,net/minecraft/client/renderer/entity/layers/CapeLayer,Inject,render,INVOKE,net/minecraft/client/player/AbstractClientPlayer.getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+caelus-forge-3.2.0+1.20.1,top/theillusivec4/caelus/mixin/core/MixinLivingEntity.class,net/minecraft/world/entity/LivingEntity,ModifyArg,updateFallFlying,INVOKE,net/minecraft/world/entity/LivingEntity.setSharedFlag(IZ)V
+caelus-forge-3.2.0+1.20.1,top/theillusivec4/caelus/mixin/core/MixinLocalPlayer.class,net/minecraft/client/player/LocalPlayer,Inject,aiStep,INVOKE_ASSIGN,net/minecraft/client/player/LocalPlayer.getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+caelus-forge-3.2.0+1.20.1,top/theillusivec4/caelus/mixin/core/MixinLocalPlayer.class,net/minecraft/client/player/LocalPlayer,ModifyVariable,aiStep,INVOKE_ASSIGN,net/minecraft/client/player/LocalPlayer.getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;

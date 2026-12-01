@@ -1,0 +1,7 @@
+mod,class,target,kind,method,at_value,at_target
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/BossHealthOverlayMixin.class,net/minecraft/client/gui/components/BossHealthOverlay,Inject,drawBar,HEAD,
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/EnderEyeUseMixin.class,net/minecraft/world/item/EnderEyeItem,Inject,useOn,HEAD,
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/ExplosionMixin.class,net/minecraft/server/level/ServerLevel,ModifyVariable,explode,HEAD,
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/IceBlockMixin.class,net/minecraft/world/level/block/IceBlock,Inject,playerDestroy,TAIL,
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/LivingEntityMixin.class,net/minecraft/world/entity/LivingEntity,Inject,isDamageSourceBlocked,HEAD,
+BOMD-Forge-1.20.1-1.1.2,com/cerbon/bosses_of_mass_destruction/mixin/NaturalSpawnerMixin.class,net/minecraft/world/level/NaturalSpawner,Inject,isValidSpawnPostitionForType,RETURN,
