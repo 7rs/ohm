@@ -72,6 +72,17 @@ File: `config/defaultoptions/extra/config/embeddium-options.json`
 | `quality.leaves_quality` | `FAST` | Opaque leaves (processing first). In this mode Embeddium also hides the faces between neighboring leaves. Values: `DEFAULT`, `FANCY`, `FAST`. |
 | `quality.enable_vignette` | `false` | Vignette off (the default is `true`). Chosen by the user (2026-11-30). The field is `enableVignette` of `SodiumGameOptions$QualitySettings` in the jar; the file writes it in snake_case like the keys above, and the author's instance wrote `"enable_vignette": false` after the switch was turned off. |
 
+### Better FPS - Render Distance
+
+File: `config/defaultoptions/extra/config/betterfpsdist.json`. The mod keeps its config through Cupboard (`CupboardConfig`, nested `{"key": {"key": value}}` objects). Cupboard reads the file on first use; if a top-level key is missing, its reader fills it from the defaults, deserializes again and writes the whole file back (read from the Cupboard 4.2 source: `CupboardConfig.load`), so the file holds only the two keys that differ. The mod's `CupboardConfig` is created at mod construction, but the file is read at the title screen (`initloadAll`) at the earliest, after Default Options (which runs when `Options.load` starts), so `extra/config/` should work (inference, not run). Check the first-launch log for a `Populated betterfpsdist.json` line; if it is missing, move the file to `config/`.
+
+| Key | Value | Reason |
+| --- | --- | --- |
+| `verticalScaling` | `1.0` | The default is `2.0`, which cuts the vertical range to half the render distance (about 73 % of Embeddium's sections at render distance 8, computed, not measured) and would leave gaps below and above the player where Distant Horizons does not draw. The author's advice for Distant Horizons is "vertical 100 %, horizontal 0 %" in the video options (`1.0` and `1.0` here): the cut becomes a sphere (about 42 % fewer sections, computed). |
+| `horizontalScaling` | `1.0` | The default in the code is `1.1` (its own description says `1.0`). `1.0` is the video option "0 %". |
+
+`affectEntities` stays `true`: at `1.0` and `1.0` the entity test is vanilla's sphere, so no entity range changes (Chloride's `entityDistanceX` 16384 and `entityDistanceY` stay in force).
+
 ### Distant Horizons
 
 File: `config/defaultoptions/extra/config/DistantHorizons.toml`

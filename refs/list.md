@@ -165,6 +165,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Colorwheel | colorwheel | modrinth | github.com/djefrey/Colorwheel |
 | Colorwheel Patcher | colorwheel-patcher | modrinth | github.com/djefrey/Colorwheel-Patcher |
 | Enhanced Celestials 2: Shader Support | enhanced-celestials-2-shader-support | modrinth | - |
+| Model Gap Fix | modelfix | modrinth | github.com/MehVahdJukaar/modefix-multi |
 
 ## Graphic Optimization
 
@@ -185,6 +186,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Kerria | kerria-opt | modrinth | github.com/decce6/Kerria |
 | BadOptimizations | badoptimizations | modrinth | github.com/imthosea/BadOptimizations |
 | RenderScale | renderscale | modrinth | github.com/Zolo101/RenderScale |
+| Better FPS - Render Distance | better-fps-render-distance | curseforge | github.com/someaddons/betterfpsdistances |
 
 ## Optimization
 
@@ -259,6 +261,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Botarium | botarium | modrinth | github.com/terrarium-earth/Botarium |
 | Resourceful Lib | resourceful-lib | modrinth | github.com/Team-Resourceful/ResourcefulLib |
 | Caelus API | caelus | modrinth | github.com/TheIllusiveC4/Caelus |
+| Cupboard | cupboard | curseforge | github.com/someaddons/cupboard |
 
 ## Resource Pack
 
