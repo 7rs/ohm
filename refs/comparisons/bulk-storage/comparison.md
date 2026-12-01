@@ -1,6 +1,6 @@
 # Bulk storage: Storage Drawers, Functional Storage, Sophisticated Storage, Iron Chests, or what the pack has
 
-Status: pending (user). Recommendation: hold Storage Drawers 12.15.1 until a scratch-world run passes (see "Before adding"); do not add Functional Storage, Sophisticated Storage or Iron Chests now.
+Status: decided by the user on 2026-12-01 (see the last line). Recommendation at the time of research: hold Storage Drawers 12.15.1 until a scratch-world run passes (see "Before adding"); do not add Functional Storage, Sophisticated Storage or Iron Chests now.
 
 Research date: 2026-12-01. Nothing was run in the game. Evidence labels: Measured (API, hashes, byte sizes, dates, class constants), Measured by reading (mods.toml, source at a tag or commit, config defaults, class references), Claimed (issue text, store pages, author statements), inference (reasoned, not checked).
 
@@ -165,4 +165,4 @@ Expected verdict if the test passes: add Storage Drawers 12.15.1 (Modrinth, `sid
 - `refs/comparisons/bulk-storage/scripts/run_scan.sh` (scan and compare commands)
 - `refs/comparisons/bulk-storage/data/` (`candidates.tsv`, `pack_jar_hashes.tsv`, `mixin_rows_pack_and_candidates.tsv`, `mixin_compare_*.txt`, `issues_selected.tsv`)
 
-Decision: pending (user).
+Decision (user, 2026-12-01): add Storage Drawers 12.15.1 on the defaults; the five checks above gate the merge of the pull request. Functional Storage, Sophisticated Storage and Iron Chests are not added.

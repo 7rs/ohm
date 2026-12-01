@@ -912,6 +912,11 @@ hash = "8bd74dbc38697092f1beafe030c4965a1af0c1e1311e3a22068f27c8f469b634"
 metafile = true
 
 [[files]]
+file = "mods/storagedrawers.pw.toml"
+hash = "7d8f3a08fd4332475ce3930c7fd775c6cfc044ef8c81b8368fbd7bd19ead2012"
+metafile = true
+
+[[files]]
 file = "mods/structure-layout-optimizer.pw.toml"
 hash = "c883fbd7c5269b232737d5b20061651138c60eddcb4cead64bfd56e750f470e8"
 metafile = true

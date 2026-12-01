@@ -62,6 +62,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Doggy Talents Next | doggy-talents-next | modrinth | github.com/DashieDev/DoggyTalentsNext |
 | Spartan Shields | spartan-shields | modrinth | github.com/ObliviousSpartan/SpartanShields |
 | Sophisticated Backpacks | sophisticated-backpacks | modrinth | github.com/P3pp3rF1y/SophisticatedBackpacks |
+| Storage Drawers | storagedrawers | modrinth | github.com/jaquadro/StorageDrawers |
 
 ## Addon/Plugin
 

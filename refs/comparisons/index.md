@@ -63,7 +63,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 | [dimension-rpg](#dimension-rpg) | 12-01 | DivineRPG: hold (a second whole-world mod, frozen 1.20 branch, inventory-swap crash) | Not added (the user chose the other two, 12-01) |
 | [terraria-bosses](#terraria-bosses) | 12-01 | Terramity: add with conditions (needs Caelus API, 7 keys, third gun system, no release since 2025-01) | Added 12-01 |
 | [nuclear-tech](#nuclear-tech) | 12-01 | HBM's Nuclear Tech Modernized: hold (pre-alpha, duplicates Mekanism radiation, terrain-removing nukes) | Pending, not added |
-| [bulk-storage](#bulk-storage) | 12-01 | Storage Drawers 12.15.1: hold until a scratch-world run; Functional Storage, Sophisticated Storage and Iron Chests not now | Pending, not added |
+| [bulk-storage](#bulk-storage) | 12-01 | Storage Drawers 12.15.1: hold until a scratch-world run; Functional Storage, Sophisticated Storage and Iron Chests not now | Added 12-01 (12.15.1, before the scratch-world run) |
 
 ## Rendering and display
 
@@ -313,7 +313,7 @@ Topics with `comparison.md` only: `create-flywheel`, `enum-values-memory`, `flyw
 - Conflicts: 0 hard Mixin conflicts against 194 jars (4,997 Mixin rows); no installed Mixin targets a storage mod class; no tag overlap with Almost Unified. Create threshold switch crash (issue 1305, 12.15.0) was fixed by commit `fa13651` in 12.15.1 (the issue is still open; the link is inference). Claimed, not reproduced: duplication of the new Push and Pull upgrades with a smeltery (issue 1309, 12.15.1; Tinkers' Construct is not installed), a Mekanism logistical transporter freeze (issue 1130, 12.0.3, 2024), Jade count display problems on 1.20.1 (issues 1256, 1306), an FPS cost (issue 1216). Untested: a hopper into a drawer beside Harium's Lithium hopper Mixins, GraveStone with a broken drawer (its contents are in the item's NBT), AE2's storage bus, Create's packager and Mekanism's transporters on drawers (all use the standard item capability: inference). Optimized Block Entities and Chloride's fast chests do not touch drawers (read).
 - Settings: none required, nothing for keys. If the scratch test shows Push and Pull duplication: `enableUpgrade = false` in the config group `Upgrades`, sections `Push` and `Pull`, in `config/` (file expected `storagedrawers-common.toml`, not verified).
 - Scratch-world test (five checks in `comparison.md`): clean log and Jade counts; vanilla hopper, Mekanism transporter, AE2 storage bus, Create packager and funnel into and out of drawers; Push and Pull upgrades; frame time with 40 or more drawers in view, with and without a shader pack; save and reload.
-- Decision: pending (user). Open questions: add now or after the scratch test, allow Push and Pull or switch them off from the start. Files: `refs/comparisons/bulk-storage/`.
+- Decision 2026-12-01 (user): add Storage Drawers 12.15.1 ("Drawersは入れるか"). The scratch-world run was not made a condition, so it was added on the defaults (no config, Push and Pull on) and the five checks are the gate before the pull request is merged. Sophisticated Storage and Functional Storage stay out; Sophisticated Storage can be added later without a new library. Files: `refs/comparisons/bulk-storage/`.
 
 ## Resource packs
 
