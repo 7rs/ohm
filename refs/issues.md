@@ -370,6 +370,15 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
 - Terramity is a third gun system next to TaCZ and Superb Warfare (right click fires); whether its handler ignores a TaCZ gun in hand is inference. It overrides the vanilla loot tables `entities/hoglin` (the hoglin loses leather), `entities/villager` and `blocks/spawner` (no installed jar ships those paths), injects a biome into the overworld noise settings and has 2 core shaders. Behavior with Distant Horizons, Turbo for DH, Oculus and Deeper and Darker was not run. (`unverified`)
 - Terramity bosses (450 to 1000 health) have no data in L2 Hostility or Improved Mobs, so they get the generic rules; the scaling on top was not computed. GraveStone Mod with Terramity's 179 Curios accessories was not tested. (`unverified`)
 
+## Storage Drawers (added 2026-12-01)
+
+- Storage Drawers 12.15.1: the Push and Pull upgrades (new in 12.15) have an open duplication report with a smeltery (issue 1309; Tinkers' Construct is not installed, so the exact case does not apply). Both stay on (the defaults). If a copy shows with a chest or a Mekanism transporter, set `enableUpgrade = false` for Push and Pull (`refs/comparisons/bulk-storage/comparison.md`, Settings needed). (`unverified`)
+- Storage Drawers: transfers with AE2's storage bus, Create's packager and funnels, Mekanism's logistical transporters and a vanilla hopper (Harium carries Lithium's hopper Mixins) into and out of drawers were not run. Open reports: a watchdog stop with a transporter (issue 1130, 12.0.3, 2024, no reply), a duplicated or lost count (not reproduced). (`unverified`)
+- Storage Drawers: Jade's count display is reported wrong on 1.20.1 Forge (issues 1256 and 1306, open; a 12.15.1 user says exact counts are gone). (`open`)
+- Storage Drawers: each drawer draws up to 4 3D item models and the quantity text within 20 blocks. Issue 1216 (many drawers drop 160-180 FPS to 30-40, the shroud key restores it) is a claim without a version or mod list. Frame time with 40 or more drawers, with and without a shader pack, was not measured. (`unverified`)
+- Storage Drawers 12.15.0 crashed a server with Create's threshold switch (issue 1305, still open). The 12.15.1 commit `fa13651` ("Fix non-sided io crash") changes the controller and trim block entities to return an empty capability in that case; the link to the issue is inference. (`resolved` by reading, not run)
+- Storage Drawers: a broken drawer carries its contents in the item's NBT; whether GraveStone Mod keeps them in a grave was not tested. (`unverified`)
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)
