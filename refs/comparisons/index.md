@@ -17,6 +17,8 @@ Each topic is `refs/comparisons/<topic>/`.
 | File | Content |
 | --- | --- |
 | `comparison.md` | The result. Always present |
+| `candidates.md` | The candidates that passed the filter, "no mod", and the excluded ones with the reason. Only in a topic with 4 or more candidates (fan-out of 2026-12-02) |
+| `profiles/<slug>.md` | One file per candidate from `mod-profiler`: the facts of that candidate, no comparison, in a fixed section order. Same topics as `candidates.md` |
 | `00_scope.md` | Question, market, criteria, weights |
 | `products.csv`, `measurements.csv` | Ledger of candidates and measured values |
 | `sources.md`, `coverage_report.md` | Sources and what was not covered |
