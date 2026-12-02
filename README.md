@@ -126,17 +126,31 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 
 ### Install on your server
 
-The server needs Java 17. Use an empty server directory.
+Use an empty server directory.
 
-1. Install Forge:
+1. Install Java 17.
+
+   <details>
+   <summary>Install Java 17 with a package manager</summary>
+
+   | Platform | Command |
+   | --- | --- |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install openjdk-17-jre-headless` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S jre17-openjdk-headless` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install java-17-openjdk-headless` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add openjdk17-jre-headless` |
+
+   </details>
+
+2. Install Forge:
 
    ```sh
    curl -LO https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar
    java -jar forge-1.20.1-47.4.28-installer.jar --installServer
    ```
 
-2. Download `packwiz-installer-bootstrap.jar` from the [latest release](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest) into the same directory.
-3. Install the server-side mods and configs:
+3. Download `packwiz-installer-bootstrap.jar` from the [latest release](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest) into the same directory.
+4. Install the server-side mods and configs:
 
    ```sh
    java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/7rs/ohm/main/modpacks/ohm/pack.toml
@@ -144,7 +158,7 @@ The server needs Java 17. Use an empty server directory.
 
    `-g` turns off the GUI. `-s server` skips client-only mods.
 
-4. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
+5. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
 
 ## Update
 
@@ -157,7 +171,7 @@ The server needs Java 17. Use an empty server directory.
 ### Update on your server
 
 1. Stop the server and back up the world.
-2. Run the command of step 3 of [Install on your server](#install-on-your-server) again in the server directory.
+2. Run the command of step 4 of [Install on your server](#install-on-your-server) again in the server directory.
 3. Start the server.
 
 ## Contributing
