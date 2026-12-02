@@ -124,13 +124,6 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 3. In Prism Launcher, click **Add Instance**, choose **Import**, select the `.mrpack` file under **Local file** and click **OK**.
 4. Prism Launcher creates an instance with Minecraft 1.20.1 and Forge 47.4.28 and downloads the mods. Launch the instance.
 
-Notes:
-
-- Minecraft 1.20.1 requires Java 17.
-- Memory and JVM arguments are not part of the pack. Set them in the instance settings, under **Java**.
-- Default Options applies the first-launch client defaults (video options, enabled resource packs, client mod settings). It writes a file only when it does not exist yet.
-- No shader pack is selected at first launch. Select one under **Options** > **Video Settings** > **Shader Packs**.
-
 ### Install on your server
 
 The server needs Java 17. Use an empty server directory.
@@ -153,10 +146,6 @@ The server needs Java 17. Use an empty server directory.
 
 4. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
 
-Notes:
-
-- Files under `defaultconfigs/` apply to new worlds only. A world that already has its own `serverconfig/<modid>-server.toml` keeps it.
-
 ## Update
 
 ### Update on your PC
@@ -174,8 +163,6 @@ Settings you changed in the old instance (key bindings, video options, the shade
 1. Stop the server and back up the world.
 2. Run the command of step 3 of [Install on your server](#install-on-your-server) again in the server directory.
 3. Start the server.
-
-Files shipped under `config/` are overwritten on every update. Change them in this repository, not on the server.
 
 ## Contributing
 
