@@ -82,7 +82,7 @@ hash = "17f32cc72ea8ea44022704dbc7a19c805c32fb84fc73270bf8e9ef316eee18e4"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7bce71ce5277044c3607e0534325a0e5d81f857d08a3c9d12aab0503f83d7bc7"
+hash = "582fd1e84430fde74f9bfa363ddd89eeb0a1b6ca4222db624a32c35bc2047aea"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -756,6 +756,11 @@ hash = "5f5ae83e022377bb87eaf4eef68adffb7958f682f74cd24427f303b6d2a123ce"
 metafile = true
 
 [[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "11a52fe3ca031baf3f9425b0ac98bc79c8818bc261ee8f59ee7d322193902658"
+metafile = true
+
+[[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "679fa8f3b49b9ed3fbcb29d6ccdb99bce465faa01f9cec000464ac8d4fbe134f"
 metafile = true
@@ -773,6 +778,11 @@ metafile = true
 [[files]]
 file = "mods/obe.pw.toml"
 hash = "aca6c42c4d926c00adedf53eee7e7611da453cb9cf4035f234cf0910c0faaf46"
+metafile = true
+
+[[files]]
+file = "mods/occultism.pw.toml"
+hash = "2b4193156e0322eb82ce6dd168530cdcc77c64c186e277eec788f5bb30a22271"
 metafile = true
 
 [[files]]
@@ -893,6 +903,11 @@ metafile = true
 [[files]]
 file = "mods/small-ships.pw.toml"
 hash = "94496c76ed94dd7170681e9fafc4125c7f8405318fbadbbb1a0044e5bec7423d"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "b592adf84840a655afc338c00be282ebe451a295a3ef73ec9d6c54e84a7803c2"
 metafile = true
 
 [[files]]

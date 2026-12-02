@@ -388,6 +388,17 @@ Evidence: `refs/comparisons/vehicles/` (`gh_issues.md` has the issue digest). No
 - Model Gap Fix 1.15: the tracker of the mod has open reports on the same shader stack: Oculus with a torch in hand shows a white line (issue 61, no maintainer reply, a second user confirms), and block gaps remain on 1.20.1 (issues 55 and 60). Whether it clears the BSL seam dots above (Oculus issue 592) is not known. Check in the game: block seams and flat items in hand, a torch in hand in a dark cave, BSL on and off. If the white line appears or the seams do not change, remove it. (`unverified`)
 - Model Gap Fix and Create 6.0.8: Create calls `TextureAtlasSprite.uvShrinkRatio()` for its fluid meshes; with the mod the block atlas value is 0, so the fluid UVs lose the inset too. The effect on fluid edges was not run. On macOS the block fix is off by default (the mod's own config), item quads keep a small indent. Raising `mipmapLevels` above 0 raises the atlas bleeding risk (the pack ships 0). (`unverified`)
 
+## Occultism, Modonomicon, SmartBrainLib (added 2026-12-02)
+
+- Nothing was run in the game: not the first launch, a dedicated server, a ritual, a spirit job, the Third Eye shader, Distant Horizons or Oculus. "Loads on Forge 1.20.1" is from `mods.toml` (javafml `[47,)`; the jar hashes match the Modrinth files). (`unverified`)
+- Occultism's `key.occultism.backpack` (default B) is unbound in `keybindings.txt`. Whether the mapping exists when Default Options applies the file was not run; Punchy Moves' late mappings were missed on 2026-11-29 (see Key Bindings in `refs/settings.md`). Check the first-launch log: if the mapping stays on B, add the `key_` line to `config/defaultoptions/extra/options.txt`. (`unverified`)
+- A Guardian familiar cancels a lethal hit to its player (1 to 5 lives, +1 per blacksmith upgrade; health set to 1, Regeneration II and Absorption II). No config key switches it off (none found in `OccultismServerConfig`). It is a death save in a hardcore pack, known when the user chose Occultism (2026-12-02). Goety's Totem of Souls and Arca are not installed; if added, which save takes the hit first is untested. (`by design`)
+- AllTheLeaks (installed) has three mixins on Occultism classes (`OccultismCapabilitiesMixin`, `MinerSpiritItemMixin`, `SoulGemItemMixin`); `SoulGemItemMixin` carries `@CompatibleHashes` and its match against 1.158.0 was not computed (the 1.158.0 source equals 1.157.0). If the hash does not match, AllTheLeaks skips that mixin (read from its code, not run). (`unverified`)
+- Occultism's description mentions void-dimension mining and a Dimensional Battlefield; neither is in 1.158.0 (they belong to the 26.x line). The 1.20.1 line got 3 releases in 2026, the last on 2026-06-04. (`by design`)
+- No per-tick cost was measured: spirit goals scan blocks and entities, and nothing caps the number of spirits or familiars. Measure with `spark` on a test instance (`docs/benchmark.md`). (`unverified`)
+- Modonomicon 1.79.3 and SmartBrainLib 1.15 have no Mixin and no client-only flag; their ranges (`[1.79.0,)`, `[47.1.28,)`) are met. Curios 5.14.1 and GeckoLib 4.8.4 (pinned) are inside Occultism's ranges (`[5.2.0-beta.1,)`, `[4.4,)`). (`unverified`)
+
+
 ## Resolved
 
 - GPUBooster was a Fabric-only jar. It was replaced with the Forge build `1.0.5.1-forge`. (`resolved`)

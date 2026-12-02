@@ -44,3 +44,4 @@ key_keybind.name.EMOTE_WHEEL:key.keyboard.unknown:NONE
 key_key.parcool.crawl:key.keyboard.tab:NONE
 key_key.presencefootsteps.settings:key.keyboard.unknown:NONE
 key_key.ad_astra.open_radio:key.keyboard.unknown:NONE
+key_key.occultism.backpack:key.keyboard.unknown:NONE
