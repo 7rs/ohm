@@ -26,6 +26,12 @@ json_ok() {
   fi
 }
 
+branch=$(git symbolic-ref --short -q HEAD)
+case "$branch" in
+  ''|main|dev|mod/?*|ci/?*|feat/?*) ;;
+  *) warn "branch $branch is not main, dev, mod/*, ci/* or feat/*: rename it with git branch -m before you push" ;;
+esac
+
 pack=modpacks/ohm
 refs=.claude/refs
 

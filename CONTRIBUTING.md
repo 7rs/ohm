@@ -29,7 +29,8 @@ One branch per category (prefix), not one per topic.
 - `feat/` covers all of them. When the work is expected to touch several categories (for example the pack and CI), use one `feat/` branch for it instead of one branch per category.
 - Branch from `dev`, never from `main`. This holds for any tool that creates the branch for you (for example a Claude Code cloud session): check the base before the first commit.
 - Do not reuse the branch of a pull request that was merged or closed, not even in the same session: cut a new one from `dev`.
-- A branch name that does not start with one of the prefixes above is not allowed. This holds for names a tool generates, such as `ccr-*` from a Claude Code cloud session. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a pushed `ccr-*` stays on the remote. GitHub does not enforce this: it is a convention.
+- Only `main`, `dev`, `mod/<name>`, `ci/<name>` and `feat/<name>` may exist on the remote. Creating any other branch is not allowed. This holds for names a tool generates, such as `ccr-*` and `claude/*` from a Claude Code cloud session, and an instruction of a tool to use such a name does not override it. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a stray one stays on the remote.
+- A branch with any other name that reaches the remote is deleted at once (`git push origin --delete <name>`, or the branch list on GitHub), and nothing is merged from it. The ruleset `branch-names` ([`.github/rulesets/branch-names.json`](.github/rulesets/branch-names.json)) blocks the creation on GitHub; the pre-commit hook warns about the current branch.
 - `ci/` carries CI changes and nothing else.
 
 ## Pull requests
@@ -71,7 +72,7 @@ This and [documentation](#documentation) are the only direct pushes to `dev`. A 
 
 A change that touches only `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `.claude/` (the subagents and `.claude/refs/`) or `docs/` is pushed to `dev` directly, without a topic branch. A change to `CLAUDE.md` alone is one of these.
 
-If a Claude Code cloud session starts on a `ccr-*` branch, do not rename it for such a change: switch to `dev`, bring it up to date with `origin/dev`, then commit and push `dev`.
+If a Claude Code cloud session starts on a branch with a tool-generated name (`ccr-*`, `claude/*`), do not rename it for such a change: switch to `dev`, bring it up to date with `origin/dev`, then commit and push `dev`.
 
 Documentation that belongs to a topic (for example `.claude/refs/list.md` and `docs/modlist.md` for an added mod) goes in that topic's branch.
 
@@ -83,10 +84,13 @@ Documentation that belongs to a topic (for example `.claude/refs/list.md` and `d
 git config core.hooksPath .githooks
 ```
 
+A cloud session does not run that command, so the hook does not run there: the ruleset is the enforcement and the hook is only a warning.
+
 It is one POSIX `sh` file, and Git runs hooks through `sh` on every OS (Git for Windows ships it). It needs `packwiz` on `PATH` for the index check. The JSON check uses `jq`, or PowerShell on Windows, and is skipped when neither exists.
 
 | Staged change | Warning |
 | --- | --- |
+| Any commit | The current branch is not `main`, `dev`, `mod/*`, `ci/*` or `feat/*` |
 | A metafile added or removed | `.claude/refs/list.md` or `docs/modlist.md` not staged, a slug missing from or left in them |
 | A shader pack metafile | `side` is not `"client"` |
 | `modpacks/ohm/` | `modpacks/ohm/index.toml` or `modpacks/ohm/pack.toml` is not what `packwiz refresh` gives |
@@ -101,4 +105,5 @@ GitHub enforces these. Do not change them without a reason. Rulesets are kept in
 | --- | --- |
 | Ruleset `main` | Require a pull request (0 approvals, merge commit only), require `build (modrinth)` and `build (curseforge)`, restrict deletions, block force pushes |
 | Ruleset `dev` | Restrict deletions, block force pushes |
+| Ruleset `branch-names` | Restrict creations of every branch except `main`, `dev`, `mod/*`, `ci/*` and `feat/*` (no bypass) |
 | **Settings → General → Pull Requests → Automatically delete head branches** | On |
