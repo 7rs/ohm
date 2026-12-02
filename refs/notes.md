@@ -347,3 +347,30 @@ The user asked about Occultism, Blood Magic, Malum and Alchemistry beside Iron's
 - Goety: added 2026-12-02; the settings and constraints are in the section above.
 - If Blood Magic is added: run a dedicated server first (#2194, `GenericHandler` sends a packet on a Ritual Diviner click with no side check). It has no key bound and needs no config. Its HP fallback and the dagger near 2 HP are design choices for a hardcore pack. Patchouli is installed.
 - Not profiled (found by search): Theurgy (Occultism's author), Hex Casting, Hexalia, Spell Engine, Mahou Tsukai, Enchanted: Witchcraft. Ars Nouveau stays "not chosen" (2026-11-24).
+
+## Reviewed 2026-12-02: healing items (not added, decision pending)
+
+The user asked for healing-item enhancement, then for how much and what kind. The comparison `healing-items` (`refs/comparisons/index.md`) recommends adding Medical Remedies, holding Bandagez and rejecting ShineaL's Bandages; nothing is added until the user decides.
+
+- If Medical Remedies is added: Modrinth `medical-remedies` 1.3.0.0 (2026-11-08), `side = "both"`, no library, no config, no key binding; nothing is shipped. Heals 4 to 20 HP per use (Medkit 20 HP and Regeneration I; First Aid Kit 16; Bandages 12; Stimpack 8; Band-Aid 4), no side effects, no injury system. Check in game: the Morphine brewing chain and a shift-heal on another player. It registers an Immunity effect that no item gives and never registers its config (inference: a command that applies the effect may throw).
+- Do not add Bandagez beside the held TaCZ Bleeding decision (both add Bleeding; Bandagez also fractures). Do not add ShineaL's Bandages (dev build, no source, no update since 2024-06-19). First Aid stays out (not wanted unless asked; it turns natural regeneration off for good).
+- PlayerRevive: a downed player cannot use items on self; a helper can treat the downed player with Medical Remedies. A heal does not stop the bleed-out timer.
+
+## Reviewed 2026-12-02: armor enhancement (not added, decision pending)
+
+The user asked whether an armor-enhancement mod exists, then how much it enhances. The comparison `armor-enhancement` (`refs/comparisons/index.md`) recommends holding Immersive Armors and Armor Set Bonuses and rejecting Armory (RPG Series) for now; nothing is added until the user decides.
+
+- If Immersive Armors is added: Modrinth `immersive-armors` 1.7.3+1.20.1 (2026-11-27), `side = "both"`, no library, no key binding. Gameplay settings are enforced, so they go in `config/` (the file name was not read): `lootChance` 0.025, `mobEntityUseImmersiveArmorChance` 0.5 (mobs wear its pieces; set lower or 0 for a hardcore run only if the user wants), `enableEffects` true; HUD and glint settings go under `extra/config/`. Shared hooks with Oculus, Caelus, Punchy Moves and Shoulder Surfing Reloaded (`CapeLayer.render`, a plain `@Redirect` pair, not hard); shader behaviour untested.
+- If Armor Set Bonuses is added: Modrinth `armor-set-bonuses` 20.17.1, Architectury is installed; keys Left Control, N and M are not restricted. Strength I (iron), Resistance I (netherite) and +4 max health (diamond) are strong in a hardcore pack; consider editing the defaults, and add config for Terramity's sets if wanted.
+- Do not add Armory (RPG Series) without Spell Engine, Spell Power, Armor Model API and the four RPG Series class mods (Paladins, Wizards, Archers, Rogues) that supply the base items; it is a second spell system beside Iron's Spells, and Spell Engine's `bypass_spell_hotbar` is left Alt. Knight Quest (needs Knight Lib), Better Tools and Armor, Epic Knights and Reforged Armor were listed, not profiled.
+
+## Reviewed 2026-12-02: max health (not added, decision pending)
+
+The user asked for a max-health increase mod, then how much and what kind. The comparison `max-health` (`refs/comparisons/index.md`) recommends holding all but Vital XP; nothing is added until the user decides.
+
+- The pack already has about 180 HP of sources on paper (Terramity's base-changing items 76, Aether life shards 20, Botania's Odin ring 20, L2 Complements' Sculkium armor 20, Iron's health orbs 24), and AttributeFix lifts the cap to 1,000,000. A new source adds to that, not to 20.
+- Base writers do not share a pack with Terramity's rings: Heart Crystals and Simple Life Crystals set the base absolutely at each use and respawn, Vital XP rewrites it every tick, Customizable Player Health sets it at every login and respawn. Healing Pretty Good writes modifiers and stacks with everything. Never install two base writers together.
+- If Simple Life Crystals is added (lowest risk): Modrinth `simple-life-crystals` 1.2.1, `side = "both"`, no dependency, no Mixin; config `config/LifeCrystalConfigs.toml` (COMMON, 23 keys; mods write their file at first launch, so a shipped value goes in `config/`). Default +2 HP per crystal and 10 uses per player.
+- If Healing Pretty Good is added: Modrinth `healing-pretty-good` 1.5.3, `side = "both"`, bundles MixinExtras 0.5.4; config `config/healpgood-common.toml` (name inferred); its art licence is All Rights Reserved with use through the Modrinth or CurseForge pages (a reading, not decided for an `.mrpack`).
+- Do not add Vital XP 0.5 (rewrites the base every tick, unguarded `/vitalxp`, division by zero, a HUD that never draws). Scaling Health is not recommended (no longer maintained).
+- First-launch check, decisive for any base writer: whether a respawn restores a worn Terramity ring's bonus (Curios).

@@ -1,0 +1,7 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.EnderdragonMixin	net.minecraft.world.entity.boss.enderdragon.EnderDragon	CLASS				
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.EnderdragonMixin	net.minecraft.world.entity.boss.enderdragon.EnderDragon	Inject	tickDeath()V	INVOKE	Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;remove(Lnet/minecraft/world/entity/Entity$RemovalReason;)V	onDeathAnimationEnd
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.EnderdragonMixin	net.minecraft.world.entity.boss.enderdragon.EnderDragon	Inject	tickDeath()V	HEAD		dropSouls
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.PlayerDataMixin	net.minecraft.world.entity.player.Player	CLASS				
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.PlayerDataMixin	net.minecraft.world.entity.player.Player	Inject	addAdditionalSaveData	HEAD		onSave
+healing-pretty-good/healpgood-1.4.1F.jar		net.deadlydiamond98.healpgood.mixin.PlayerDataMixin	net.minecraft.world.entity.player.Player	Inject	readAdditionalSaveData	HEAD		onLoad

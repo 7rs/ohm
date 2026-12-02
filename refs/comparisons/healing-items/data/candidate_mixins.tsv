@@ -1,0 +1,4 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+cand/marbledsfirstaid-1.20.1forge-1.3.0.0.jar		com.marbledhubb.medical_remedies.mixin.AreaEffectCloudMixin	net.minecraft.world.entity.AreaEffectCloud	CLASS				
+cand/marbledsfirstaid-1.20.1forge-1.3.0.0.jar		com.marbledhubb.medical_remedies.mixin.PotionItemMixin	net.minecraft.world.item.PotionItem	CLASS				
+cand/marbledsfirstaid-1.20.1forge-1.3.0.0.jar		com.marbledhubb.medical_remedies.mixin.ThrownPotionMixin	net.minecraft.world.entity.projectile.ThrownPotion	CLASS				
