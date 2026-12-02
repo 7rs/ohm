@@ -1,0 +1,131 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.AbstractArrowMixin	net.minecraft.world.entity.projectile.AbstractArrow	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.AbstractArrowMixin	net.minecraft.world.entity.projectile.AbstractArrow	Inject	canHitEntity(Lnet/minecraft/world/entity/Entity;)Z	HEAD		canHitEntity
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.AbstractClientPlayerMixin	net.minecraft.client.player.AbstractClientPlayer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.AbstractClientPlayerMixin	net.minecraft.client.player.AbstractClientPlayer	Inject	getModelName	HEAD		getLichModelName
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ApplyBonusCountMixin	net.minecraft.world.level.storage.loot.functions.ApplyBonusCount	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ApplyBonusCountMixin	net.minecraft.world.level.storage.loot.functions.ApplyBonusCount	ModifyVariable	run	INVOKE_ASSIGN	net/minecraft/world/item/enchantment/EnchantmentHelper.getItemEnchantmentLevel(Lnet/minecraft/world/item/enchantment/Enchantment;Lnet/minecraft/world/item/ItemStack;)I	goety$applyFortune
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ArrowItemMixin	net.minecraft.world.item.ArrowItem	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ArrowItemMixin	net.minecraft.world.item.ArrowItem	Inject	createArrow	RETURN		createArrow
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseContainerBlockEntityAccessor	net.minecraft.world.level.block.entity.BaseContainerBlockEntity	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseContainerBlockEntityAccessor	net.minecraft.world.level.block.entity.BaseContainerBlockEntity	Accessor	lockKey			goety$getLockKey
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseContainerBlockEntityAccessor	net.minecraft.world.level.block.entity.BaseContainerBlockEntity	Accessor	lockKey			goety$setLockKey
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseFireBlockMixin	net.minecraft.world.level.block.BaseFireBlock	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseFireBlockMixin	net.minecraft.world.level.block.BaseFireBlock	Inject	getState	HEAD		getState
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BaseFireBlockMixin	net.minecraft.world.level.block.BaseFireBlock	Inject	entityInside	HEAD		entityInside
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BlockPlaceContextMixin	net.minecraft.world.item.context.BlockPlaceContext	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BlockPlaceContextMixin	net.minecraft.world.item.context.BlockPlaceContext	Inject	canPlace()Z	HEAD		goety_canPlace
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BlockStateBaseMixin	net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.BlockStateBaseMixin	net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase	Inject	getDestroyProgress	HEAD		goety$sealedCannotBeMined
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.CampfireBlockMixin	net.minecraft.world.level.block.CampfireBlock	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.CampfireBlockMixin	net.minecraft.world.level.block.CampfireBlock	Inject	entityInside	HEAD		entityInside
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusFlowerBlockMixin	net.minecraft.world.level.block.ChorusFlowerBlock	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusFlowerBlockMixin	net.minecraft.world.level.block.ChorusFlowerBlock	Inject	canSurvive	HEAD		canSurvive
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusFlowerBlockMixin	net.minecraft.world.level.block.ChorusFlowerBlock	Inject	randomTick	HEAD		randomTick
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusPlantBlockMixin	net.minecraft.world.level.block.ChorusPlantBlock	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusPlantBlockMixin	net.minecraft.world.level.block.ChorusPlantBlock	Inject	getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;	RETURN		getStateForPlacement
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusPlantBlockMixin	net.minecraft.world.level.block.ChorusPlantBlock	Inject	Lnet/minecraft/world/level/block/ChorusPlantBlock;getStateForPlacement(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;	RETURN		getStateForPlacement
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusPlantBlockMixin	net.minecraft.world.level.block.ChorusPlantBlock	Inject	canSurvive	HEAD		canSurvive
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ChorusPlantBlockMixin	net.minecraft.world.level.block.ChorusPlantBlock	Inject	updateShape	RETURN		updateShape
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ClientModLoaderAccessor	net.minecraftforge.client.loading.ClientModLoader	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ClientModLoaderAccessor	net.minecraftforge.client.loading.ClientModLoader	Accessor	error			getError
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnchantRandomlyFunctionMixin	net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnchantRandomlyFunctionMixin	net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction	ModifyVariable	run	STORE		filterEnchants
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnchantmentHelperMixin	net.minecraft.world.item.enchantment.EnchantmentHelper	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnchantmentHelperMixin	net.minecraft.world.item.enchantment.EnchantmentHelper	Inject	getEnchantmentLevel(Lnet/minecraft/world/item/enchantment/Enchantment;Lnet/minecraft/world/entity/LivingEntity;)I	RETURN		goety$virtualEnchantFromEffect
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnderDragonMixin	net.minecraft.world.entity.boss.enderdragon.EnderDragon	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EnderDragonMixin	net.minecraft.world.entity.boss.enderdragon.EnderDragon	Inject	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z	HEAD		hurt
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	ModifyVariable	turn	HEAD		I$XRotate
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	ModifyVariable	turn	HEAD		I$YRotate
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	isAlliedTo(Lnet/minecraft/world/entity/Entity;)Z	HEAD		goety2$isAlliedTo
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	canCollideWith(Lnet/minecraft/world/entity/Entity;)Z	HEAD		canCollideWith
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	push(DDD)V	HEAD		push
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	isSwimming	HEAD		isSwimming
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V	TAIL		playStepSound
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	makeStuckInBlock(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V	HEAD		makeStuckInBlock
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	fireImmune	HEAD		fireImmune
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	getLightLevelDependentMagicValue	HEAD		goetyLightLevelMagicValue
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityMixin	net.minecraft.world.entity.Entity	Inject	canSpawnSprintParticle	HEAD		canSpawnSprintParticle
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityRenderersMixin	net.minecraft.client.renderer.entity.EntityRenderers	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.EntityRenderersMixin	net.minecraft.client.renderer.entity.EntityRenderers	Inject	createPlayerRenderers(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;	INVOKE	Lcom/google/common/collect/ImmutableMap$Builder;build()Lcom/google/common/collect/ImmutableMap;	createLichRenderer
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FireBlockAccessor	net.minecraft.world.level.block.FireBlock	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FireBlockAccessor	net.minecraft.world.level.block.FireBlock	Invoker	setFlammable			callSetFlammable
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FlowingFluidMixin	net.minecraft.world.level.material.FlowingFluid	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FlowingFluidMixin	net.minecraft.world.level.material.FlowingFluid	Inject	canHoldFluid	HEAD		canHoldFluid
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FrogMixin	net.minecraft.world.entity.animal.frog.Frog	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.FrogMixin	net.minecraft.world.entity.animal.frog.Frog	Inject	canEat(Lnet/minecraft/world/entity/LivingEntity;)Z	HEAD		canEat
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.GuiGraphicsMixin	net.minecraft.client.gui.GuiGraphics	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.GuiGraphicsMixin	net.minecraft.client.gui.GuiGraphics	Inject	renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V	HEAD		renderFocusCooldown
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ItemEntityMixin	net.minecraft.world.entity.item.ItemEntity	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ItemEntityMixin	net.minecraft.world.entity.item.ItemEntity	Inject	hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z	HEAD		hurt
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LevelMixin	net.minecraft.world.level.Level	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LevelMixin	net.minecraft.world.level.Level	Inject	destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;I)Z	HEAD		goety$keepSealedBlocks
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LevelRendererMixin	net.minecraft.client.renderer.LevelRenderer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LevelRendererMixin	net.minecraft.client.renderer.LevelRenderer	Inject	renderLevel	INVOKE	Lcom/mojang/blaze3d/systems/RenderSystem;applyModelViewMatrix()V	renderOverlays
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Invoker	getDamageAfterArmorAbsorb			goety$invokeGetDamageAfterArmorAbsorb
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Invoker	getDamageAfterMagicAbsorb			goety$invokeGetDamageAfterMagicAbsorb
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpSteps			goety$getLerpSteps
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpSteps			goety$setLerpSteps
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpX			goety$getLerpX
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpY			goety$getLerpY
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpZ			goety$getLerpZ
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpYRot			goety$getLerpYRot
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lerpHeadSteps			goety$setLerpHeadSteps
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	getMobType()Lnet/minecraft/world/entity/MobType;	HEAD		getMobType
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	dropExperience	HEAD		dropExperience
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z	HEAD		canAttack
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	isSensitiveToWater	HEAD		isSensitiveToWater
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	randomTeleport	HEAD		randomTeleport
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	jumpFromGround	HEAD		jumpFromGround
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	travelRidden	HEAD		travelRidden
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	updateInvisibilityStatus	TAIL		updateInvisibilityStatus
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z	HEAD		addEffect
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityMixin	net.minecraft.world.entity.LivingEntity	Inject	hasEffect	HEAD		goetyHasEffect
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityRendererMixin	net.minecraft.client.renderer.entity.LivingEntityRenderer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityRendererMixin	net.minecraft.client.renderer.entity.LivingEntityRenderer	Inject	isShaking(Lnet/minecraft/world/entity/LivingEntity;)Z	HEAD		isShaking
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LivingEntityRendererMixin	net.minecraft.client.renderer.entity.LivingEntityRenderer	ModifyVariable	render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	HEAD		goety$freezeStatue
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LocalPlayerMixin	net.minecraft.client.player.LocalPlayer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.LocalPlayerMixin	net.minecraft.client.player.LocalPlayer	Inject	rideTick()V	TAIL		rideTick
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MinecraftMixin	net.minecraft.client.Minecraft	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MinecraftMixin	net.minecraft.client.Minecraft	Inject	shouldEntityAppearGlowing	HEAD		shouldEntityAppearGlowing
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MobAccessor	net.minecraft.world.entity.Mob	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MobAccessor	net.minecraft.world.entity.Mob	Accessor	spawnType			setSpawnType
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MouseHandlerMixin	net.minecraft.client.MouseHandler	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.MouseHandlerMixin	net.minecraft.client.MouseHandler	Inject	turnPlayer	INVOKE	Lnet/minecraft/client/player/LocalPlayer;turn(DD)V	goetyOnTurnPlayer
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PatrolSpawnerMixin	net.minecraft.world.level.levelgen.PatrolSpawner	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PatrolSpawnerMixin	net.minecraft.world.level.levelgen.PatrolSpawner	Inject	spawnPatrolMember	HEAD		goetySpawnPatrolMember
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PlayerMixin	net.minecraft.world.entity.player.Player	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PlayerMixin	net.minecraft.world.entity.player.Player	Inject	interactOn(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;	HEAD		goetyInteractOn
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PlayerMixin	net.minecraft.world.entity.player.Player	Inject	playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V	HEAD		goetyLichStep
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PlayerRendererAccessor	net.minecraft.client.renderer.entity.player.PlayerRenderer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.PlayerRendererAccessor	net.minecraft.client.renderer.entity.player.PlayerRenderer	Invoker	setupRotations			limbs_setupRotations
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ProjectileMixin	net.minecraft.world.entity.projectile.Projectile	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ProjectileMixin	net.minecraft.world.entity.projectile.Projectile	Inject	canHitEntity(Lnet/minecraft/world/entity/Entity;)Z	HEAD		canHitEntity
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.RaidMixin	net.minecraft.world.entity.raid.Raid	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.RaidMixin	net.minecraft.world.entity.raid.Raid	ModifyVariable	spawnGroup	STORE		spawnCustomRaider
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.RaidMixin	net.minecraft.world.entity.raid.Raid	Inject	tick()V	HEAD		onTick
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.RaiderMixin	net.minecraft.world.entity.raid.Raider	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.RaiderMixin	net.minecraft.world.entity.raid.Raider	Inject	die	INVOKE	Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z	cancelBadOmenEffect
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ScreenEffectRendererMixin	net.minecraft.client.renderer.ScreenEffectRenderer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ScreenEffectRendererMixin	net.minecraft.client.renderer.ScreenEffectRenderer	Inject	renderScreenEffect(Lnet/minecraft/client/Minecraft;Lcom/mojang/blaze3d/vertex/PoseStack;)V	HEAD		renderSoulBurn
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SensorMixin	net.minecraft.world.entity.ai.sensing.Sensor	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SensorMixin	net.minecraft.world.entity.ai.sensing.Sensor	Inject	tick	INVOKE	Lnet/minecraft/world/entity/ai/sensing/Sensor;doTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V	mixinDoTick
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ServerLevelMixin	net.minecraft.server.level.ServerLevel	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.ServerLevelMixin	net.minecraft.server.level.ServerLevel	Inject	tickNonPassenger	FIELD	Lnet/minecraft/world/entity/Entity;tickCount:I	tickNonPassenger
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SlimePredicateMixin	net.minecraft.advancements.critereon.SlimePredicate	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SlimePredicateMixin	net.minecraft.advancements.critereon.SlimePredicate	Inject	matches(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;)Z	HEAD		matches
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SpinAttackEffectLayerMixin	net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.SpinAttackEffectLayerMixin	net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer	ModifyVariable	render*	STORE		selectSpinAttackTexture
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.StructureProcessorAccessor	net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.StructureProcessorAccessor	net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor	Invoker	getType			callGetType
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.StructureTemplateMixin	net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.StructureTemplateMixin	net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate	Inject	placeInWorld(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;Lnet/minecraft/util/RandomSource;I)Z	HEAD		repurposedstructures_preventAutoWaterlogging
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.VillagerMixin	net.minecraft.world.entity.npc.Villager	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.VillagerMixin	net.minecraft.world.entity.npc.Villager	Inject	thunderHit(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LightningBolt;)V	HEAD		goetyThunderHit
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.WitherBossMixin	net.minecraft.world.entity.boss.wither.WitherBoss	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.WitherBossMixin	net.minecraft.world.entity.boss.wither.WitherBoss	Inject	hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z	HEAD		hurt
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.compat.SiphonEnchantmentMixin	io.github.strikerrocker.vt.enchantments.SiphonEnchantment	CLASS				
+goety-2.5.61.1.jar		com.Polarice3.Goety.mixin.compat.SiphonEnchantmentMixin	io.github.strikerrocker.vt.enchantments.SiphonEnchantment	Inject	canEnchant|m_6081_	RETURN		canEnchant

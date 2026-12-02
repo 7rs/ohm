@@ -1,0 +1,51 @@
+tag	chemlib_items	installed_source	installed_items
+dusts/copper	chemlib:copper_dust	mekanism:forge	mekanism:dust_copper
+dusts/gold	chemlib:gold_dust	mekanism:forge	mekanism:dust_gold
+dusts/iron	chemlib:iron_dust	mekanism:forge	mekanism:dust_iron
+dusts/iron	chemlib:iron_dust	superb-warfare:forge	superbwarfare:iron_powder
+dusts/lead	chemlib:lead_dust	mekanism:forge	mekanism:dust_lead
+dusts/lithium	chemlib:lithium_dust	mekanism:forge	mekanism:dust_lithium
+dusts/osmium	chemlib:osmium_dust	mekanism:forge	mekanism:dust_osmium
+dusts/sulfur	chemlib:sulfur_dust	mekanism:forge	mekanism:dust_sulfur
+dusts/tin	chemlib:tin_dust	mekanism:forge	mekanism:dust_tin
+dusts/tungsten	chemlib:tungsten_dust	superb-warfare:forge	superbwarfare:tungsten_powder
+dusts/uranium	chemlib:uranium_dust	mekanism:forge	mekanism:dust_uranium
+ingots/aluminum	chemlib:aluminum_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/lead	chemlib:lead_ingot	mekanism:forge	mekanism:ingot_lead
+ingots/lead	chemlib:lead_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/lead	chemlib:lead_ingot	superb-warfare:forge	superbwarfare:lead_ingot
+ingots/nickel	chemlib:nickel_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/osmium	chemlib:osmium_ingot	mekanism:forge	mekanism:ingot_osmium
+ingots/osmium	chemlib:osmium_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/platinum	chemlib:platinum_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/silver	chemlib:silver_ingot	iceandfire-ce:c	iceandfire:silver_ingot
+ingots/silver	chemlib:silver_ingot	iceandfire-ce:forge	iceandfire:silver_ingot
+ingots/silver	chemlib:silver_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/silver	chemlib:silver_ingot	superb-warfare:forge	superbwarfare:silver_ingot
+ingots/tin	chemlib:tin_ingot	mekanism:forge	mekanism:ingot_tin
+ingots/tin	chemlib:tin_ingot	spartan-shields:forge	(tag present, no item entries)
+ingots/tungsten	chemlib:tungsten_ingot	superb-warfare:forge	superbwarfare:tungsten_ingot
+ingots/uranium	chemlib:uranium_ingot	mekanism:forge	mekanism:ingot_uranium
+ingots/zinc	chemlib:zinc_ingot	create:forge	create:zinc_ingot
+nuggets/lead	chemlib:lead_nugget	mekanism:forge	mekanism:nugget_lead
+nuggets/osmium	chemlib:osmium_nugget	mekanism:forge	mekanism:nugget_osmium
+nuggets/silver	chemlib:silver_nugget	iceandfire-ce:c	iceandfire:silver_nugget
+nuggets/tin	chemlib:tin_nugget	mekanism:forge	mekanism:nugget_tin
+nuggets/uranium	chemlib:uranium_nugget	mekanism:forge	mekanism:nugget_uranium
+nuggets/zinc	chemlib:zinc_nugget	create:forge	create:zinc_nugget
+plates/copper	chemlib:copper_plate	create:forge	create:copper_sheet
+plates/copper	chemlib:copper_plate	superb-warfare:forge	superbwarfare:copper_plate
+plates/gold	chemlib:gold_plate	create:forge	create:golden_sheet
+plates/iron	chemlib:iron_plate	ad-astra:forge	ad_astra:iron_plate
+plates/iron	chemlib:iron_plate	create:forge	create:iron_sheet
+plates/zinc	chemlib:zinc_plate	createaddition:forge	createaddition:zinc_sheet
+sawdust	chemlib:cellulose_dust	mekanism:forge	(tag present, no item entries)
+storage_blocks/lead	chemlib:lead_metal_block	mekanism:forge	mekanism:block_lead
+storage_blocks/lead	chemlib:lead_metal_block	superb-warfare:forge	superbwarfare:lead_block
+storage_blocks/osmium	chemlib:osmium_metal_block	mekanism:forge	mekanism:block_osmium
+storage_blocks/silver	chemlib:silver_metal_block	iceandfire-ce:c	iceandfire:silver_block
+storage_blocks/silver	chemlib:silver_metal_block	superb-warfare:forge	superbwarfare:silver_block
+storage_blocks/tin	chemlib:tin_metal_block	mekanism:forge	mekanism:block_tin
+storage_blocks/tungsten	chemlib:tungsten_metal_block	superb-warfare:forge	superbwarfare:tungsten_block
+storage_blocks/uranium	chemlib:uranium_metal_block	mekanism:forge	mekanism:block_uranium
+storage_blocks/zinc	chemlib:zinc_metal_block	create:forge	create:zinc_block
