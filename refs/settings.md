@@ -72,17 +72,6 @@ File: `config/defaultoptions/extra/config/embeddium-options.json`
 | `quality.leaves_quality` | `FAST` | Opaque leaves (processing first). In this mode Embeddium also hides the faces between neighboring leaves. Values: `DEFAULT`, `FANCY`, `FAST`. |
 | `quality.enable_vignette` | `false` | Vignette off (the default is `true`). Chosen by the user (2026-11-30). The field is `enableVignette` of `SodiumGameOptions$QualitySettings` in the jar; the file writes it in snake_case like the keys above, and the author's instance wrote `"enable_vignette": false` after the switch was turned off. |
 
-### Better FPS - Render Distance
-
-File: `config/betterfpsdist.json` (moved from `config/defaultoptions/extra/config/` on 2026-12-02: the first launch of the user's test instance had no `Populated betterfpsdist.json` line, so the copy under `extra/` was skipped and the defaults 2.0 and 1.1 were in force; see `refs/issues.md`). The mod keeps its config through Cupboard (`CupboardConfig`, nested `{"key": {"key": value}}` objects). Cupboard reads the file on first use; if a top-level key is missing, its reader fills it from the defaults, deserializes again and writes the whole file back (read from the Cupboard 4.2 source: `CupboardConfig.load`), so the file holds only the two keys that differ. The mod's `CupboardConfig` is created at mod construction, but the file is read at the title screen (`initloadAll`) at the earliest, after Default Options (which runs when `Options.load` starts), so `extra/config/` was expected to work (inference); it did not (no `Populated` line). A pack update overwrites the file in `config/`. Check after the move: open `config/betterfpsdist.json` in the instance and read `1.0` for both keys.
-
-| Key | Value | Reason |
-| --- | --- | --- |
-| `verticalScaling` | `1.0` | The default is `2.0`, which cuts the vertical range to half the render distance (about 73 % of Embeddium's sections at render distance 8, computed, not measured) and would leave gaps below and above the player where Distant Horizons does not draw. The author's advice for Distant Horizons is "vertical 100 %, horizontal 0 %" in the video options (`1.0` and `1.0` here): the cut becomes a sphere (about 42 % fewer sections, computed). |
-| `horizontalScaling` | `1.0` | The default in the code is `1.1` (its own description says `1.0`). `1.0` is the video option "0 %". |
-
-`affectEntities` stays `true`: at `1.0` and `1.0` the entity test is vanilla's sphere, so no entity range changes (Chloride's `entityDistanceX` 16384 and `entityDistanceY` stay in force).
-
 ### Distant Horizons
 
 File: `config/defaultoptions/extra/config/DistantHorizons.toml`
@@ -465,6 +454,14 @@ Added 2026-12-02. Controls label of the unbound key: "Open Satchel" in the Occul
 ### Goety
 
 Added 2026-12-02. Controls labels of the three unbound keys (English; Japanese in brackets): "Ceasefire/Command Attack" [停戦] in the category Goety (`key.goety.ceaseFire`), "Lich Magnet" [リッチマグネット] in Goety Lich [ゴエティリッチ] (`key.goety.lich.magnet`), "Ravager Roar" [ラヴェジャーの咆哮] in Goety Mounts [goetyラヴェジャー] (`key.goety.mount.roar`). No config file is shipped: the defaults apply (magic, Soul Energy, servants, bosses and structures are on). The shipped settings are three unbinds in `config/defaultoptions/keybindings.txt`: `key.goety.ceaseFire` (B, active whenever a servant is within 32 blocks), `key.goety.lich.magnet` (R, Lich state) and `key.goety.mount.roar` (R, riding a ravager), by the key rule. Kept: X `key.goety.focusCircle` (opens the focus menu only with a wand or Esoteric Tesseract in hand, read from `ClientEvents` 1338 to 1351), C `bag`, V `witch.robe`, G `extractPotions` and `activate_curio` (item-limited, from the profile), and H, J, K, M, N and the keypad (`dismiss`), which are not restricted keys. Goety creates its mappings in `FMLClientSetupEvent` (it appends to `options.keyMappings`), which may be after Default Options has run, as with Punchy Moves: the three unbinds may be missed (`refs/issues.md`). Its Totem of Souls and Arca death saves stay on (`totemUndying`, `arcaUndying` default `true`). Nothing else is set.
+
+### Medical Remedies, Heart Crystals, Healing Pretty Good
+
+Added 2026-12-02. No config file is shipped for any of the three: the defaults apply, and none of them has a key binding. Medical Remedies has no config at all (its config is never registered), so the heal values (Medkit 20 HP, Bandages 12, Stimpack 8, Band-Aid 4) change only through a data pack. Heart Crystals writes `config/heart_crystals.json` at the first start with `starterLife` 20, `lifeIncrement` 1, `maxLife` 80, `resetOnDeath` false (a death keeps the hearts). Healing Pretty Good writes `config/healpgood-common.toml` (name inferred): `heartContainerMax` 10 and `heartCrystalMax` 10 (+20 HP each), `healOnRespawn` false. Heart Crystals sets the base max health absolutely and so replaces Terramity's ring bonuses at each use and respawn; Healing Pretty Good uses modifiers (`refs/issues.md`).
+
+### Punchy! Moves guide window
+
+Added 2026-12-02. The guide window of Punchy! Moves ("Welcome to Punchy Moves", "Skip guide") opens on the first world join until the marker file `config/punchy_moves/tutorial_seen_v1` exists (read from `TutorialManager` in the 1.0.9b jar; pressing Skip or Finish writes the file with the text `seen`). The pack ships the marker as `config/defaultoptions/extra/config/punchy_moves/tutorial_seen_v1` (the text `seen` and a newline), so Default Options copies it at the first launch and the guide stays closed. A player can open it again with Replay tutorial in the settings panel of Punchy! Moves. Not run in the game (`refs/issues.md`).
 
 ## Launcher
 

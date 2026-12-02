@@ -65,6 +65,9 @@ Installed mods by category. The human-facing version with links and badges is th
 | Spartan Shields | spartan-shields | modrinth | github.com/ObliviousSpartan/SpartanShields |
 | Sophisticated Backpacks | sophisticated-backpacks | modrinth | github.com/P3pp3rF1y/SophisticatedBackpacks |
 | Storage Drawers | storagedrawers | modrinth | github.com/jaquadro/StorageDrawers |
+| Medical Remedies | medical-remedies | modrinth | github.com/MarbledHubb-Studios/Medical-Remedies |
+| Heart Crystals | heart-crystals | modrinth | github.com/n643064/HeartCrystals |
+| Healing Pretty Good | healing-pretty-good | modrinth | github.com/Deadlydiamond98/HealingPrettyGood |
 
 ## Addon/Plugin
 
@@ -188,7 +191,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Kerria | kerria-opt | modrinth | github.com/decce6/Kerria |
 | BadOptimizations | badoptimizations | modrinth | github.com/imthosea/BadOptimizations |
 | RenderScale | renderscale | modrinth | github.com/Zolo101/RenderScale |
-| Better FPS - Render Distance | better-fps-render-distance | curseforge | github.com/someaddons/betterfpsdistances |
 
 ## Optimization
 
@@ -263,7 +265,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Botarium | botarium | modrinth | github.com/terrarium-earth/Botarium |
 | Resourceful Lib | resourceful-lib | modrinth | github.com/Team-Resourceful/ResourcefulLib |
 | Caelus API | caelus | modrinth | github.com/TheIllusiveC4/Caelus |
-| Cupboard | cupboard | curseforge | github.com/someaddons/cupboard |
 | Modonomicon | modonomicon | modrinth | github.com/klikli-dev/modonomicon |
 | SmartBrainLib | smartbrainlib | modrinth | github.com/Tslat/SmartBrainLib |
 
