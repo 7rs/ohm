@@ -1,6 +1,6 @@
 # Benchmark
 
-How to profile and benchmark the pack. This file holds procedures only. No result is recorded here: nothing was measured on the pack yet ([refs/issues.md](../refs/issues.md), General).
+How to profile and benchmark the pack. This file holds procedures only. No result is recorded here: nothing was measured on the pack yet ([.claude/refs/issues.md](../.claude/refs/issues.md), General).
 
 Commands and options were checked against the tools' documentation or source on 2026-11-25. Anything marked `(unverified)` was not. Nothing below was run on the ohm pack.
 
@@ -58,14 +58,14 @@ Wait 60 seconds at the spot before the first capture: chunks, Distant Horizons L
 | ID | Scene | Measure | Question it settles |
 | --- | --- | --- | --- |
 | S1 | Launch to the title screen | Stopwatch, 3 runs | ModernFix, Quick Pack, JEI/EMI cost at startup |
-| S2 | Title screen to a playable world | `latest.log` lines | JEI and EMI at world join ([refs/issues.md](../refs/issues.md), EMI, JEI) |
+| S2 | Title screen to a playable world | `latest.log` lines | JEI and EMI at world join ([.claude/refs/issues.md](../.claude/refs/issues.md), EMI, JEI) |
 | S3 | Static view of terrain, no shader, Distant Horizons on | Frame time | Baseline; Embeddium, Chloride, Entity Culling settings |
-| S4 | S3 with each Distant Horizons capable shader pack at its default profile | Frame time | Shader weight ([refs/comparisons/shader-packs/lightness.md](../refs/comparisons/shader-packs/lightness.md) has third-party numbers only) |
+| S4 | S3 with each Distant Horizons capable shader pack at its default profile | Frame time | Shader weight ([.claude/refs/comparisons/shader-packs/lightness.md](../.claude/refs/comparisons/shader-packs/lightness.md) has third-party numbers only) |
 | S5 | S3 with Distant Horizons off, render distance 8 against 16 | Frame time | What the LOD range costs |
-| S6 | N identical mobs without AI inside 128 blocks, for example `/summon minecraft:cow ~ ~ ~ {NoAI:1b}` | Frame time, spark | `entityDistanceScaling:2.0` with Chloride `entityDistanceX=16384` ([refs/issues.md](../refs/issues.md), Distant Horizons) |
+| S6 | N identical mobs without AI inside 128 blocks, for example `/summon minecraft:cow ~ ~ ~ {NoAI:1b}` | Frame time, spark | `entityDistanceScaling:2.0` with Chloride `entityDistanceX=16384` ([.claude/refs/issues.md](../.claude/refs/issues.md), Distant Horizons) |
 | S7 | A Create contraption in view, shader on | Frame time | CreateBetterFPS, Colorwheel, Flywheel backend `instancing` against `indirect` (Steam 'n' Rails issue 768) |
 | S8 | Firing a TaCZ or Superb Warfare weapon, overlay trace on | spark, Render thread | Superb Warfare issue 180 |
-| S9 | Dedicated server, one idle client, a fixed load (farms, a village with guards, mob spawning on), 20 minutes | `/spark tps`, MSPT, spark | Immersive Optimization, FastSuite, mob difficulty mods ([refs/issues.md](../refs/issues.md): no TPS was measured) |
+| S9 | Dedicated server, one idle client, a fixed load (farms, a village with guards, mob spawning on), 20 minutes | `/spark tps`, MSPT, spark | Immersive Optimization, FastSuite, mob difficulty mods ([.claude/refs/issues.md](../.claude/refs/issues.md): no TPS was measured) |
 | S10 | 30 minutes in the same area, then a full GC | Heap after GC, GC pauses | AllTheLeaks and the other memory fixes |
 
 ## Procedures
@@ -163,13 +163,13 @@ The upload goes to the public viewer. Its metadata holds the player's Minecraft 
   Select-String -Path <instance>\minecraft\logs\latest.log -Pattern 'Starting JEI took|Reloaded EMI in'
   ```
 
-  Prism's Folder button opens the instance directory. The lines are the ones named in [refs/issues.md](../refs/issues.md).
+  Prism's Folder button opens the instance directory. The lines are the ones named in [.claude/refs/issues.md](../.claude/refs/issues.md).
 
 ### Mod A/B
 
 This is the subtractive form only (the full pack against the full pack minus one mod). Testing one mod from a clean Forge instance, testing similar mods together, and the scene each mod needs are in [benchmark-mods.md](benchmark-mods.md).
 
-1. Copy `ohm-bench`, and in the copy turn the mod off (Prism: Edit, Mods, untick; the jar gets `.disabled`). Check [refs/notes.md](../refs/notes.md) first: some mods need each other, and a missing dependency stops the launch.
+1. Copy `ohm-bench`, and in the copy turn the mod off (Prism: Edit, Mods, untick; the jar gets `.disabled`). Check [.claude/refs/notes.md](../.claude/refs/notes.md) first: some mods need each other, and a missing dependency stops the launch.
 2. Run the same scene and the same procedure in both instances, interleaved.
 3. Settings are tested the same way: change the key in the copy only.
 
@@ -192,16 +192,16 @@ Mods added by hand (spark):
 
 Where it goes:
 
-- A result that feeds a comparison: `refs/comparisons/<topic>/benchmark.md`.
-- A result that settles a known problem: change its line in [refs/issues.md](../refs/issues.md) (`unverified` to `resolved`, `open` or `by design`) and keep the table in the file above.
-- A result that changes a shipped setting: [refs/settings.md](../refs/settings.md) (Reason column) and [refs/notes.md](../refs/notes.md).
+- A result that feeds a comparison: `.claude/refs/comparisons/<topic>/benchmark.md`.
+- A result that settles a known problem: change its line in [.claude/refs/issues.md](../.claude/refs/issues.md) (`unverified` to `resolved`, `open` or `by design`) and keep the table in the file above.
+- A result that changes a shipped setting: [.claude/refs/settings.md](../.claude/refs/settings.md) (Reason column) and [.claude/refs/notes.md](../.claude/refs/notes.md).
 
 ## Pitfalls
 
 - Vsync and the frame limit of the vanilla defaults, the GPU driver and Dynamic FPS all cap or lower FPS without any message.
 - Distant Horizons generates and loads LODs for minutes after a teleport. Wait, or start from a world copy with LODs done.
 - Shaders compile on the first load and again when the pack or its options change. Discard the first 60 seconds.
-- Compare shader packs at the same shadow mode. Mellow ships with `DYNAMIC_SHADOWS` off, so its default is not like-for-like with packs that draw a shadow map ([refs/notes.md](../refs/notes.md), Shader Packs).
+- Compare shader packs at the same shadow mode. Mellow ships with `DYNAMIC_SHADOWS` off, so its default is not like-for-like with packs that draw a shadow map ([.claude/refs/notes.md](../.claude/refs/notes.md), Shader Packs).
 - Enhanced Celestials events, Zombie Awareness and other mob mods change the scene. Fix time and weather and switch spawning off for render scenes, keep it on for server scenes.
 - A sampling profiler's percentages are estimates. Two profiles that differ by a few percent do not differ.
 - Another profiler running at the same time (spark and Flight Recorder together) distorts both.

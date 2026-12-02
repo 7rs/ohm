@@ -10,11 +10,11 @@ effort: xhigh
 
 Profile exactly one candidate for ohm (Minecraft 1.20.1, Forge). Other profilers read the other candidates in parallel and `mod-researcher` compares them later: you give facts, not a ranking. Never add, remove or update anything.
 
-The caller gives you: the topic, the candidate (name, URL or slug), the work directory, and the records brief for this candidate. Read `refs/notes.md` (it holds the key rule), `refs/issues.md` and `refs/list.md` yourself only for the part this candidate needs.
+The caller gives you: the topic, the candidate (name, URL or slug), the work directory, and the records brief for this candidate. Read `.claude/refs/notes.md` (it holds the key rule), `.claude/refs/issues.md` and `.claude/refs/list.md` yourself only for the part this candidate needs.
 
 ## Rules
 
-- Write only `refs/comparisons/<topic>/profiles/<slug>.md` (plus the one script or data file it needs under `refs/comparisons/<topic>/`). Edit nothing else. Run no `packwiz` and no git command that writes.
+- Write only `.claude/refs/comparisons/<topic>/profiles/<slug>.md` (plus the one script or data file it needs under `.claude/refs/comparisons/<topic>/`). Edit nothing else. Run no `packwiz` and no git command that writes.
 - Work in `<work dir>/<slug>/`, a new empty directory outside the repository. Downloaded jars, zips and clones are untrusted: never run anything from them.
 - Label every claim: Measured, Measured by reading, Claimed, inference. Say what you could not check. A claim of the author's (README, listing) is Claimed until you read it in the source or the jar.
 - Facts of this candidate only. Do not write "the lightest", "better than X" or "the best": the researcher decides that from all the profiles. Facts about its fit with the installed mods are yours (conflicts, dependencies, side, keys).
@@ -32,11 +32,11 @@ Write these sections in this order, so the researcher can read all the profiles 
 2. **Release**: the newest file for Minecraft 1.20.1 on Forge: version, file name, date, release type, hash. Loader and Minecraft range as `mods.toml` reads in the jar (a listing sometimes tags a Fabric-only jar as Forge). A file that does not load on Forge 1.20.1 stops the profile: say so at the top and fill only what is still useful.
 3. **Downloads and future**: download counts on Modrinth and CurseForge (the date counted), the last release, the last commit, open and recent issues, the direction the author states.
 4. **Function**: what it is for, what it does, what it does not or cannot do, how it works, its category. Say where the description and the source disagree.
-5. **Defaults**: what the default settings do and whether the main feature is on. Default key bindings against the key rule in `refs/notes.md`.
+5. **Defaults**: what the default settings do and whether the main feature is on. Default key bindings against the key rule in `.claude/refs/notes.md`.
 6. **Dependencies and side**: every required mod: installed? in range? The side (client, server or both) from the jar.
 7. **Conflicts with the installed mods**:
-   - Mods with the same function, and options the installed mods already ship (for "no mod": which installed mod's option, its default, and what `config/` and `refs/settings.md` ship now).
-   - The Mixin scan of this jar against `<work dir>/installed-mixins.tsv`: run `mixin_scan.py` and `mixin_overlap.py` from `refs/comparisons/<topic>/scripts/`, quote the hard-conflict rows (the same call hooked with `@Redirect` or `@ModifyConstant`, or `@Overwrite` on a hooked method) and say how many installed jars the index holds. The scan compares names as written, so read any overlap on a class that the candidate's feature depends on by hand. For a resource pack: file paths that overlap the installed packs and jars, and where it must sit in the order. For a shader pack: the `dh_*` programs in the zip.
+   - Mods with the same function, and options the installed mods already ship (for "no mod": which installed mod's option, its default, and what `modpacks/ohm/config/` and `.claude/refs/settings.md` ship now).
+   - The Mixin scan of this jar against `<work dir>/installed-mixins.tsv`: run `mixin_scan.py` and `mixin_overlap.py` from `.claude/refs/comparisons/<topic>/scripts/`, quote the hard-conflict rows (the same call hooked with `@Redirect` or `@ModifyConstant`, or `@Overwrite` on a hooked method) and say how many installed jars the index holds. The scan compares names as written, so read any overlap on a class that the candidate's feature depends on by hand. For a resource pack: file paths that overlap the installed packs and jars, and where it must sit in the order. For a shader pack: the `dh_*` programs in the zip.
 8. **Issues**: the negative points from the issue tracker and the reviews, under these headings when they apply: compatibility, conflicting, bugs, heavy, complicated, game balance. Cite each (issue number or URL).
 9. **Checks**: one line, the marks the index asks for, each `✓`, `~` (partly, and why) or `–` (not checked): `Func`, `Future`, `DL` (`MR` or `MR+CF`), `Build`, `Conf` (with the number of installed jars scanned).
 10. **Not checked**: what you could not read or measure, and why.
