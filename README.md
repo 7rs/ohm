@@ -152,11 +152,7 @@ The server needs Java 17. Use an empty server directory.
 
 1. Back up your worlds.
 2. Get the new `.mrpack` ([Installation](#installation)).
-3. Import it into Prism Launcher as a new instance, the same way as in [Install on your PC](#install-on-your-pc).
-4. Open the old instance's folder (right-click the instance, then **Folder**) and copy `saves` from its Minecraft folder to the new instance.
-5. Delete the old instance when the new one works.
-
-Settings you changed in the old instance (key bindings, video options, the shader pack) start from the pack defaults again, because Default Options applies them to the new instance.
+3. In Prism Launcher, right-click the instance, choose **Edit**, open the **Modrinth** page, click **Update From File**, select the new `.mrpack` file and confirm.
 
 ### Update on your server
 
