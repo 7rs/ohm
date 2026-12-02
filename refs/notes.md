@@ -336,3 +336,11 @@ The user asked about Occultism, Blood Magic, Malum and Alchemistry beside Iron's
 - If Goety is added: unbind `key.goety.ceaseFire` (B), `key.goety.lich.magnet` and `key.goety.mount.roar` (R); read the held-item condition of `key.goety.focusCircle` (X) first. Its Totem of Souls and Arca cancel a lethal hit, and which save runs first beside Occultism's is untested. Its `mods.toml` keeps unreplaced version placeholders: check the first launch.
 - If Blood Magic is added: run a dedicated server first (#2194, `GenericHandler` sends a packet on a Ritual Diviner click with no side check). It has no key bound and needs no config. Its HP fallback and the dagger near 2 HP are design choices for a hardcore pack. Patchouli is installed.
 - Not profiled (found by search): Theurgy (Occultism's author), Hex Casting, Hexalia, Spell Engine, Mahou Tsukai, Enchanted: Witchcraft. Ars Nouveau stays "not chosen" (2026-11-24).
+
+## Reviewed 2026-12-02: healing items (not added, decision pending)
+
+The user asked for healing-item enhancement, then for how much and what kind. The comparison `healing-items` (`refs/comparisons/index.md`) recommends adding Medical Remedies, holding Bandagez and rejecting ShineaL's Bandages; nothing is added until the user decides.
+
+- If Medical Remedies is added: Modrinth `medical-remedies` 1.3.0.0 (2026-11-08), `side = "both"`, no library, no config, no key binding; nothing is shipped. Heals 4 to 20 HP per use (Medkit 20 HP and Regeneration I; First Aid Kit 16; Bandages 12; Stimpack 8; Band-Aid 4), no side effects, no injury system. Check in game: the Morphine brewing chain and a shift-heal on another player. It registers an Immunity effect that no item gives and never registers its config (inference: a command that applies the effect may throw).
+- Do not add Bandagez beside the held TaCZ Bleeding decision (both add Bleeding; Bandagez also fractures). Do not add ShineaL's Bandages (dev build, no source, no update since 2024-06-19). First Aid stays out (not wanted unless asked; it turns natural regeneration off for good).
+- PlayerRevive: a downed player cannot use items on self; a helper can treat the downed player with Medical Remedies. A heal does not stop the bleed-out timer.
