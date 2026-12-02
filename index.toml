@@ -9,16 +9,16 @@ file = "config/bedrockoid-config.toml"
 hash = "f7491e0f61b0a687aacaa8ae7df0221083e21b274463db11d7f5b426463b59b0"
 
 [[files]]
+file = "config/betterfpsdist.json"
+hash = "aa202cd613b0f08b2b23591764701574215b509b4995dcae530020d9f6642f48"
+
+[[files]]
 file = "config/chloride-client.toml"
 hash = "4e3edaf6efa7c3febef69f4731f2fd64e7c08f12648b58c52d99dc6644478d2e"
 
 [[files]]
 file = "config/defaultoptions/extra/config/DistantHorizons.toml"
 hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
-
-[[files]]
-file = "config/defaultoptions/extra/config/betterfpsdist.json"
-hash = "aa202cd613b0f08b2b23591764701574215b509b4995dcae530020d9f6642f48"
 
 [[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
