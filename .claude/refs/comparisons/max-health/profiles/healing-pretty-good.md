@@ -117,10 +117,10 @@ Expected pickups at the shipped defaults, computed by an exact recursion over th
 - **Respawn heal**: `healOnRespawn` is `false` by default. Then the mod does not change the current health; the respawn health is vanilla's (not read). The config text says the permanent hearts "won't be replenished when you respawn". If `true`, the mod calls `heal(permHealth * 2)`. `permHealth` is in HP, so the heal is **twice the permanent HP** (**Measured by reading**; the factor 2 looks unintended, **inference**). Vanilla caps the heal at the max.
 - **Clone without death** (`wasDeath = false`): the mod copies neither counter. Whether vanilla recreates the player entity without a death in this pack (for example when returning from the End) was not read. Open.
 - **PlayerRevive** (installed, 2.0.31): on a lethal hit of a player the death event is cancelled and the player bleeds. Health is set to `bleedingHealth` (10 HP by default, `PlayerReviveConfig` line 80), the bleed lasts `bleedTime` 1200 ticks by default. No death and no clone happen, so both counters and the max stay. **Measured by reading**.
-  - Revive sets health to `healthAfter` (2 HP by default; the pack keeps it, `refs/settings.md`) and keeps the max, so a revived player keeps all the extra hearts. **Measured by reading**.
+  - Revive sets health to `healthAfter` (2 HP by default; the pack keeps it, `.claude/refs/settings.md`) and keeps the max, so a revived player keeps all the extra hearts. **Measured by reading**.
   - If the timer runs out, PlayerRevive calls `setHealth(0)` and `die()`. That is a real death (its `playerDied` returns early for a bled-out player), so the clone runs with `wasDeath = true`: permanent kept, temporary lost (as above). **Measured by reading**.
   - A log-out while bleeding also goes through `kill` (`playerLeave`). Whether the temporary counter survives the next log-in was not checked (open).
-- **Hardcore**: `refs/settings.md` has no vanilla hardcore key. If the world has the vanilla hardcore flag, the player ends in spectator mode after death and no normal respawn happens. Not read; open.
+- **Hardcore**: `.claude/refs/settings.md` has no vanilla hardcore key. If the world has the vanilla hardcore flag, the player ends in spectator mode after death and no normal respawn happens. Not read; open.
 - **GraveStone** (installed) places a grave of the items on death. The counters are not inventory, so the grave does not change them (**inference**).
 
 ### 4.6 Healing it gives
@@ -174,14 +174,14 @@ Hard-coded (no key): 2 HP per Crystal and Container; 2 HP heal per pickup and pe
 ## 5. Defaults
 
 - Main feature on by default: **yes**. Heart drops (base chance 0.15), Ender Dragon drops, Ender Souls, the crafting of Crystals and Containers, and the 10/10 caps are all on. No key turns the crafting off. **Measured by reading**.
-- Nothing for this mod is shipped in `config/` or `defaultconfigs/` (grep: no file names `healpgood` or `heart`) and `refs/settings.md` has no section for it. **Measured**.
-- Key bindings: **none**. The mod registers no `KeyMapping` (grep over the source and every class of the jar: none). **Measured by reading**. It uses the vanilla use key (right-click) for the hearts, the bottle and the Empty Heart Container. Against the key rule (`refs/notes.md:11`) there is nothing to check.
-- Fit point with the pack's own keys: `refs/notes.md:13` records that while left Ctrl is held, the right-click mappings without a combination (`key.use`, item use) do not fire. So a heart item cannot be used while left Ctrl is down. **Inference** from the notes, not tested in game.
+- Nothing for this mod is shipped in `config/` or `defaultconfigs/` (grep: no file names `healpgood` or `heart`) and `.claude/refs/settings.md` has no section for it. **Measured**.
+- Key bindings: **none**. The mod registers no `KeyMapping` (grep over the source and every class of the jar: none). **Measured by reading**. It uses the vanilla use key (right-click) for the hearts, the bottle and the Empty Heart Container. Against the key rule (`.claude/refs/notes.md:11`) there is nothing to check.
+- Fit point with the pack's own keys: `.claude/refs/notes.md:13` records that while left Ctrl is held, the right-click mappings without a combination (`key.use`, item use) do not fire. So a heart item cannot be used while left Ctrl is down. **Inference** from the notes, not tested in game.
 
 ## 6. Dependencies and side
 
 - Required mods: **none**. The Modrinth Forge file has no dependency (**Measured**); `mods.toml` lists only `forge` and `minecraft` (**Measured by reading**).
-- Bundled library: MixinExtras 0.5.4 (Jar-in-Jar, section 2). It is not a separate mod; the jar carries its own copy. The index has no rows for MixinExtras copies (the library has no Mixin classes), so the copies in the installed jars were not checked. `refs/notes.md:24` says Punchy! Moves bundles MixinExtras too (version not read). Open: a version clash between Jar-in-Jar copies would show at launch.
+- Bundled library: MixinExtras 0.5.4 (Jar-in-Jar, section 2). It is not a separate mod; the jar carries its own copy. The index has no rows for MixinExtras copies (the library has no Mixin classes), so the copies in the installed jars were not checked. `.claude/refs/notes.md:24` says Punchy! Moves bundles MixinExtras too (version not read). Open: a version clash between Jar-in-Jar copies would show at launch.
 - Minecraft `[1.20.1,1.21)`: the pack is 1.20.1 (ok). Forge `[47,)`: the pack's 47.4.28 is inside (ok).
 - Side: **both**. Modrinth: `client_side` required, `server_side` required (**Measured**). The client-only code is `HealingPrettyGoodClient` (`Dist.CLIENT`), `HeartPickupEntityRenderer` and `ClientPacketListenerMixin`. The rules, the counters, the recipes and the caps run on the server. packwiz side: `both` (**inference**: the metafile is not added).
 - Config is COMMON: the server's copy decides on a server (**inference** from Forge's COMMON type).
@@ -194,10 +194,10 @@ Hard-coded (no key): 2 HP per Crystal and Container; 2 HP heal per pickup and pe
 
 - By name, no installed mod adds hearts, heart items, souls, bottles or crystals. The 188 installed folders hold none matching heart, life, crystal, soul or bottle. **Measured** (names).
 - Installed mods that act on the numbers this mod uses:
-  - **Improved Mobs**: mob health is multiplied by `1 + 0.016 x difficulty`, up to the cap, which is 17.0 in the pack (`refs/settings.md:374`, **Claimed** from the records; the mod's source was not read). The drop formula reads `getMaxHealth()` at death (**Measured by reading**), so a scaled mob drops more: a zombie at 17 times (340 HP) gives 48 pickups (computed).
+  - **Improved Mobs**: mob health is multiplied by `1 + 0.016 x difficulty`, up to the cap, which is 17.0 in the pack (`.claude/refs/settings.md:374`, **Claimed** from the records; the mod's source was not read). The drop formula reads `getMaxHealth()` at death (**Measured by reading**), so a scaled mob drops more: a zombie at 17 times (340 HP) gives 48 pickups (computed).
   - **L2 Hostility** and **L2 Complements** (installed): mob levels and health, with the same effect on the drop count (**inference**; their health code was not read).
-  - **Terramity** (installed): bosses at 450 to 1000 HP, boss health scaling on (`refs/settings.md:447`; `refs/issues.md:371`; **Claimed** from the records). The formula does not exclude them, so by the formula a 450 HP boss gives 64 pickups and a 1000 HP boss 142 (computed). Terramity's own boss code was not read.
-  - **AttributeFix** (installed, `refs/list.md:113`): "Removes arbitrary limits on Minecraft's attribute system" (Modrinth description, **Measured** by API). Its effect on the `max_health` bounds was not read. The pack's total here (60 HP) is far below the vanilla upper bound (the value was not read; **inference**).
+  - **Terramity** (installed): bosses at 450 to 1000 HP, boss health scaling on (`.claude/refs/settings.md:447`; `.claude/refs/issues.md:371`; **Claimed** from the records). The formula does not exclude them, so by the formula a 450 HP boss gives 64 pickups and a 1000 HP boss 142 (computed). Terramity's own boss code was not read.
+  - **AttributeFix** (installed, `.claude/refs/list.md:113`): "Removes arbitrary limits on Minecraft's attribute system" (Modrinth description, **Measured** by API). Its effect on the `max_health` bounds was not read. The pack's total here (60 HP) is far below the vanilla upper bound (the value was not read; **inference**).
   - **PlayerRevive** and **GraveStone**: section 4.5. Neither changes the counters.
 - Options the installed mods already ship that do the same job: none for hearts. The options that change the drop count are Improved Mobs' cap and L2 Hostility's levels (above).
 - Not installed, same function (listed in `candidates.md`): Heart Crystals (`heart_crystals`, a different author), Heart Balance, Health Canisters, LevelHearts.
@@ -222,9 +222,9 @@ Hard-coded (no key): 2 HP per Crystal and Container; 2 HP heal per pickup and pe
 
 ### 7.3 Keys, HUD and config files
 
-- Keys: section 5 (no key; right-click and the Ctrl rule of `refs/notes.md:13`).
+- Keys: section 5 (no key; right-click and the Ctrl rule of `.claude/refs/notes.md:13`).
 - HUD: no installed mod hooks the player's heart row by name (section 4.8).
-- Config: no file of this mod in `config/` or `defaultconfigs/`, no section in `refs/settings.md`. If shipped, the file is gameplay (drops, caps) and goes under `config/` (the rules put enforced settings there). `seasonalHearts` is cosmetic, but it sits in the same file, so the whole file goes under `config/` (**inference** from the rule).
+- Config: no file of this mod in `config/` or `defaultconfigs/`, no section in `.claude/refs/settings.md`. If shipped, the file is gameplay (drops, caps) and goes under `config/` (the rules put enforced settings there). `seasonalHearts` is cosmetic, but it sits in the same file, so the whole file goes under `config/` (**inference** from the rule).
 
 ## 8. Issues
 
@@ -251,7 +251,7 @@ Func ✓, Future ~ (GitHub issues by WebFetch only, the API refused), DL MR+CF ~
 - GitHub issue lists: the API is refused for this session (`gh` and `curl`); the github.com pages gave "0 results" by WebFetch, not checked by hand. CurseForge download start date. Modrinth reviews.
 - The SRG-to-Mojang names of BadOptimizations' overwrites, and whether `m_21223_` is `getHealth`.
 - Bundled MixinExtras versions in the installed jars (not in the index).
-- Source of Improved Mobs, L2 Hostility and Terramity (their numbers come from `refs/settings.md` and `refs/issues.md`); AttributeFix's cap on `generic.max_health`.
+- Source of Improved Mobs, L2 Hostility and Terramity (their numbers come from `.claude/refs/settings.md` and `.claude/refs/issues.md`); AttributeFix's cap on `generic.max_health`.
 - Whether a modpack `.mrpack` that carries the jar is a "Validated Download Link" distribution under the art licence (a question for the researcher and the user).
 - The wikis (GitHub Wiki, modded.wiki) and the Discord were not read. The Fabric line was not compared with the Forge build (not in scope).
 

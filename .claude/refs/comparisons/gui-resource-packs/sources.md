@@ -20,7 +20,7 @@ Found: unique-dark-refined, unique-dark, default-dark-mode, default-dark-mode-ex
 - Patreon https://www.patreon.com/c/AmongstReality (WebFetch): shows a locked post "Unique Dark - Full v2.10, November 13"; no tiers or versions visible.
 - Iris documentation on core shaders (GitHub `IrisShaders/Iris`, `docs/development/compatibility/core-shaders.md` and `docs/usage/limitations.md`, read through `gh api`): "Custom shaders added by mods or resource packs are ignored by Iris when an Iris shader pack is loaded"; "Iris cannot support resource packs using custom core shaders". Found by web search (query: Iris shaders resource pack core shader rendertype_text override incompatible).
 - Local, read only: the Prism instance `ohm-1.0.0` (182 jars in `minecraft/mods`, 11 zips in `minecraft/resourcepacks`) and `minecraft-1.20.1-client.jar` from Prism's libraries (vanilla file list, `rendertype_text.vsh` and `.fsh`).
-- Project files: `refs/list.md`, `refs/notes.md`, `refs/issues.md`, `refs/settings.md`, `config/defaultoptions/extra/options.txt`, `resourcepacks/*.pw.toml`, `CLAUDE.md`.
+- Project files: `.claude/refs/list.md`, `.claude/refs/notes.md`, `.claude/refs/issues.md`, `.claude/refs/settings.md`, `config/defaultoptions/extra/options.txt`, `resourcepacks/*.pw.toml`, `CLAUDE.md`.
 
 ## Pack files analysed
 

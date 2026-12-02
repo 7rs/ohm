@@ -6,7 +6,7 @@ Baseline (the pack today, kept as it is): Iron's Spells 'n Spellbooks 3.16.4, Bo
 
 Labels: **Measured** (API, count, date, hash or tool output), **Measured by reading** (jar, source, bytecode, strings), **Claimed** (author, listing, README, or a WebFetch summary of a page), **inference**.
 
-Work folder: `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/magic-systems/no-mod/` (source clones `src-botania/`, `src-tlm-spell/`; the nested Touhou Spell jar `tlm-spell-nested/`; scan and overlap outputs `*.tsv`, `ov-*.md`). The installed jars are in `<work dir>/installed/`, the Mixin index in `<work dir>/installed-mixins.tsv`, and the scripts in `refs/comparisons/magic-systems/scripts/`.
+Work folder: `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/magic-systems/no-mod/` (source clones `src-botania/`, `src-tlm-spell/`; the nested Touhou Spell jar `tlm-spell-nested/`; scan and overlap outputs `*.tsv`, `ov-*.md`). The installed jars are in `<work dir>/installed/`, the Mixin index in `<work dir>/installed-mixins.tsv`, and the scripts in `.claude/refs/comparisons/magic-systems/scripts/`.
 
 ## 1. Identity
 
@@ -99,8 +99,8 @@ No candidate file. The installed file of each mod is the newest 1.20.1 Forge fil
   - Server config (`registerConfig(ModConfig.Type.SERVER, ...)`, file `serverconfig/irons_spellbooks-server.toml` per world; a new world copies `defaultconfigs/` if the file is there, and none is shipped). Defaults from the 3.16.4 jar bytecode (Measured by reading; keys all present): `swordsConsumeMana` true, `swordsCooldownMultiplier` 0.5, `canAttackOwnSummons` false, `maxUpgrades` 3, `manaSpawnPercent` 0.0, `manaRegenMultiplier` 1.0, `scrollRecycleChance` 0.5, `scrollMerging` true, `creativeMana` false, `creativeCooldowns` false, `spellGriefing` false, `disableAdventureModeCasting` false, `allowCauldronBrewing` true, `furledMapSkipsExistingChunks` true, `applyAllMultihandAttributes` true, `betterCreeperThunderHit` true, `additionalWanderingTraderTrades` true, `hoglinOffspringProtection` true, `priestHouseWeight` 4, `aquiferDetection` true, `iceSpiderPatrols` true, `tyrosOminousEnabled` false, Tyros and Dead King extra health, damage and spell power 0.0, `portalFrameRestrictDye` true, `portalFrameRestrictBreaking` false, `rarityConfig` [0.3, 0.25, 0.2, 0.15, 0.1].
   - Client config (`irons_spellbooks-client.toml`, created by the mod in `config/`, not shipped). Defaults from the 3.16.3 source (all 20 key names are in the jar): `manaBarTextVisible` true, `replaceGhastFireballs` true, `replaceBlazeFireballs` true, `enableBossMusic` true, `showFirstPersonArms` true, `showFirstPersonItems` true, `ownedSummonsGlow` true, `ignoreGuiScale` false.
   - Keys (default, then the pack): `spell_wheel` R (`KEY_R`), unbound in `keybindings.txt` line 18. `spellbook_cast` V (`KEY_V`), unbound in line 30. `spell_bar_modifier` left Alt (`KEY_LALT`), unbound in line 39. `spell_wheel_toggle` and the 15 quick-cast keys are unbound by default and have no line.
-  - Against the key rule (`refs/notes.md` line 11): R is limited to the reload keys, and R is unbound here, so the rule holds. V is one of the rule's restricted keys (item, ride or screen only). The client code sends the cast on V with no held-item check; whether the server only casts with a spellbook worn was not read, so the rule's test is not settled by the code. The pack unbinds it (2026-11-27 decision), which is consistent with the rule as applied.
-- Botania: the main feature is on by default (mana network and flowers; mystical flowers generate in the biomes). `rendering.shaders` true (no shipped config). Key `key.botania_corporea_request` (`GLFW_KEY_C` in `ClientProxy` line 52) is unbound in `keybindings.txt` line 25. C is restricted by the rule to item, ride or screen keys; the corporea request acts on a block area (the Corporea Index), so the unbind matches the rule (`refs/settings.md` line 53, 2026-11-27). Other Botania defaults: `manaSpreaders.silent` false, `manaSpreaders.traceTime` 400, `enderPickpocket` true, `manaEnchanter` true, `relics` true, `gardenOfGlass.spawnWithLexicon` true (Measured by reading the source; Botania 456 tag).
+  - Against the key rule (`.claude/refs/notes.md` line 11): R is limited to the reload keys, and R is unbound here, so the rule holds. V is one of the rule's restricted keys (item, ride or screen only). The client code sends the cast on V with no held-item check; whether the server only casts with a spellbook worn was not read, so the rule's test is not settled by the code. The pack unbinds it (2026-11-27 decision), which is consistent with the rule as applied.
+- Botania: the main feature is on by default (mana network and flowers; mystical flowers generate in the biomes). `rendering.shaders` true (no shipped config). Key `key.botania_corporea_request` (`GLFW_KEY_C` in `ClientProxy` line 52) is unbound in `keybindings.txt` line 25. C is restricted by the rule to item, ride or screen keys; the corporea request acts on a block area (the Corporea Index), so the unbind matches the rule (`.claude/refs/settings.md` line 53, 2026-11-27). Other Botania defaults: `manaSpreaders.silent` false, `manaSpreaders.traceTime` 400, `enderPickpocket` true, `manaEnchanter` true, `relics` true, `gardenOfGlass.spawnWithLexicon` true (Measured by reading the source; Botania 456 tag).
 - Touhou Little Maid: Spell: the main feature is on by default (spell combat for maids with spell books). Its `ConfigCombat` defines nine keys (`maxSpellRange`, `meleeRange`, `farRange`, `maidDamageMultiplier`, `maidCooldownMultiplier`, `meleeAttackInterval`, `farAttackInterval`, `spellBlacklist`, `powerfulFriendlyFireProtection`); their default values and the config file name were not read reliably from the bytecode, so none is stated. No config is shipped (inference: the mod writes its own on first run).
   - Key: "Open Ender Pocket" (category "Touhou Little Maid: Master of All Spells"), default key code 85 (`bipush 85` in `KeyBinds`; GLFW 65 is A, so 85 is U) (Measured by reading). It is not in `keybindings.txt`, and U is not one of the rule's restricted keys, so the mod's default stays. Other mappings on U were not checked.
 
@@ -110,7 +110,7 @@ No candidate file. The installed file of each mod is the newest 1.20.1 Forge fil
 |---|---|---|---|---|
 | Iron's Spells 3.16.4 | forge `[47.4.0,)` | Forge 47.4.28 | yes | both |
 | | playeranimator `[1.0.2-rc1+1.20,)` (AFTER) | player-animation-lib-forge 1.0.2-rc1+1.20 | yes | both |
-| | geckolib `[1.20.1:4.8.2,)` | GeckoLib 4.8.4 (pinned, `refs/notes.md`) | yes | both |
+| | geckolib `[1.20.1:4.8.2,)` | GeckoLib 4.8.4 (pinned, `.claude/refs/notes.md`) | yes | both |
 | | curios `[5.14.1+1.20.1,)` | Curios 5.14.1 (exactly the minimum; do not downgrade) | yes | both |
 | | irons_lib `[1.20.1-2,1.20.1-3)` | Iron's Lib 1.20.1-2.4.0 | yes | both |
 | Botania 456 | forge `[47.1.3,)` | Forge 47.4.28 | yes | both |
@@ -137,13 +137,13 @@ No candidate file. The installed file of each mod is the newest 1.20.1 Forge fil
   - Iron's Spells: 37 same-class-and-method pairs, 0 hard. Shared with: ad-astra, aether, alltheleaks, asyncparticles, bookshelf-lib, clanging-howl, create-steam-n-rails, doggy-talents-next, embeddium, harium, irons-lib, l2-complements, l2hostility, oculus, platform, vanillabackport, wither-reincarnated, Touhou Spell (18 folders).
   - Botania: 180 pairs, 0 hard. Shared with: ad-astra, ae2, aether, asyncparticles, audio-improvements, better-combat, chloride, clanging-howl, colorwheel, create, create-steam-n-rails, data-anchor, embeddium, enhanced-celestials-2-core, enhanced-celestials-2-shader-support, flerovium, harium, immersive-vehicles, l2-complements, l2hostility, lmd, obe, oculus, patchouli, platform, playeranimator, punchy-fpa, punchymoves, sound-physics-perfected, superb-warfare, vanillabackport, wither-reincarnated, yungs-api (33 folders).
   - Touhou Spell: 98 pairs, 0 hard. Shared with: ad-astra, aether, balm, bookshelf-lib, clanging-howl, create, data-anchor, harium, immersive-optimization, improved-mobs, Iron's Spells, l2-complements, l2hostility, l_enders-cataclysm, lionfish-api, maid-useful-task, modernfix, parcool, platform, superb-warfare, tacz-combined-arms, touhou-little-maid, vanillabackport, wither-reincarnated (24 folders).
-- Hard-conflict rows: none. The only `Overwrite` rows among the three are Iron's own two (`IItemExtensionMixin`: `IForgeItemStack.canElytraFly` and `elytraFlightTick`); no installed jar hooks those methods (agrees with `refs/issues.md` line 202).
-- Not seen by the scan: Touhou Spell's ModLauncher patch of `LivingEntity`'s hurt methods (`refs/issues.md` line 314). The Mixin injects on `LivingEntity.hurt` in the installed set are from ad-astra, aether, bookshelf-lib, Iron's Spells, l2-complements and l2hostility (`ov-tlm.md`). The patch was not checked against them.
+- Hard-conflict rows: none. The only `Overwrite` rows among the three are Iron's own two (`IItemExtensionMixin`: `IForgeItemStack.canElytraFly` and `elytraFlightTick`); no installed jar hooks those methods (agrees with `.claude/refs/issues.md` line 202).
+- Not seen by the scan: Touhou Spell's ModLauncher patch of `LivingEntity`'s hurt methods (`.claude/refs/issues.md` line 314). The Mixin injects on `LivingEntity.hurt` in the installed set are from ad-astra, aether, bookshelf-lib, Iron's Spells, l2-complements and l2hostility (`ov-tlm.md`). The patch was not checked against them.
 - The scan compares names as written; a shared method is not a conflict in behaviour.
 
-### 7.2 Same function, the options the installed mods ship, and what `config/` and `refs/settings.md` ship now
+### 7.2 Same function, the options the installed mods ship, and what `config/` and `.claude/refs/settings.md` ship now
 
-Nothing is shipped for the three magic mods: `config/`, `defaultconfigs/`, `config/defaultoptions/extra/config/` hold no file of Iron's Spells, Botania or Touhou Spell (or Touhou Little Maid), and `refs/settings.md` has no section for them. The only shipped lines are the unbinds in `keybindings.txt` (R, V and left Alt for Iron's; C for Botania; the Touhou Spell key is not in the file).
+Nothing is shipped for the three magic mods: `config/`, `defaultconfigs/`, `config/defaultoptions/extra/config/` hold no file of Iron's Spells, Botania or Touhou Spell (or Touhou Little Maid), and `.claude/refs/settings.md` has no section for them. The only shipped lines are the unbinds in `keybindings.txt` (R, V and left Alt for Iron's; C for Botania; the Touhou Spell key is not in the file).
 
 | Idea | Covered now by (installed mod, mechanism) | Default (Measured) | Shipped now |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Nothing is shipped for the three magic mods: `config/`, `defaultconfigs/`, `conf
 | Automation | Botania: mana spreaders and pools, functional flowers; Create; Mekanism; Applied Energistics 2 (not read) | `manaSpreaders.silent` false | nothing |
 | Spirit automation | none found (no installed mod named for spirits; inference from mod names) | - | - |
 
-- Other installed mods with spell-like abilities that are not magic systems: L_Ender's Cataclysm, Mowzie's Mobs, Terramity (its armour-set abilities on the restricted keys), Ice and Fire CE (dragons). They are named in `refs/settings.md` line 55 and were not profiled here.
+- Other installed mods with spell-like abilities that are not magic systems: L_Ender's Cataclysm, Mowzie's Mobs, Terramity (its armour-set abilities on the restricted keys), Ice and Fire CE (dragons). They are named in `.claude/refs/settings.md` line 55 and were not profiled here.
 
 ### 7.3 What the config can change (facts)
 
@@ -167,7 +167,7 @@ Nothing is shipped for the three magic mods: `config/`, `defaultconfigs/`, `conf
 
 ## 8. Issues
 
-- Compatibility (Botania): #3951 open (shader mods break Botania's own shaders, opened 2022-02-11; `refs/issues.md` line 196, unverified); #4199 closed (rendering issues with Oculus and shaders, 2022-11-01); #4613 closed (floating flower render clashes with Iris or Indium, 2024-07-13); #4580 closed (1.20.1 animations broken with Sodium or Embeddium installed, 2025-08-09; Embeddium is installed); #4297 open (particles invisible, labelled "compatibility", 2023-02-17).
+- Compatibility (Botania): #3951 open (shader mods break Botania's own shaders, opened 2022-02-11; `.claude/refs/issues.md` line 196, unverified); #4199 closed (rendering issues with Oculus and shaders, 2022-11-01); #4613 closed (floating flower render clashes with Iris or Indium, 2024-07-13); #4580 closed (1.20.1 animations broken with Sodium or Embeddium installed, 2025-08-09; Embeddium is installed); #4297 open (particles invisible, labelled "compatibility", 2023-02-17).
 - Compatibility (Iron's Spells): #552 open (incompatibility with Controllable; Controllable not installed). #671, #675 and #343 (JEI: functional blocks and a tome missing from JEI, and JEI memory use in a large pack; JEI is installed, closed).
 - Crash (Iron's Spells): #631 "new update crashes the game on launch" (closed 2024-10-26); #112 "Mod failed loading" (closed 2023-11-07).
 - Bugs (Iron's Spells): #743, #704, #1179 (see Section 3); #1033 "Changes to spell configuration files and data packets are not working correctly in server" (closed 2026-02-10).
@@ -175,7 +175,7 @@ Nothing is shipped for the three magic mods: `config/`, `defaultconfigs/`, `conf
 - Crash (Touhou Spell): #86 open (NPE when a maid is released, maid permanently lost, 2026-11-26).
 - Bugs (Touhou Spell): #85 structure fails to generate after 1.9.1 (open); #73 cannot harm pets (open); #64 maid disappears (open); #77 fox disappears (open).
 - Conflicting (not installed): Touhou Spell #82 (Psi) and #53 (Goety: Revelation). They do not apply unless those mods are added.
-- Crash (Touhou Little Maid, the base mod): open teleport crash (TouhouLittleMaid issue 1146; `refs/issues.md` line 195).
+- Crash (Touhou Little Maid, the base mod): open teleport crash (TouhouLittleMaid issue 1146; `.claude/refs/issues.md` line 195).
 - Heavy and complicated: no report in the titles read.
 - All issue entries above come from titles and labels in WebFetch summaries (bodies not opened); treat the categories as inference.
 
@@ -194,4 +194,4 @@ Func ~ (the three mods read from their jars and source; "no mod" has no function
 - Mixin scan: by name; the ModLauncher patch of Touhou Spell is invisible to it.
 - Key U for Touhou Spell: the other mappings on U were not checked.
 - Botania "village": only the loot injection was read; the biome counts for the flowers were not counted.
-- Botania's shader issue #3951 (open, 2022) is not confirmed for Oculus 1.8.0 (`refs/issues.md` line 196 stays `unverified`).
+- Botania's shader issue #3951 (open, 2022) is not confirmed for Oculus 1.8.0 (`.claude/refs/issues.md` line 196 stays `unverified`).

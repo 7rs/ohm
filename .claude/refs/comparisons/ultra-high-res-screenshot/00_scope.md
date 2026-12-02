@@ -32,8 +32,8 @@ Forge 1.20.1 mods (and resource/shader packs, none found) for big screenshots on
 
 ## Corrections to the brief
 
-- RenderScale is not installed. `mods/` has no metafile for it; `refs/notes.md` lists RenderScale 2.0.0-beta.1 as a candidate of the 2025-11-25 optimization review (decision pending). It is treated as a baseline option here.
-- No earlier comparison covers screenshots (`refs/comparisons/index.md` has no row). The statements in `refs/notes.md` that touch this topic are the Punchy! F8 key and the RenderScale candidate line.
+- RenderScale is not installed. `mods/` has no metafile for it; `.claude/refs/notes.md` lists RenderScale 2.0.0-beta.1 as a candidate of the 2025-11-25 optimization review (decision pending). It is treated as a baseline option here.
+- No earlier comparison covers screenshots (`.claude/refs/comparisons/index.md` has no row). The statements in `.claude/refs/notes.md` that touch this topic are the Punchy! F8 key and the RenderScale candidate line.
 
 ## Baseline
 

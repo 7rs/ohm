@@ -10,7 +10,7 @@ The user wants Terramity (Modrinth `terramity`) in ohm (Minecraft 1.20.1, Forge 
 
 ## Index check
 
-`refs/comparisons/index.md` has no Terramity row. The only earlier look is the ledger row in `refs/comparisons/difficulty-mods/` (`products.csv`: reviewed, 0.9.8, 2025-01-05, "Terraria-like bosses and weapons; last build 2025-01"; `jar_summary.csv`; 0 hard conflicts in the scan of 2026-11-25 against 135 jars; difficulty-mods `comparison.md` calls it "old"). That question was mob difficulty, so it is not a result for this one. What went stale since: the installed set is 182 jars now (was 135), so the scan was redone (below); Curios, GeckoLib and Patchouli are installed; Caelus is not.
+`.claude/refs/comparisons/index.md` has no Terramity row. The only earlier look is the ledger row in `.claude/refs/comparisons/difficulty-mods/` (`products.csv`: reviewed, 0.9.8, 2025-01-05, "Terraria-like bosses and weapons; last build 2025-01"; `jar_summary.csv`; 0 hard conflicts in the scan of 2026-11-25 against 135 jars; difficulty-mods `comparison.md` calls it "old"). That question was mob difficulty, so it is not a result for this one. What went stale since: the installed set is 182 jars now (was 135), so the scan was redone (below); Curios, GeckoLib and Patchouli are installed; Caelus is not.
 
 ## Recommendation
 
@@ -82,18 +82,18 @@ Mixin scan: Terramity has 0 hooks, so it has 0 hard conflicts and 0 shared metho
 
 Candidates (same scan): Confluence 0 hard, 351 shared; Terra Entity 0 hard, 87 shared (Oculus `ShaderInstance.<init>`, `GameRenderer.renderLevel`, Shoulder Surfing `Camera.setup`); Marium's Soulslike Weaponry 1 Overwrite pair (`KeyMapping.m_90837_`: its Inject at HEAD against Key Binding Patch's `@Overwrite`); Legendary Monsters 0 hard (shares `StructureTemplate.placeInWorld` with Structure Layout Optimizer); Bosses of Mass Destruction 0 hard (injects `BossHealthOverlay.drawBar`, like Enhanced Boss Bars); Meet Your Fight and Armageddon have no Mixin.
 
-Entries of `refs/notes.md` and `refs/issues.md` that touch it:
+Entries of `.claude/refs/notes.md` and `.claude/refs/issues.md` that touch it:
 
 - Gun systems: the pack has TaCZ 1.2.0-hotfix and Superb Warfare, and Simple Enemy is the one gun-enemy system. Terramity's guns are its own items, fired on right click (`forge:guns` tag; the guidebook says crouch plus right click reloads). They share the right mouse button with TaCZ aim, Superb Warfare aim and `key.use`. Key Binding Patch fires every mapping of the same combination size, so a TaCZ gun in hand sends Terramity's fire message too; whether the server procedure ignores a non-Terramity item was not read (inference: it does, because `FireGunOnKeyPressedProcedure` has no constant that names an item). TaCZ's interact on left Ctrl + right click still wins while Ctrl is held. Third gun system, no code-level conflict.
-- Damage: Terramity adds no damage hook. Its boss classes check vanilla `DamageTypes` constants (immunity to a few vanilla types; which ones was not decoded). TaCZ bullets use `tacz:bullet` and `tacz:bullet_ignore_armor` (`refs/comparisons/index.md`, mob-difficulty), so (inference) they are not blocked. Superb Warfare damage types were not read.
+- Damage: Terramity adds no damage hook. Its boss classes check vanilla `DamageTypes` constants (immunity to a few vanilla types; which ones was not decoded). TaCZ bullets use `tacz:bullet` and `tacz:bullet_ignore_armor` (`.claude/refs/comparisons/index.md`, mob-difficulty), so (inference) they are not blocked. Superb Warfare damage types were not read.
 - L2Hostility and Improved Mobs: neither ships entity data for Terramity (L2Hostility has data for Cataclysm, Twilight Forest, Ice and Fire, Bosses of Mass Destruction, Mowzie's Mobs and Mutant Monsters only), so its mobs get the generic rules (inference; same as Iron's Spells and The Aether in the earlier scan). Bosses with 450 to 1000 health may be scaled again on top (L2Hostility levels, Improved Mobs stats); not computed. Terramity also scales boss health by players nearby.
 - Better Combat 1.9.0: 24 Terramity weapons carry attribute files for it, so they work with it without a preset guess. The page says Better Combat is recommended.
 - Iron's Spells: Terramity's sceptres and staffs are separate items with no mana system; same job, different code.
-- Enhanced Boss Bars: the bosses use vanilla `ServerBossEvent`, so they get the vanilla bar or the mod's default design; whether `override_all_boss_bars` (default `false`, never read) changes that is open (`refs/issues.md`).
+- Enhanced Boss Bars: the bosses use vanilla `ServerBossEvent`, so they get the vanilla bar or the mod's default design; whether `override_all_boss_bars` (default `false`, never read) changes that is open (`.claude/refs/issues.md`).
 - Curios: Terramity uses the shared presets belt, charm, hands, head, necklace and ring. Iron's Spells and others use the same preset slots; the slots are shared, not duplicated. Nothing in the pack was checked for the slot sizes that each mod asks for.
 - Distant Horizons, Turbo for Distant Horizons, Fast Noise: Terramity injects a biome into the overworld source and noise settings and has two core shaders. Whether Turbo (draws distant terrain from the world's noise) and DH agree with the injected biome is untested (inference: the biome is underground, so surface LODs should not change). Oculus with the two custom core shaders is untested.
-- GraveStone Mod and Curios: accessories in Curios slots may or may not go into the grave (`refs/issues.md`); with 179 accessory items this matters more than before.
-- Terramity does not touch any mod of the lists "do not add" in `refs/notes.md`. Do not add Terramity beside Armageddon (two Curios "boss progression" systems with Patchouli books; inference) or beside Confluence/Terra Entity (same Terraria items and bosses, many hooks).
+- GraveStone Mod and Curios: accessories in Curios slots may or may not go into the grave (`.claude/refs/issues.md`); with 179 accessory items this matters more than before.
+- Terramity does not touch any mod of the lists "do not add" in `.claude/refs/notes.md`. Do not add Terramity beside Armageddon (two Curios "boss progression" systems with Patchouli books; inference) or beside Confluence/Terra Entity (same Terraria items and bosses, many hooks).
 
 Overlap to note for the parallel DivineRPG run (not researched here): both add bosses, weapon and armor tiers and structures; Terramity has no dimension, DivineRPG has several.
 
@@ -123,8 +123,8 @@ The key rule (no function key but F5, no number key, no Shift+number, R only for
 
 - Terramity 0.9.8: Modrinth `terramity` (the same file is on CurseForge on the same day). `side = "both"`.
 - Caelus API 3.2.0+1.20.1: Modrinth `caelus`, `side = "both"`, no dependency, release, 2024-04-22. Not installed now; Modrinth lists it as required, so packwiz should add it.
-- Already installed and in range: GeckoLib 4.8.4 (pinned; Terramity's 52 references resolve in it), Curios 5.14.1 (17 of 17), Patchouli 85. Do not move GeckoLib past 4.8.4 (`refs/notes.md`).
-- `packwiz curseforge add` can replace the Modrinth metafiles of shared libraries (`refs/notes.md`): use Modrinth.
+- Already installed and in range: GeckoLib 4.8.4 (pinned; Terramity's 52 references resolve in it), Curios 5.14.1 (17 of 17), Patchouli 85. Do not move GeckoLib past 4.8.4 (`.claude/refs/notes.md`).
+- `packwiz curseforge add` can replace the Modrinth metafiles of shared libraries (`.claude/refs/notes.md`): use Modrinth.
 - Remove Caelus with Terramity unless another mod needs it.
 
 ## What was not checked
@@ -155,4 +155,4 @@ Decision 2026-12-01 (user): added with Caelus API 3.2.0; no key unbound, no conf
 
 - `data/mixin_scan_results.txt`, `data/mixin_*.csv`: hook lists and scan results.
 - `data/content_counts.csv`: counts used in the size table.
-- `scripts/hard.js` (compares two hook CSVs), `scripts/memref.js` (member-level reference check against a library jar), `scripts/cfgdef.js` (config defaults from `<clinit>`), `scripts/inspect.sh` (loader and data counts of an extracted jar). They read class files as data and run nothing from a jar. `memref.js` borrows the zip reader of `refs/comparisons/audio-enhancement/scripts/keyscan.js`.
+- `scripts/hard.js` (compares two hook CSVs), `scripts/memref.js` (member-level reference check against a library jar), `scripts/cfgdef.js` (config defaults from `<clinit>`), `scripts/inspect.sh` (loader and data counts of an extracted jar). They read class files as data and run nothing from a jar. `memref.js` borrows the zip reader of `.claude/refs/comparisons/audio-enhancement/scripts/keyscan.js`.

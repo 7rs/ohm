@@ -113,9 +113,9 @@ Method: the Mixin annotations of the 138 installed jars (nested Jar-in-Jar one l
 
 ## Records for the caller (after the user decides)
 
-- `refs/list.md`, QoL: Debug Keybind, slug `debug-keybind`, modrinth, `github.com/Boxadactle/DebugKeybind`. Library: BoxLib, slug `boxlib`, modrinth, `github.com/Boxadactle/BoxLib`.
-- `refs/notes.md`, Key Binding Mods: the constraints above. `refs/issues.md`: the open items under Risks. `refs/comparisons/index.md`: a row for `debug-keybind`.
-- Not in `refs/settings.md` (nothing shipped).
+- `.claude/refs/list.md`, QoL: Debug Keybind, slug `debug-keybind`, modrinth, `github.com/Boxadactle/DebugKeybind`. Library: BoxLib, slug `boxlib`, modrinth, `github.com/Boxadactle/BoxLib`.
+- `.claude/refs/notes.md`, Key Binding Mods: the constraints above. `.claude/refs/issues.md`: the open items under Risks. `.claude/refs/comparisons/index.md`: a row for `debug-keybind`.
+- Not in `.claude/refs/settings.md` (nothing shipped).
 
 ## Evidence
 

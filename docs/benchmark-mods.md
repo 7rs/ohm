@@ -104,7 +104,7 @@ Pinned versions are in the Mod column. "Server" scenes run on BS (or the integra
 | BadOptimizations 2.4.1 | none | Standing still by day in a uniform biome, so the lightmap and sky color do not change | A scene where brightness changes every tick, for example the flashing end of a Night Vision effect (`unverified`) | Frame time; spark Render thread, lightmap update and sky color (method names `unverified`) |
 | Fast Items 1.1.0 | MidnightLib | 1,000 dropped items in view | No item entities | Frame time |
 | Gnetum 2.5.1 | none | Full HUD: several effects (`/effect give`), a 15-line scoreboard sidebar, boss bars, a full chat, the HUDs of TaCZ and Jade | HUD hidden with F1 | Frame time; spark Render thread, `Gui.render` |
-| Ixeris 4.6.11 | none | Windows, mouse polling at 1,000 Hz or more, mouse grabbed and kept in constant motion for the whole capture (a tool that sends constant relative motion; a hand is not repeatable); also the cursor moving over a menu | Mouse still | Frame time. Not tested with Key Binding Patch, Controlling, TaCZ, Punchy ([refs/issues.md](../refs/issues.md)) |
+| Ixeris 4.6.11 | none | Windows, mouse polling at 1,000 Hz or more, mouse grabbed and kept in constant motion for the whole capture (a tool that sends constant relative motion; a hand is not repeatable); also the cursor moving over a menu | Mouse still | Frame time. Not tested with Key Binding Patch, Controlling, TaCZ, Punchy ([.claude/refs/issues.md](../.claude/refs/issues.md)) |
 | GPUBooster 1.0.5.1 (Forge) | none | The pack notes call this build a VRAM leak fix: dedicated GPU memory after 10 resource reloads (`F3` + `T`) and world re-joins; frame time in a CPU-bound scene | The same steps without it | Task Manager dedicated GPU memory or `nvidia-smi`; frame time. Its page says RBO does not work with shader packs, OpenGL below 4.5 loses features, and the vectorization part needs `--add-modules jdk.incubator.vector` (that part is for newer Minecraft: whether 1.20.1 needs the argument is `unverified`) |
 | Distant Horizons 3.3.3 | none (Oculus optional) | Equal view distance: render distance 32 against render distance 8 plus LOD radius 64 (the pack), LODs finished, shaders off | none | Frame time; spark `--thread *` for the LOD threads |
 | Dynamic FPS 3.11.4 | none (Cloth Config optional) | Not a speed-up: it lowers use when the window is unfocused, hovered, invisible or idle. Leave the window unfocused 60 seconds | Focused window: must show no change | CPU time of `javaw.exe` (`Get-Process`) and GPU use in Task Manager |
@@ -113,7 +113,7 @@ Pinned versions are in the Mod column. "Server" scenes run on BS (or the integra
 
 | Mod | Needs | Target scene | Control scene | Metric |
 | --- | --- | --- | --- | --- |
-| Colorwheel 1.3.2, Colorwheel Patcher 1.0.5, CreateBetterFPS 1.1.2 | B3 (Create 6.0.8, Oculus, Embeddium) plus a shader pack | A large Create contraption in view (many cogs, belts, machines) with the shader on. Variants: Create, plus Colorwheel, plus CreateBetterFPS, plus both. Also Flywheel's backend `instancing` against `indirect` (`unverified` where it is set) | The same shader with no contraption; the same contraption with shaders off | Frame time. Both help only with a shader pack on ([refs/notes.md](../refs/notes.md)) |
+| Colorwheel 1.3.2, Colorwheel Patcher 1.0.5, CreateBetterFPS 1.1.2 | B3 (Create 6.0.8, Oculus, Embeddium) plus a shader pack | A large Create contraption in view (many cogs, belts, machines) with the shader on. Variants: Create, plus Colorwheel, plus CreateBetterFPS, plus both. Also Flywheel's backend `instancing` against `indirect` (`unverified` where it is set) | The same shader with no contraption; the same contraption with shaders off | Frame time. Both help only with a shader pack on ([.claude/refs/notes.md](../.claude/refs/notes.md)) |
 
 ### Server tick, entities and AI
 
@@ -130,7 +130,7 @@ Pinned versions are in the Mod column. "Server" scenes run on BS (or the integra
 | Mod | Needs | Target scene | Control scene | Metric |
 | --- | --- | --- | --- | --- |
 | Alternate Current 1.7.0 | none | A 64x64 plane of redstone dust fed from one source that toggles on a clock | No redstone | MSPT; spark `RedStoneWireBlock` frames. M4: use circuits that do not depend on update order, and compare the output signals |
-| FastWorkbench 8.0.4, FastFurnace 8.0.2, FastSuite 5.1.2 | Placebo | Shift-click crafting of a full stack, repeated; 500 furnaces fed by hoppers; recipe lookups of a type with 100 or more recipes (FastSuite) | No crafting or furnaces | MSPT; spark Sources view. M4: AE2 crafting terminal, Mekanism ([refs/issues.md](../refs/issues.md)) |
+| FastWorkbench 8.0.4, FastFurnace 8.0.2, FastSuite 5.1.2 | Placebo | Shift-click crafting of a full stack, repeated; 500 furnaces fed by hoppers; recipe lookups of a type with 100 or more recipes (FastSuite) | No crafting or furnaces | MSPT; spark Sources view. M4: AE2 crafting terminal, Mekanism ([.claude/refs/issues.md](../.claude/refs/issues.md)) |
 | Solix 0.3.7 (CurseForge, jar not read) | none | A light update storm: `/fill` a 32x32x32 block with glowstone and back to air, repeated; chunk generation | No block changes | MSPT; time until the light settles. M4: compare light levels at sample points (`unverified`) |
 | Leaves Be Gone 8.0.0 | Puzzles Lib | A felled large tree or a forest block; the pack sets decay to 5 to 20 ticks | No leaves | MSPT during the decay; time until all leaves are gone. It is a quality-of-life change as much as a speed-up |
 
@@ -153,11 +153,11 @@ Pinned versions are in the Mod column. "Server" scenes run on BS (or the integra
 | ModernFix 5.27.91 | none (JEI optional) | Startup, world join, heap after join, resource reload. Then one feature at a time through `config/modernfix-mixins.properties` (the pack sets `mixin.perf.remove_spawn_chunks=true` only). M2 first | none | Stopwatch; log lines; heap |
 | Quick Pack 1.5.2 | none | Startup and a reload (`F3` + `T`) with the pack's real resource pack zips enabled. M2 first | No packs | Log timestamps from `Reloading ResourceManager` to the last `Created: ... atlas` line (`unverified`) |
 | 0Pack2Reload 1.0.1 | none | Open the resource pack screen and press Done with no change: no reload | Change a pack: a reload is expected | Count of `Reloading ResourceManager` lines in `latest.log` |
-| JEI/EMI Optimizations (CurseForge, jar not read) | JEI 15.56 or newer, EMI | World join. M2 only | none | `Starting JEI took`, `Reloaded EMI in` ([refs/issues.md](../refs/issues.md)); check recipes and search are complete after the join |
+| JEI/EMI Optimizations (CurseForge, jar not read) | JEI 15.56 or newer, EMI | World join. M2 only | none | `Starting JEI took`, `Reloaded EMI in` ([.claude/refs/issues.md](../.claude/refs/issues.md)); check recipes and search are complete after the join |
 
 ## Overlap groups
 
-Run M3 on these. The facts in the last column come from [refs/notes.md](../refs/notes.md), [refs/settings.md](../refs/settings.md) and [refs/issues.md](../refs/issues.md).
+Run M3 on these. The facts in the last column come from [.claude/refs/notes.md](../.claude/refs/notes.md), [.claude/refs/settings.md](../.claude/refs/settings.md) and [.claude/refs/issues.md](../.claude/refs/issues.md).
 
 | Group | Mods | Scene | Known |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ Run M3 on these. The facts in the last column come from [refs/notes.md](../refs/
 | Item, particle, entity render | Flerovium, Fast Items, ImmediatelyFast, AsyncParticles, BadOptimizations | Dropped items; particles with `particles:0` | Fast Items cancels `ItemEntityRenderer.render` at the head, so Flerovium's redirect inside it is probably bypassed (inference). AsyncParticles with BadOptimizations: fixed since 20.1.1.0 |
 | Entity tick | Immersive Optimization, Entity Culling tick culling, AI Improvements, Harium AI, Let Me Despawn | 300 mobs at mixed distances | DoesPotatoTick was rejected for overlap |
 | Redstone | Alternate Current, Harium `mixin.block.redstone_wire` | The dust plane | Whether Harium's redstone mixin is active beside Alternate Current is unconfirmed. Run first |
-| Memory | FerriteCore, Harium `mixin.alloc.blockstate` and `alloc.enum_values`, Jasione | Heap after join; allocation rate | Harium has `defaultRequire = 1` and redirects `Direction.values()` in piston methods; another redirect on the same call site does not apply. Whether Jasione hits the same sites was not checked ([refs/comparisons/enum-values-memory/](../refs/comparisons/enum-values-memory/)). Run first |
+| Memory | FerriteCore, Harium `mixin.alloc.blockstate` and `alloc.enum_values`, Jasione | Heap after join; allocation rate | Harium has `defaultRequire = 1` and redirects `Direction.values()` in piston methods; another redirect on the same call site does not apply. Whether Jasione hits the same sites was not checked ([.claude/refs/comparisons/enum-values-memory/](../.claude/refs/comparisons/enum-values-memory/)). Run first |
 | Loading and reload | ModernFix, Quick Pack, 0Pack2Reload, JEI/EMI Optimizations, Chloride fast language reload | Startup, reload, join | ModernFix already has `faster_texture_stitching` and a dedicated reload executor on by default |
 | Recipes | FastWorkbench, FastFurnace, FastSuite | Crafting and furnace scenes | They share Placebo; FastSuite has had thread-safety crashes with other mods |
 | World generation | Fast Noise, Structure Layout Optimizer, Async Locator, Distant Horizons generation | `/forge generate` | Distant Horizons generation load adds to it on a client |

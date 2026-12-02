@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = ".vscode/extensions.json"
-hash = "312ef22462acb7f0a0801a6cc56e587cf36b35df2324c35067e034552596e5a5"
-
-[[files]]
 file = "config/bedrockoid-config.toml"
 hash = "f7491e0f61b0a687aacaa8ae7df0221083e21b274463db11d7f5b426463b59b0"
 

@@ -94,7 +94,7 @@ Four questions:
 - Embeddium's traversal. The stretch is a second filter on the sections Embeddium's own cylinder test accepts. It only removes sections; the traversal and Embeddium's other checks are unchanged. The Embeddium `RenderSectionDistanceFilter` API (Embeddium 0.3.31 exposes it through `RenderSectionDistanceFilterEvent`) is an alternative integration point that Better FPS does not use.
 - Oculus shadows. Oculus 1.8.0 has its own `RenderSectionManager` for the shadow pass (`SwappableRenderSectionManager`, `MixinRenderSectionManager` in the shadow_map package). The Better FPS inject is on a static method that every `RenderSectionManager` calls, so it probably cuts shadow sections too (inference, not run). With the default vertical stretch, shadow casters above and below 64 blocks would drop out.
 - Distant Horizons. The author's advice (vertical 100 %, horizontal 0 %) means both values are 1.0, so the cut is a sphere that ends at the render distance. Default values end the vertical range at 64 blocks inside a 128-block horizontal distance. DH's fog and fade use the effective render distance, which Better FPS does not change. DH's LOD code has no render-distance cut in its path (grep of the 3.3.3 source: only the fog and fade reads). Whether DH fills the sections Better FPS removes, or leaves a gap, was not checked (inference: a gap or a seam is possible).
-- Entities. At 1.0 / 1.0 the entity test is the vanilla Euclidean sphere (the rotation does not change lengths), so no entity changes. At the defaults, the vertical radius for an average entity is 64 blocks (vanilla 128 at `entityDistanceScaling` 2.0), and the horizontal left-right radius is about 116. Chloride already cuts entities vertically: `EntityCulling.isEntityInRange` returns true only when `|dy - 4| < entityDistanceY` (default 32, not in `refs/settings.md`) and `dx^2 + dz^2 < entityDistanceX` (the pack's 16384, 128 blocks). Both checks are ANDed, so the effective range is the smaller one. At the defaults Chloride's 32 is stricter vertically, so Better FPS adds only a small horizontal cut. No value conflicts; the pack's entity settings are compatible.
+- Entities. At 1.0 / 1.0 the entity test is the vanilla Euclidean sphere (the rotation does not change lengths), so no entity changes. At the defaults, the vertical radius for an average entity is 64 blocks (vanilla 128 at `entityDistanceScaling` 2.0), and the horizontal left-right radius is about 116. Chloride already cuts entities vertically: `EntityCulling.isEntityInRange` returns true only when `|dy - 4| < entityDistanceY` (default 32, not in `.claude/refs/settings.md`) and `dx^2 + dz^2 < entityDistanceX` (the pack's 16384, 128 blocks). Both checks are ANDed, so the effective range is the smaller one. At the defaults Chloride's 32 is stricter vertically, so Better FPS adds only a small horizontal cut. No value conflicts; the pack's entity settings are compatible.
 - Conflict with Oculus (hard, by the project rule). Oculus 1.8.0 `MixinSodiumGameOptionPages` has `@Redirect` on `general` → `OptionGroup$Builder.add(Option)`. Better FPS's `SodiumGameOptionPagesMixin` has `@Redirect` on the same call in `general` (its target string is `Lme/.../OptionGroup$Builder;add(Lme/.../Option;)...`, Oculus's is `me/.../OptionGroup$Builder.add (Lme/.../Option;)...`: same member). Two `@Redirect`s on one call cannot both apply (Mixin behaviour, inference). Whether the game then crashes or logs a failed mixin was not run. The conflict exists whether or not the sliders are used, because the mixin applies at class load.
 - Distant Horizons advice versus defaults: the mod's own description says "Reduces the distance at which chunks beneath/above are shown" for the vertical slider (Measured by reading). The author's DH advice (Claimed) is the only documented setting for DH.
 
@@ -115,7 +115,7 @@ Modrinth `dynamicrenderdistance`, file `dynamicrenderdistance-forge-1.20.1-1.3.2
 - Embeddium 0.3.31: the distance filter that Better FPS intersects (`OcclusionCuller`), the `allChanged` redirect that DRD hits, the `handleForgetLevelChunk` RETURN hook that Farsight's cancel skips (no stale state found, inference), and fog occlusion (default on, read in bytecode).
 - Oculus 1.8.0: the `general` redirect that Better FPS hits (hard), the shadow `RenderSectionManager`.
 - Distant Horizons 3.3.3: fog and fade read the effective render distance; `ChunkEvent.Load` feeds LOD on dedicated-server connections.
-- Chloride 1.8.1: entity culling in `EntityRenderDispatcher.shouldRender` (separate from Better FPS's `Entity.shouldRender`), `entityDistanceX` 16384 (pack), `entityDistanceY` 32 (default, not shipped, not in `refs/settings.md`).
+- Chloride 1.8.1: entity culling in `EntityRenderDispatcher.shouldRender` (separate from Better FPS's `Entity.shouldRender`), `entityDistanceX` 16384 (pack), `entityDistanceY` 32 (default, not shipped, not in `.claude/refs/settings.md`).
 - Entity Culling 1.11.3: no Mixin on the same targets (scan).
 - Steam 'n' Rails: `ClientChunkCache` `updateViewRadius`, `drop`, `replaceWithPacketData` (Farsight changes the cache radius to 64; not checked in game).
 - Default Options 18.0.5: `Options.load` (shared with Farsight, order not checked).
@@ -127,20 +127,20 @@ Modrinth `dynamicrenderdistance`, file `dynamicrenderdistance-forge-1.20.1-1.3.2
 
 ## Records to write after the user decides
 
-Nothing was written to `refs/notes.md`, `refs/issues.md` or `refs/comparisons/index.md`. After the decision, the main session should record these (suggested text):
+Nothing was written to `.claude/refs/notes.md`, `.claude/refs/issues.md` or `.claude/refs/comparisons/index.md`. After the decision, the main session should record these (suggested text):
 
-refs/notes.md:
-- "Do not add Farsight (farsight_view 5.8): chunks are kept only up to render distance + 10, not 64; at render distance 8 nothing drawn changes; the chunk preview writes every received chunk to `farsightpreview/` and nothing deletes it; needs Cupboard (not installed). Compared 2026-12-01 (`refs/comparisons/render-distance`)."
+.claude/refs/notes.md:
+- "Do not add Farsight (farsight_view 5.8): chunks are kept only up to render distance + 10, not 64; at render distance 8 nothing drawn changes; the chunk preview writes every received chunk to `farsightpreview/` and nothing deletes it; needs Cupboard (not installed). Compared 2026-12-01 (`.claude/refs/comparisons/render-distance`)."
 - "Do not add Better FPS - Render Distance (betterfpsdist 6.0): `@Redirect` conflict with Oculus 1.8.0 on `SodiumGameOptionPages.general` (`OptionGroup$Builder.add`, active under Embeddium). Its default vertical stretch 2.0 cuts the vertical range to 64 blocks at render distance 8 (computed)."
 - "Do not add DRD - Dynamic Render Distance 1.0.4: `@Redirect` conflict with Embeddium 0.3.31 on `LevelRenderer.allChanged`; it changes the render distance at run time."
 - "Do not add DynamicRenderDistance 1.3.2: changes the render distance at run time (the pack fixes 8); its open-config key defaults to F8."
 
-refs/issues.md:
+.claude/refs/issues.md:
 - "Chloride `culling.entityDistanceY` (default 32, not shipped) culls entities more than about 32 blocks above or below (`|dy - 4| < Y`, measured by reading; in-game effect `unverified`)."
 - "Embeddium's `getSearchDistance` uses the fog-based distance when shaders are off (fog occlusion on by default, measured by reading); with Oculus on it is render distance x 16 (`by design`)."
 - "The server's `view-distance` is not in the repository. Any render distance judgement needs it (`unverified`)."
 
-refs/comparisons/index.md (Overview row, the section, and the Candidates and checks row): done by the main session on the decision.
+.claude/refs/comparisons/index.md (Overview row, the section, and the Candidates and checks row): done by the main session on the decision.
 
 ## Not checked
 

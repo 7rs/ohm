@@ -22,7 +22,7 @@ Forge 1.20.1 entity resource packs (they load as plain resource packs; they need
 ## Baseline
 
 - "No pack": vanilla look for the mobs (with Fresh Animations on the bottom of the stack animating them).
-- The installed entity packs and mods (see `refs/notes.md`, "Added 2026-11-23: entity resource packs and their mods"): Fresh Animations 1.11.2 (bottom), Fresh Maids 0.2, Iron Girl v2.0, Piglin-Chan, Melody's Cute Girl Traders 1.0.0, Illagers 1.0.1, Villagers 1.11.1, Witches 1.0.1; EMF 3.3.12, ETF 7.2.7, EntityModelShaderFix 1.2.0; Flerovium kept (emissive loss accepted). Current `resourcePacks` order, bottom to top: vanilla, tacz_resources, mod_resources, mod/punchy:punchy, Fluid & Foolish, Fresh Animations, Fresh Maids, Iron Girl, Piglin-Chan, Melody's Traders, Illagers, Villagers, Witches, Visual Titles, AzukiV57.
+- The installed entity packs and mods (see `.claude/refs/notes.md`, "Added 2026-11-23: entity resource packs and their mods"): Fresh Animations 1.11.2 (bottom), Fresh Maids 0.2, Iron Girl v2.0, Piglin-Chan, Melody's Cute Girl Traders 1.0.0, Illagers 1.0.1, Villagers 1.11.1, Witches 1.0.1; EMF 3.3.12, ETF 7.2.7, EntityModelShaderFix 1.2.0; Flerovium kept (emissive loss accepted). Current `resourcePacks` order, bottom to top: vanilla, tacz_resources, mod_resources, mod/punchy:punchy, Fluid & Foolish, Fresh Animations, Fresh Maids, Iron Girl, Piglin-Chan, Melody's Traders, Illagers, Villagers, Witches, Visual Titles, AzukiV57.
 
 ## Hard constraints (the project's)
 

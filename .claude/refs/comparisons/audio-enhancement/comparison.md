@@ -20,7 +20,7 @@ The user wants sound-enhancing mods and named five: ExtraSounds Next, AmbientSou
 | Sound Physics Remastered 1.5.1 | Reverb, occlusion, absorption (ray casts) | Hold: test in a scratch instance first; also unresolved against Sound Physics Perfected | Sound Physics Perfected 1.17.5 (614 k, active, needs YACL which is installed; not read) |
 | Audio Improvements 2.0.1 | Audio-engine tweaks (mono, music-disc range, music fade and frequency, speed of sound, Doppler) | Skip unless the user wants speed of sound or music-disc fade (most of it is moot with music at 0 %) | No single competitor; per feature: Constant Music or True Adaptive Music (music), none for speed of sound |
 
-Overlap among the five (only one pair): ExtraSounds Next and Sounds do the same job (UI sounds). The other three each do a different job and can run together: AmbientSounds, SPR and AI. No mod of the five overlaps an installed mod in function, except AI's music-frequency option against Vanilla Backport's music-frequency option (installed). The pack has no installed ambience, reverb, footstep or UI-sound mod (Measured by reading `refs/list.md` and the Mixin scan below).
+Overlap among the five (only one pair): ExtraSounds Next and Sounds do the same job (UI sounds). The other three each do a different job and can run together: AmbientSounds, SPR and AI. No mod of the five overlaps an installed mod in function, except AI's music-frequency option against Vanilla Backport's music-frequency option (installed). The pack has no installed ambience, reverb, footstep or UI-sound mod (Measured by reading `.claude/refs/list.md` and the Mixin scan below).
 
 "No mod" candidate: none of the five is needed to play. Config-only options that exist now: the vanilla Music & Sounds screen, the shipped `soundCategory_music:0.0`, and Dynamic FPS (unfocused volume 25 %, invisible 0). For new sound effects without code a resource pack works: Enhanced Audio (Sound Pack) 3.4 M downloads, updated 2026-04-04; Enhanced Audio: Ambience 172 k (Modrinth, not read).
 
@@ -70,7 +70,7 @@ Dependency and range checks are Measured by reading (`META-INF/mods.toml` of eac
 - Music: shipped `soundCategory_music:0.0` (the user, 2026-11-27) plus Vanilla Backport (music frequency, fade, toast and pause hooks). AI's music features add little while music is at 0 % (inference).
 - Unfocused or hidden-window volume: Dynamic FPS (`dynamic_fps.json`: unfocused volume 25 %, invisible 0).
 - Sound cost: Flerovium hooks `SoundEngine.play` to skip work, AsyncParticles moves sound-engine access off the render thread (both read from the Mixin index). Not a sound-quality mod.
-- Not installed anywhere: ambience, reverb or occlusion, footsteps, UI sounds, per-sound volume, sound limit. RSLS and Sound Culling were scanned on 2026-11-25 and not added (`refs/notes.md`, "Reviewed 2026-11-25: optimization gaps"); no decision is recorded.
+- Not installed anywhere: ambience, reverb or occlusion, footsteps, UI sounds, per-sound volume, sound limit. RSLS and Sound Culling were scanned on 2026-11-25 and not added (`.claude/refs/notes.md`, "Reviewed 2026-11-25: optimization gaps"); no decision is recorded.
 - jtrans (installed) lists `extrasounds`, `sound_physics_remastered` and `sounds` as optional "AFTER" dependencies in its `mods.toml`; it probably carries Japanese text for their screens (inference).
 
 ## Hard-conflict scan (Mixin) against the installed jars
@@ -118,7 +118,7 @@ Nothing measured. By reading: SPR casts up to 32 environment rays with 4 bounces
 | Reverb and occlusion | Sound Physics Remastered | 58.2 M | 1.5.1, 2025-09-25, alpha | candidate |
 | Reverb and occlusion | Sound Physics Perfected | 614 k | 1.17.5, 2026-08-01 | "ray tracing implementation" (author text); needs YACL; not read |
 | Footsteps | Presence Footsteps [FORGE] | 1.12 M | 1.0.0, 2025-12-31, beta | the only footstep mod the scan found; newer files are for 1.21.1 |
-| Sound limit and performance | RSLS | 3.57 M | 1.2.3, 2026-11-19 | see `refs/notes.md` |
+| Sound limit and performance | RSLS | 3.57 M | 1.2.3, 2026-11-19 | see `.claude/refs/notes.md` |
 | Sound limit and performance | Sound Culling | 319 k | 2.1.0, 2026-10-18 | client only |
 | Volume and muting | Extreme Sound Muffler | 5.34 M | 3.51, 2026-01-16 | per-sound volume |
 | Volume and muting | Sounds Be Gone | 4.69 M | 1.2.5, 2024-04-02 | per-sound muting |
@@ -138,7 +138,7 @@ Nothing measured. By reading: SPR casts up to 32 environment rays with 4 bounces
 
 - None of the five needs a setting switched on to work (Measured by reading for SPR and AI; ExtraSounds and AmbientSounds defaults were not read). Per the project rule write only keys that differ from defaults, and no hardware-dependent values.
 - If shipped, these are client settings: `config/defaultoptions/extra/config/`. Check the first-launch log for a `Populated <file>` line per file: a mod that creates its file before Default Options runs (Chloride and Oculus did) is skipped, and SPR creates its config at start-up (inference), so its file may need `config/` instead. File names and locations were not read for any candidate (SPR: its 1.20.1 source uses a `ConfigBuilder` in the mod's config folder).
-- No key binding: none of the five registers one (Measured by reading, string search; one ExtraSounds class mentions `KeyMapping` and was not read), so the pack's key rule (`refs/notes.md`, "Key Binding Mods") is not touched.
+- No key binding: none of the five registers one (Measured by reading, string search; one ExtraSounds class mentions `KeyMapping` and was not read), so the pack's key rule (`.claude/refs/notes.md`, "Key Binding Mods") is not touched.
 
 ## What the user must decide
 

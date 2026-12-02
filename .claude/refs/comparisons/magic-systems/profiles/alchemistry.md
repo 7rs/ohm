@@ -1,6 +1,6 @@
 # Alchemistry: profile
 
-Topic: magic-systems. Candidate: Alchemistry (slug `alchemistry`). Profiled 2026-12-02 (mod-profiler, Steps 2 and 3). Work folder (outside the repository): `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/magic-systems/alchemistry/` (candidate jar, source clones, library jars, scripts). Data file of this profile: `refs/comparisons/magic-systems/alchemistry-tags.tsv` (50 rows, see Conflicts).
+Topic: magic-systems. Candidate: Alchemistry (slug `alchemistry`). Profiled 2026-12-02 (mod-profiler, Steps 2 and 3). Work folder (outside the repository): `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/magic-systems/alchemistry/` (candidate jar, source clones, library jars, scripts). Data file of this profile: `.claude/refs/comparisons/magic-systems/alchemistry-tags.tsv` (50 rows, see Conflicts).
 
 Load on Forge 1.20.1: yes, as the jar's `mods.toml` reads (`javafml`, `loaderVersion` `[47,)`, Minecraft `[1.20.1,1.21)`). Not a stopper. It needs two libraries that are not installed (ChemLib and AlchemyLib): each has a 1.20.1 Forge file that satisfies its range. Nothing was run in the game.
 
@@ -78,8 +78,8 @@ Common config, Forge type COMMON, file `config/alchemistry-common.toml` created 
 - The config defaults match the source comments (Measured, strings in `Config$Common.class`). Reactor defaults: 50 ticks in the source (fission and fusion). Issue #362 says the reactors default to 100; the 100 belongs to the liquifier in the code.
 - Main feature on at first launch: yes. No setting turns the machines or recipes off. Machines are crafted from vanilla and ChemLib items (dissolver: iron ingot, magma block, piston, redstone; combiner: diamond, iron ingot, obsidian, piston, redstone; fission core: yttrium ingot and blaze rod; Measured in the recipe JSON).
 - Patchouli guide book: its recipe (book and stone pressure plate) exists only when Patchouli is loaded (condition `forge:mod_loaded` `patchouli`, Measured).
-- Default key bindings: none (no `KeyMapping` in the jar or the source). Nothing to check against the key rule in `refs/notes.md:11`.
-- Shipped pack settings: none. The pack has no `alchemistry` file in `config/`, and `refs/settings.md` has no entry for it.
+- Default key bindings: none (no `KeyMapping` in the jar or the source). Nothing to check against the key rule in `.claude/refs/notes.md:11`.
+- Shipped pack settings: none. The pack has no `alchemistry` file in `config/`, and `.claude/refs/settings.md` has no entry for it.
 
 ## 6. Dependencies and side
 
@@ -89,7 +89,7 @@ Common config, Forge type COMMON, file `config/alchemistry-common.toml` created 
 | Minecraft `[1.20.1,1.21)` | yes | yes | |
 | chemlib `[2.0.18,)` | no | the 1.20.1 Forge file 2.0.19 satisfies it | CurseForge file 5128632, 2024-02-22, release, size 13,611,240 (= CurseForge size), sha1 `fe8feeed94c9cd7354c4a075ad81fc6f5e0a0d2c`, sha256 `57d2ffc0...37d36`. Needs Forge `[47,)` and Minecraft `[1.20,1.21)`. |
 | alchemylib `[1.0.29,)` | no | the 1.20.1 Forge file 1.0.30 satisfies it | CurseForge file 5037781, 2024-01-16, release, size 101,349 (= CurseForge size), sha1 `7942a72f2df9f09aacd39aaa26803ebcc637ffb6`, sha256 `1bf4d28c70fb671c5b2ca72bfd12f74594db6319f67be7b50bb7bce5d11c4466`. Needs Forge `[47,)`, Minecraft `[1.20.1,1.21)`, chemlib `[1.20.1-2.0.17,)` (satisfied by 2.0.19). |
-| JEI | yes, 15.56.0.205 (pinned, `refs/notes.md:31`) | not declared | Optional on CurseForge. The jar references 15 classes of JEI (`client/jei`, and the nested `TransferHandler` classes of `common/network/jei`). 22 JEI API references resolve in the installed jar (class level; 19 of 22 members in the class itself, 3 inherited from an interface, not walked). The build compiled against JEI 15.2.0.22 (`gradle.properties`). |
+| JEI | yes, 15.56.0.205 (pinned, `.claude/refs/notes.md:31`) | not declared | Optional on CurseForge. The jar references 15 classes of JEI (`client/jei`, and the nested `TransferHandler` classes of `common/network/jei`). 22 JEI API references resolve in the installed jar (class level; 19 of 22 members in the class itself, 3 inherited from an interface, not walked). The build compiled against JEI 15.2.0.22 (`gradle.properties`). |
 | Patchouli | yes, 85 (`Patchouli-1.20.1-85-FORGE.jar`) | not declared | No class reference. The book data and the recipe condition only. |
 | Modonomicon | no | not declared | Optional on CurseForge. No reference in the jar (0 matches). |
 | Power (Forge Energy) | the API is in Forge | not declared | See below. |
@@ -97,7 +97,7 @@ Common config, Forge type COMMON, file `config/alchemistry-common.toml` created 
 - Power: the machines take FE through the energy handler, and the reactor's energy block refers to `net/minecraftforge/energy/IEnergyStorage` (Measured by reading). The API is part of Forge, so no extra mod provides the API. A source of FE is needed. Installed jars that reference the FE API (class level, 13 jars): AE2, Botania, Create Crafts & Additions, Jade, Mekanism, Sophisticated Backpacks, Spartan Shields, Superb Warfare, Immersive Vehicles, Gravestone, Balm, Botarium and Sophisticated Core. Mekanism has an FE integration package (`mekanism/common/integration/energy/forgeenergy`); Superb Warfare's `BiogasGeneratorBlockEntity` refers to the FE API; Create Crafts & Additions has an electric motor and a modular accumulator that refer to it (Measured by class names). Which installed mod actually produces FE in this pack: not checked (inference; Mekanism Generators' output goes through Mekanism's own energy API, 23 class references).
 - Side: `both`. `mods.toml` has no `clientSideOnly`. The jar has no `@OnlyIn` annotation. Its client code (the screens, registered in `FMLClientSetupEvent`, and the JEI classes) is separate. Inference: it runs on a dedicated server (not run).
 - ChemLib: `both`. No `clientSideOnly`; 6 `@OnlyIn` annotations on its client classes (`ClientEventHandler`, `PeriodicTableScreen`, and others). AlchemyLib: `both`, no `@OnlyIn`.
-- Curios and GeckoLib: none of the three jars depends on them, so the pins (`refs/notes.md:123`, `:134`) are not affected.
+- Curios and GeckoLib: none of the three jars depends on them, so the pins (`.claude/refs/notes.md:123`, `:134`) are not affected.
 - Mixins: none in the three jars (0 `org/spongepowered` references, no mixin config).
 - Keys: none in the three jars.
 
@@ -111,9 +111,9 @@ Mixins (hard conflicts):
 
 Same function among the installed mods: none is an element decomposition or recombination machine. Nearby by name only (class names, not recipes read): Mekanism's Chemical Dissolution Chamber and Chemical Crystallizer (chemical systems, a different process), and Mekanism Generators' Fission and Fusion Reactors (power generation; the names match, the function does not).
 
-Options the installed mods already ship that overlap: none. No Alchemistry-related key in `config/` or `refs/settings.md`.
+Options the installed mods already ship that overlap: none. No Alchemistry-related key in `config/` or `.claude/refs/settings.md`.
 
-Item tag overlap (data: `refs/comparisons/magic-systems/alchemistry-tags.tsv`, Measured by reading the `forge` and `c` item tags of the 188 installed jars against the ChemLib tags):
+Item tag overlap (data: `.claude/refs/comparisons/magic-systems/alchemistry-tags.tsv`, Measured by reading the `forge` and `c` item tags of the 188 installed jars against the ChemLib tags):
 
 - 50 rows, 38 tags, 42 of them with items. By installed mod: Mekanism 22 (21 with items: 9 dusts (copper, gold, iron, lead, lithium, osmium, sulfur, tin, uranium), 4 ingots, 4 nuggets and 4 storage blocks for lead, osmium, tin and uranium; 1 empty sawdust tag), Superb Warfare 9 (iron and tungsten powder, lead, silver and tungsten ingots, a copper plate, lead, silver and tungsten blocks), Create 6 (zinc ingot, nugget and block; copper, iron and gold sheets), Ice and Fire CE 4 (silver ingot in two namespaces, nugget and block), Create Crafts & Additions 1 (zinc sheet), Ad Astra 1 (iron plate), Spartan Shields 7 (empty tag files, no item).
 - Effect: a recipe that reads one of these tags accepts the other mod's item too (tag semantics). This applies to Mekanism and Create recipes that read those tags. Inference, not run.
@@ -125,7 +125,7 @@ Dissolver tag inputs (Measured by reading the dissolver recipes):
 - 69 tags have an installed filler other than ChemLib. Per mod (a tag can have several): Mekanism 32, Superb Warfare 12, Deeper and Darker 8, Create 8, Create Crafts & Additions 5, Botania 4, Ice and Fire CE 4, The Twilight Forest 3, Vanilla Backport 3, The Aether 2, Mowzie's Mobs 1, Ad Astra 1, AE2 1.
 - Ore tags filled by installed mods (15 of 114 ore tags, 15 distinct): Deeper and Darker 8 (coal, copper, diamond, emerald, gold, iron, lapis, redstone; on sculk and gloomslate ores), Mekanism 4 (tin, lead, osmium, uranium ores), Superb Warfare 3 (galena for lead, silver, scheelite for tungsten), Create 1 (zinc ore); lead is filled by both Mekanism and Superb Warfare. The dissolver accepts those ore blocks. Yields (Measured): tin ore 32 tin elements, coal ore 8 graphite and 8 sulfur.
 
-Almost Unified (installed 0.11.0): the pack's settings unify 47 materials on the tag patterns `ingots`, `nuggets`, `dusts`, `plates` and `storage_blocks` among others, with `modPriorities` `minecraft, kubejs, crafttweaker, create, thermal, immersiveengineering, mekanism` (`refs/settings.md:337`, Measured from the source of 1.20.1). ChemLib is not in that list. How Almost Unified chooses between ChemLib and another mod's item, and what it does to the dissolver's tag recipes: not checked (its jar was not read).
+Almost Unified (installed 0.11.0): the pack's settings unify 47 materials on the tag patterns `ingots`, `nuggets`, `dusts`, `plates` and `storage_blocks` among others, with `modPriorities` `minecraft, kubejs, crafttweaker, create, thermal, immersiveengineering, mekanism` (`.claude/refs/settings.md:337`, Measured from the source of 1.20.1). ChemLib is not in that list. How Almost Unified chooses between ChemLib and another mod's item, and what it does to the dissolver's tag recipes: not checked (its jar was not read).
 
 Recipe balance (the review claim "cheap duplication of ingots" from the brief):
 
@@ -142,7 +142,7 @@ Tick cost (Measured by reading the code; not profiled):
 
 Other points of contact with the pack's mods:
 
-- JEI 15.56.0.205 is the pinned version (`refs/notes.md:31`); Alchemistry's JEI references resolve in it (class level). Not run: the JEI categories and the open JEI crashes (section 8).
+- JEI 15.56.0.205 is the pinned version (`.claude/refs/notes.md:31`); Alchemistry's JEI references resolve in it (class level). Not run: the JEI categories and the open JEI crashes (section 8).
 - Mekanism pipes: the 2.3.4 changelog says PR #327 fixes items pushed through Mekanism pipes into the combiner's inventory (Claimed, changelog). Mekanism is installed.
 - Patchouli: installed; the Alchemistry book needs its book crafted (issue #363 reply, Claimed).
 - Thermal: not installed. Its 16 recipe conditions (`mod_loaded thermal`) do not load in this pack (Measured by reading).
@@ -194,4 +194,4 @@ Func ✓ · Future ~ (1.20.1 has no release or commit since 2023-09-26; the auth
 - Loop search: the multi-input combiner recipes, all fusion recipes, the probability-group dissolver recipes, the dissolver recipes whose tag is not a ChemLib tag, and fission were not included (section 7).
 - ChemLib and AlchemyLib: their source was read only at the 1.20.1 branch for the tick and item facts; their issue trackers and other branches were not read beyond dates. Their 1.20.1 hashes are not checked against a platform hash (section 6).
 - Modonomicon and the power mod named in the CurseForge text: not installed; only the jar's lack of a reference was checked.
-- Scripts (work folder, not in the repository): `alchemistry/scripts/analyze.py`, `recipes3.py`, `gain_loops.py`, `refs_check.py`, and the Mixin scripts from `refs/comparisons/magic-systems/scripts/`.
+- Scripts (work folder, not in the repository): `alchemistry/scripts/analyze.py`, `recipes3.py`, `gain_loops.py`, `refs_check.py`, and the Mixin scripts from `.claude/refs/comparisons/magic-systems/scripts/`.

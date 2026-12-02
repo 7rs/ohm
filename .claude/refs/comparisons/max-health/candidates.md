@@ -25,7 +25,7 @@ Three were named by the caller. Three more are added because they cover a use th
 
 | Option | What it would be | Checked by |
 | --- | --- | --- |
-| No mod | Installed mods' options and vanilla settings only. Vanilla has no config for max health. Candidates: AttributeFix (installed, `attributefix`, 21.0.5, the attribute cap: `refs/list.md:113`); Terramity (installed, `terramity`, 0.9.8: any life or heart item it may ship, not known); the vanilla attribute bounds and the datapack or command route (Claimed until read) | The "no mod" profiler |
+| No mod | Installed mods' options and vanilla settings only. Vanilla has no config for max health. Candidates: AttributeFix (installed, `attributefix`, 21.0.5, the attribute cap: `.claude/refs/list.md:113`); Terramity (installed, `terramity`, 0.9.8: any life or heart item it may ship, not known); the vanilla attribute bounds and the datapack or command route (Claimed until read) | The "no mod" profiler |
 
 ## Excluded
 

@@ -13,6 +13,6 @@ Round 1 (the only round).
 | https://raw.githubusercontent.com/P3pp3rF1y/SophisticatedBackpacks/1.20.x/src/main/java/net/p3pp3rf1y/sophisticatedbackpacks/Config.java (saved in `data/`) | source | config defaults |
 | GitHub issue search (`gh search issues`) in Tiviacz1337/Travelers-Backpack, P3pp3rF1y/SophisticatedBackpacks, P3pp3rF1y/SophisticatedCore | issue trackers | known problems; stopped by the API rate limit |
 | 176 jars in the Prism instance `ohm-1.0.0/minecraft/mods` (read only) | installed jars | Mixin scan |
-| Repository files: `refs/list.md`, `refs/notes.md`, `refs/settings.md`, `refs/issues.md`, `refs/comparisons/index.md`, `CLAUDE.md` | project records | installed mods, key rule, rules |
+| Repository files: `.claude/refs/list.md`, `.claude/refs/notes.md`, `.claude/refs/settings.md`, `.claude/refs/issues.md`, `.claude/refs/comparisons/index.md`, `CLAUDE.md` | project records | installed mods, key rule, rules |
 
 Not consulted: CurseForge pages beyond the CFWidget mirror, Reddit, Discord and wikis, the Backpacked jar.

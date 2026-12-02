@@ -36,7 +36,7 @@ See `gh_issues.md`. GitLab API (public issues only): https://gitlab.com/api/v4/p
 
 ## Project files read
 
-`CLAUDE.md`, `refs/comparisons/index.md`, `refs/notes.md`, `refs/issues.md`, `refs/list.md`, `config/defaultoptions/options.txt`, `config/defaultoptions/extra/config/oculus.properties`, the metafiles under `mods/` and `shaderpacks/`.
+`CLAUDE.md`, `.claude/refs/comparisons/index.md`, `.claude/refs/notes.md`, `.claude/refs/issues.md`, `.claude/refs/list.md`, `config/defaultoptions/options.txt`, `config/defaultoptions/extra/config/oculus.properties`, the metafiles under `mods/` and `shaderpacks/`.
 
 ## Reproduction
 

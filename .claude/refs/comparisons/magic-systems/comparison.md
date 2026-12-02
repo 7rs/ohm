@@ -44,7 +44,7 @@ Dates of last 1.20.1 commit or release, Checked here: Alchemistry `9783449` 2023
 - Overlap with the baseline: summons only (Iron's vex and summon spells), by name (inference). No ritual, automation or soul storage in the baseline.
 - Not in 1.158.0: the "Dimensional Battlefield" and the "void dimension" mining of the description. Measured by the profile: "battlefield" appears nowhere in the source, and the jar has no dimension file. The issues place the battlefield on the 26.x line (Claimed).
 - Hardcore (Checked here, `FamiliarEventHandler.java:365-390`, `GuardianFamiliarEntity.java:89, 136-144, 244-251`): a Guardian familiar cancels a lethal hit to its player while it has lives. Each save takes one life, sets the player to 1 HP, gives Regeneration II (10 s) and Absorption II (5 s), and 30 ticks of invulnerability. Lives: random 1 to 5 at spawn. Blacksmith upgrade: +1 life, capped (MAX_LIVES, not re-read). At its next respawn the lives are reset to 1 to 3 (3 to 4 with a blacksmith upgrade, 5 with the Iesnium upgrade). Damage that bypasses invulnerability is not saved. A cooldown effect blocks the save while the guardian is not in the level. The fairy familiar saves familiars, not the player (profile). Item keep: none (profile).
-- Keys: `key.occultism.backpack` is B. `BackpackKeyConflictContext.isActive()` is true when no GUI is open, so B works in game with no item (Checked here). Violates the rule (section 6). Punchy Moves `free_camera` default is also B (profile, Measured by reading; refs/issues.md:22 records the same on a clean launch, unverified). `key.occultism.storage_remote` is N, active with no GUI or the storage GUI: N is not a restricted key, so it is allowed.
+- Keys: `key.occultism.backpack` is B. `BackpackKeyConflictContext.isActive()` is true when no GUI is open, so B works in game with no item (Checked here). Violates the rule (section 6). Punchy Moves `free_camera` default is also B (profile, Measured by reading; .claude/refs/issues.md:22 records the same on a clean launch, unverified). `key.occultism.storage_remote` is N, active with no GUI or the storage GUI: N is not a restricted key, so it is allowed.
 - Libraries (mods.toml, Checked here): Curios, GeckoLib, Modonomicon and SmartBrainLib are mandatory; Almost Unified, JEI, EMI, per_viam_invenire and Theurgy are optional. Almost Unified is optional in the 1.158.0 jar (`mandatory = false`, `[0.5.0,)`), which resolves the disagreement in candidates.md.
 - Mixins: none in the jar. Installed index: 0 hard conflicts. Three AllTheLeaks mixins target Occultism classes (`MinerSpiritItemMixin`, `OccultismCapabilitiesMixin`, `SoulGemItemMixin`). `SoulGemItemMixin` carries `@CompatibleHashes` on 1.158.0 and its hash was not computed (section 8).
 - Future: 1.20.1 releases in 2026 were 2026-01-05, 2026-01-07 and 2026-06-04. Branch `version/1.20.1` has a localisation commit on 2026-11-09. The author's main line is 26.x (profile, Measured by git).
@@ -65,7 +65,7 @@ Dates of last 1.20.1 commit or release, Checked here: Alchemistry `9783449` 2023
   - X `key.goety.focusCircle`: opens the focus menu with no screen open. Its held-item condition was not read (`ClientEvents` 1338 to 1351). Open.
   - C, V and G: item-limited (conform). H, J, K, M, N and the keypad: not restricted letters (H is not in the rule text).
 - Libraries: Curios `[1.20-5.3.4,)` mandatory (5.14.1 installed, in range). Patchouli is required on Modrinth but not declared in `mods.toml`; every use is guarded. No GeckoLib, Lodestone or SmartBrainLib code.
-- Build (Checked here): `mods.toml` keeps the literal strings `${forge_version_range}` and `${minecraft_version_range}` (and `${file.jarVersion}`, which Forge fills). The installed Doggy Talents Next has the same literal pattern, and refs/issues.md:22 records its whistle mappings in the game on 2026-11-29. That is evidence (inference) that Forge 47.4.28 accepts the pattern. Goety's own load was not run.
+- Build (Checked here): `mods.toml` keeps the literal strings `${forge_version_range}` and `${minecraft_version_range}` (and `${file.jarVersion}`, which Forge fills). The installed Doggy Talents Next has the same literal pattern, and .claude/refs/issues.md:22 records its whistle mappings in the game on 2026-11-29. That is evidence (inference) that Forge 47.4.28 accepts the pattern. Goety's own load was not run.
 - Mixins: 130 rows, 0 hard (`mixins-goety.tsv`). Same-method pairs with the index: 123 (profile). Points that matter (read by hand, section 4): `LevelRenderer.renderLevel` (Goety injects after `applyModelViewMatrix`; Botania and Superb Warfare on the same call), `ItemEntity.hurt` (AE2, L2 Complements, L_Ender's Cataclysm), `LivingEntity.canAttack` and `addEffect` (L_Ender's Cataclysm, Wither Reincarnated), `ServerLevel.tickNonPassenger` (Goety's enchanted second tick against Immersive Optimization's tick skip, inference).
 - Performance (Checked here): 360 source lines call `getEntitiesOfClass` or `getEntities`. That is a count of call sites, not a per-tick count. Large boxes: 256 blocks in Apostle and `RaiderServant.getRaidVillagers`, 100 in `SkullLord`. None was timed.
 - Future: 205 Forge builds for 1.20.1 since 2023-10-31; 7 in the last 30 days (Modrinth API). Focus and wand reworked in 2.5.61.0, with 2.5.61.1 as an attempted fix (Claimed, changelog). Open issues (15) carry the 1.21.1 label; none carries 1.20.1 (WebFetch of the open list only). #186 (structure generation and Structure Layout Optimizer, worldgen freeze) is labelled 1.21.1; the pack has Structure Layout Optimizer 1.0.12.
@@ -73,7 +73,7 @@ Dates of last 1.20.1 commit or release, Checked here: Alchemistry `9783449` 2023
 
 ### Blood Magic 3.3.8-50: hold
 
-- Adds (profile, Measured by reading at 35f0188): Soul Network LP per player; five Blood Orb tiers (capacity 5,000 to 10,000,000 LP); Blood Altar; Sacrificial Dagger, Dagger of Sacrifice; 11 sigil costs (Teleposition 1,000 LP, Lava 1,000, Air 50, Water 100); 32 ritual classes, including world-changing ones (Meteor, Yawning Void, Felling, Harvest, Crushing, Magnetic, Lava and Water); Demon Will; Living Armour; sentient tools; a custom dimension `bloodmagic:dungeon` (its Distant Horizons behaviour is untested, refs/issues.md:205).
+- Adds (profile, Measured by reading at 35f0188): Soul Network LP per player; five Blood Orb tiers (capacity 5,000 to 10,000,000 LP); Blood Altar; Sacrificial Dagger, Dagger of Sacrifice; 11 sigil costs (Teleposition 1,000 LP, Lava 1,000, Air 50, Water 100); 32 ritual classes, including world-changing ones (Meteor, Yawning Void, Felling, Harvest, Crushing, Magnetic, Lava and Water); Demon Will; Living Armour; sentient tools; a custom dimension `bloodmagic:dungeon` (its Distant Horizons behaviour is untested, .claude/refs/issues.md:205).
 - Overlap with the baseline: Iron's blood school (10 spells, for example Raise Dead and Sacrifice). The overlap is the theme. The mechanics differ: Iron's blood spells cost mana, and Blood Magic's LP is a separate pool with an HP fallback.
 - No death save: no live code for `LivingDeathEvent`, respawn or revive (profile grep).
 - HP as the fallback (Checked here, `SoulNetwork.java:119-140` and `:166-185`): when the network cannot pay, `syphonAndDamage` still returns success unless a Forge event is cancelled. The player takes 1 HP for 1 to 99 LP, and `ceil(LP/100)` HP for 100 LP or more. Example: Teleposition (1,000 LP) with a short network costs 10 HP per use. Blood Orb: 2 HP per use (profile, `ItemBloodOrb.java:74-76`).
@@ -108,7 +108,7 @@ Dates of last 1.20.1 commit or release, Checked here: Alchemistry `9783449` 2023
 
 ## 4. Could be installed together
 
-Mixin overlap (Checked here: `refs/comparisons/magic-systems/overlap/`, `mixin_overlap.py`; names as written, not SRG-joined for these pairs):
+Mixin overlap (Checked here: `.claude/refs/comparisons/magic-systems/overlap/`, `mixin_overlap.py`; names as written, not SRG-joined for these pairs):
 
 | Pair | Rows (candidate / other) | Same-method pairs | Hard | Read by hand |
 |---|---|---|---|---|
@@ -124,8 +124,8 @@ Pairs that could share a world:
 - Malum and Blood Magic, Blood Magic and Goety, Blood Magic and Occultism: no overlap in Mixins or classes.
 
 Shared libraries (Checked here against the `mods.toml` ranges in the profiles):
-- Curios 5.14.1 (exact pin, `refs/notes.md:123`): accepted by Occultism `[5.2.0-beta.1,)`, Malum `[5.7.0,)`, Goety `[1.20-5.3.4,)`, and by Blood Magic (optional; built against 5.3.4, calls under 5.14.1 untested). No downgrade needed.
-- GeckoLib 4.8.4 (pin, `refs/notes.md:134`): accepted by Occultism `[4.4,)`. Goety, Malum and Blood Magic do not use GeckoLib.
+- Curios 5.14.1 (exact pin, `.claude/refs/notes.md:123`): accepted by Occultism `[5.2.0-beta.1,)`, Malum `[5.7.0,)`, Goety `[1.20-5.3.4,)`, and by Blood Magic (optional; built against 5.3.4, calls under 5.14.1 untested). No downgrade needed.
+- GeckoLib 4.8.4 (pin, `.claude/refs/notes.md:134`): accepted by Occultism `[4.4,)`. Goety, Malum and Blood Magic do not use GeckoLib.
 - Patchouli 85: accepted by Blood Magic `[1.19.2-77,)`. Modonomicon's optional Patchouli link `[1.20.1-80-FORGE,)` is satisfied by 85 (inference from version order).
 - New libraries and their Mixins: Modonomicon 1.79.3 (`[1.79.0,)`), SmartBrainLib 1.15 (`[1.11,)`, Forge `[47.1.28,)`), Lodestone 1.6.4.1 (`[1.20.1-1.6.4,)`), ChemLib 2.0.19, AlchemyLib 1.0.30. Each has 0 hard conflicts; Lodestone has the 44 rows above.
 
@@ -144,7 +144,7 @@ Shared libraries (Checked here against the `mods.toml` ranges in the profiles):
 
 ## 6. Key-rule conflicts and the settings change
 
-The rule (`refs/notes.md:11`): Z, X, C, V, G, B, Tab and left Alt only for a key limited to an item, a ride or a screen; R only for the TaCZ and Superb Warfare reloads, and for keys that cannot coincide with a reload. H is not in the restricted list.
+The rule (`.claude/refs/notes.md:11`): Z, X, C, V, G, B, Tab and left Alt only for a key limited to an item, a ride or a screen; R only for the TaCZ and Superb Warfare reloads, and for keys that cannot coincide with a reload. H is not in the restricted list.
 
 | Candidate | Mapping (key) | Limit in code | Verdict |
 |---|---|---|---|
@@ -161,7 +161,7 @@ The rule (`refs/notes.md:11`): Z, X, C, V, G, B, Tab and left Alt only for a key
 | Alchemistry | none | - | no conflict |
 | Iron's (installed) | R (`spell_wheel`), V (`spellbook_cast`), left Alt (`spell_bar_modifier`) | item-limited in effect (section 9) | unbound in the pack (`keybindings.txt` lines 18, 30, 39), a user decision of 2026-11-27 |
 
-Settings change for a candidate that the user picks: add a plain unbind to `config/defaultoptions/keybindings.txt`, in the format the file already uses (`key_key.irons_spellbooks.spellbook_cast:key.keyboard.unknown:NONE`, lines 18, 25, 30, 39). For Occultism: `key_key.occultism.backpack:key.keyboard.unknown:NONE`. For Goety: the same form for `key.goety.ceaseFire`, `key.goety.lich.magnet` and `key.goety.mount.roar`, and X after its condition is read. The mapping must exist when Default Options runs (CLAUDE.md): check the first-launch log of a new instance. Punchy Moves `free_camera` also defaults to B (refs/issues.md:22, unverified). Goety's Totem and Arca values (`totemUndying`, `arcaUndying`, `maxSouls`) are defaults; their config type (common or per world) was not read, so do not ship a value before that is read.
+Settings change for a candidate that the user picks: add a plain unbind to `config/defaultoptions/keybindings.txt`, in the format the file already uses (`key_key.irons_spellbooks.spellbook_cast:key.keyboard.unknown:NONE`, lines 18, 25, 30, 39). For Occultism: `key_key.occultism.backpack:key.keyboard.unknown:NONE`. For Goety: the same form for `key.goety.ceaseFire`, `key.goety.lich.magnet` and `key.goety.mount.roar`, and X after its condition is read. The mapping must exist when Default Options runs (CLAUDE.md): check the first-launch log of a new instance. Punchy Moves `free_camera` also defaults to B (.claude/refs/issues.md:22, unverified). Goety's Totem and Arca values (`totemUndying`, `arcaUndying`, `maxSouls`) are defaults; their config type (common or per world) was not read, so do not ship a value before that is read.
 
 ## 7. Unprofiled magic candidates (search only; no recommendation)
 
@@ -174,7 +174,7 @@ Settings change for a candidate that the user picks: add a plain unbind to `conf
 | Mahou Tsukai | mahou-tsukai | 1.20.1-v1.34.74, 2024-09-26 | newest 1.20.1 build is from 2024 |
 | Enchanted: Witchcraft | enchanted-witchcraft | 3.1.14, 2026-06-19 | dependencies differ by file; not checked |
 
-Ars Nouveau was excluded on 2026-11-24 by the user (refs/notes.md). It is not carried here.
+Ars Nouveau was excluded on 2026-11-24 by the user (.claude/refs/notes.md). It is not carried here.
 
 ## 8. Facts checked in this run, and where the profiles disagree
 
@@ -190,7 +190,7 @@ Ars Nouveau was excluded on 2026-11-24 by the user (refs/notes.md). It is not ca
 | Blood Magic dagger kill near 2 HP | Blood Magic profile (inference) | `ItemSacrificialDagger.java:100-120` | Confirmed by arithmetic (threshold about 2 HP). |
 | LP shortage: action still goes on | Blood Magic profile (inference) | `SoulNetwork.java:119-140` | Return value confirmed. Callers not read. |
 | Blood Magic HP cost of 1 HP per 1 to 99 LP, ceil(LP/100) above | Blood Magic profile | `SoulNetwork.java:166-185` | Confirmed. |
-| Goety placeholders literal in `mods.toml` | Goety profile | the jar | Confirmed. Forge's acceptance: open; DTN has the same pattern and was in the game (refs/issues.md:22): inference. |
+| Goety placeholders literal in `mods.toml` | Goety profile | the jar | Confirmed. Forge's acceptance: open; DTN has the same pattern and was in the game (.claude/refs/issues.md:22): inference. |
 | Goety "360 entity scans per tick" (brief) | brief | grep of the source | 360 call-site lines, not a per-tick count. Per-tick cost not measured. |
 | Goety Totem and Arca at full Soul Energy | Goety profile | `SoulEnergyEvents.java:345-408` | Arca confirmed (at least 10,000; cancel; removes 10,000). Totem from the profile. |
 | Occultism Guardian lives 1 to 5 | Occultism profile | `GuardianFamiliarEntity.java:89, 136-144, 244-251` | Confirmed at spawn. The respawn rule (1 to 3, 3 to 4, 5) was missing from the profile and is added here. |
@@ -234,6 +234,6 @@ So, in the 3.16.3 source: a spellbook spell needs a worn spellbook. The V press 
 - Overlap outputs: `/home/user/ohm/refs/comparisons/magic-systems/overlap/` (`goety-vs-malum-lodestone.md`, `malum-lodestone-vs-goety.md`, `blood-vs-malum-lodestone.md`, `blood-vs-goety.md`) with the row files `malum-lodestone-rows.tsv`, `goety-rows.tsv`, `blood-magic-rows.tsv`.
 - Work folder (outside the repository): `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/magic-systems/`.
 
-No new script was written: `mixin_overlap.py` in `refs/comparisons/magic-systems/scripts/` was used as is.
+No new script was written: `mixin_overlap.py` in `.claude/refs/comparisons/magic-systems/scripts/` was used as is.
 
 Decision: pending (user).

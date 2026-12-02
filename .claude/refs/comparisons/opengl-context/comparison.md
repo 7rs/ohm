@@ -29,7 +29,7 @@ Not recommended for the shared pack. ThreatenGL is small and does what it says, 
 
 ## Observations for this pack
 
-- Cubes Without Borders (see `refs/comparisons/borderless-fullscreen/`; in the pack since 2026-11-24) wraps the same `glfwWindowHint` call. Chloride's `BorderlessMixin$WindowMixin` hooks `Window.setMode` (`glfwSetWindowMonitor`, `glfwGetWindowMonitor`), not `glfwWindowHint`; see the overlap table in that comparison.
+- Cubes Without Borders (see `.claude/refs/comparisons/borderless-fullscreen/`; in the pack since 2026-11-24) wraps the same `glfwWindowHint` call. Chloride's `BorderlessMixin$WindowMixin` hooks `Window.setMode` (`glfwSetWindowMonitor`, `glfwGetWindowMonitor`), not `glfwWindowHint`; see the overlap table in that comparison.
 - Ixeris hooks `Window` around `glfwFreeCallbacks`, which is a different point.
 - Whether Distant Horizons, Oculus shader packs and Colorwheel behave the same on a 4.6 context was not checked.
 

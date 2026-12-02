@@ -17,7 +17,7 @@ Correction: this comparison took vanilla fullscreen as the baseline and did not 
 | After `glfwSetWindowMonitor` | If not its own borderless path, sets `GLFW_DECORATED` to true | Calls the original unchanged, then adds its own handling |
 
 - Mixin order cannot be set from a config. The pack keeps both mods in the same state instead: with `useDelayedFullscreen = false` the vanilla `fullscreen` option is already `true` when Chloride's startup check runs, so the check does nothing.
-- Open risk: Chloride's `GLFW_DECORATED` reset may bring the title bar back. See `refs/issues.md`. Fallback: remove Cubes Without Borders.
+- Open risk: Chloride's `GLFW_DECORATED` reset may bring the title bar back. See `.claude/refs/issues.md`. Fallback: remove Cubes Without Borders.
 
 ## Headline
 
@@ -46,7 +46,7 @@ Cubes Without Borders is the clear leader on every measurable axis (downloads, a
 
 - None of the declared-incompatible mods is installed.
 - Ixeris and Embeddium are installed. Ixeris hooks `Window` too (`WindowMixin` around `glfwFreeCallbacks`); no shared injection point was found, not run.
-- ThreatenGL (see `refs/comparisons/opengl-context/`) redirects the same `GLFW.glfwWindowHint` call in `Window.<init>` that Cubes Without Borders wraps. Do not add both without a test.
+- ThreatenGL (see `.claude/refs/comparisons/opengl-context/`) redirects the same `GLFW.glfwWindowHint` call in `Window.<init>` that Cubes Without Borders wraps. Do not add both without a test.
 - First-launch default: shipped as `config/defaultoptions/extra/config/cwb.json` (`fullscreenMode`, `useDelayedFullscreen`). `fullscreen` is not set in `options.txt`: Cubes Without Borders overwrites the vanilla option from its own state when the window is created.
 
 ## Excluded

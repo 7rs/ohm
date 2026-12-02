@@ -9,7 +9,7 @@ The user wants to add Debug Keybind (Modrinth `debug-keybind`) to the ohm pack (
 ## Market and baseline
 
 - Market: Forge 1.20.1 mods (and resource packs, shader packs: none apply) on Modrinth and CurseForge whose function is "change the keys of the F3 debug screen and its combos". Found by searching the function's terms (see `coverage_report.md`), not by crawling a category.
-- Baseline (what covers the area now): nothing in `mods/`. The nearest installed mods are Key Binding Patch, Controlling, Mine Menu, Default Options and BetterF3 (see `refs/notes.md`, Key Binding Mods; `refs/list.md`). None of them rebinds F3 combos.
+- Baseline (what covers the area now): nothing in `mods/`. The nearest installed mods are Key Binding Patch, Controlling, Mine Menu, Default Options and BetterF3 (see `.claude/refs/notes.md`, Key Binding Mods; `.claude/refs/list.md`). None of them rebinds F3 combos.
 - "No mod" is a candidate: an operating-system or keyboard remap (Fn lock, a key remapper), which needs nothing in the pack.
 
 ## Hard constraints (the project's)

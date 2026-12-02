@@ -6,7 +6,7 @@ Decision (2026-11-23, user): add Create ("Createを入れるか。とりあえ�
 
 ## Why
 
-On the ohm instance, selecting a shader pack that has `shaders/colorwheel.properties` crashed the game with `NoClassDefFoundError: dev/engine_room/flywheel/api/material/Transparency` (crash reports `crash-2026-11-23_23.30.51-client.txt` and `23.31.34`). Colorwheel 1.3.2 logs "Flywheel is not installed, Colorwheel will be disabled" but its Iris shader-pack hook still runs. Five of the six shader zips in the instance have that file (Complementary Reimagined, Mellow, I Like Vanilla, Solas, and BSL patched by Colorwheel Patcher). Details are in `refs/issues.md`, section Colorwheel.
+On the ohm instance, selecting a shader pack that has `shaders/colorwheel.properties` crashed the game with `NoClassDefFoundError: dev/engine_room/flywheel/api/material/Transparency` (crash reports `crash-2026-11-23_23.30.51-client.txt` and `23.31.34`). Colorwheel 1.3.2 logs "Flywheel is not installed, Colorwheel will be disabled" but its Iris shader-pack hook still runs. Five of the six shader zips in the instance have that file (Complementary Reimagined, Mellow, I Like Vanilla, Solas, and BSL patched by Colorwheel Patcher). Details are in `.claude/refs/issues.md`, section Colorwheel.
 
 ## Candidates
 
@@ -16,7 +16,7 @@ On the ohm instance, selecting a shader pack that has `shaders/colorwheel.proper
 | No mod: remove Colorwheel and Colorwheel Patcher | Would have ended the crash with nothing else installed, and loses nothing until Create comes. Offered as the recommended option; not chosen |
 | Standalone Flywheel | None for 1.20.1 Forge: Modrinth's `flywheel` project is from 2023 and has no 1.20.1 Forge version; a web search found only third-party mirrors |
 | Create: Nowheel (166,647 downloads, 2026-09-21, client only) | Not needed. An optimization for Create (Flywheel plus Entity Culling) that needs Indirect Flywheel and, with shaders, Colorwheel 1.3 |
-| Iris & Oculus Flywheel Compat | Excluded: Colorwheel declares it incompatible (`refs/comparisons/flywheel-shader-compat/`) |
+| Iris & Oculus Flywheel Compat | Excluded: Colorwheel declares it incompatible (`.claude/refs/comparisons/flywheel-shader-compat/`) |
 
 ## Create 6.0.8
 

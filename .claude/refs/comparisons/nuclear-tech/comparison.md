@@ -124,9 +124,9 @@ Method (Measured by reading): `scripts/mixin_scan.ts` reads the Mixin configs an
 - Structure Layout Optimizer: 20 jigsaw structures and 24 template pools (0.2.1), 56 structure sets (0.3.0). Keep `deduplicateShuffledTemplatePoolElementList` off (existing rule; inference from the counts).
 - Superb Warfare, TaCZ, AE2, Botania, Ad Astra, Create, JEI: HBM's 0.2.1 source has JEI compat (23 files under `mezz.jei.api`, optional by design) and Create compat (7 files). The others have no reference.
 
-## Keys (0.2.1 source, Measured by reading; the key rule is in `refs/notes.md`)
+## Keys (0.2.1 source, Measured by reading; the key rule is in `.claude/refs/notes.md`)
 
-- `key.hbm_m.open_config`: Alt + 0 (`KeyModifier.ALT`, `GLFW_KEY_0`, UNIVERSAL context). It opens the HBM config screen when no screen is open. The key rule says "no number key", so this one is flagged. Unbinding an Alt combination goes in `config/defaultoptions/extra/options.txt` as a Key Binding Patch line, not in `keybindings.txt` (the rule in `refs/notes.md`).
+- `key.hbm_m.open_config`: Alt + 0 (`KeyModifier.ALT`, `GLFW_KEY_0`, UNIVERSAL context). It opens the HBM config screen when no screen is open. The key rule says "no number key", so this one is flagged. Unbinding an Alt combination goes in `config/defaultoptions/extra/options.txt` as a Key Binding Patch line, not in `keybindings.txt` (the rule in `.claude/refs/notes.md`).
 - `key.hbm_m.power_armor_dash` V, `power_armor_vats` C, `power_armor_thermal` X: the dash and VATS consumers check that FSB power armor is worn (`ModPowerArmorItem.hasFSBArmor`), so the item limit holds. The thermal consumer was not read in full. `consumeClick()` runs even without armor.
 - `key.hbm_m.multi_detonator_open` R: a KeyMapping (consumed in `onClientPostTick`) and a raw `InputEvent.Key` listener on `GLFW_KEY_R` (`MultiDetonatorKeyInputHandler`). The raw listener is not cancelled, opens the detonator GUI when a `MultiDetonatorItem` is in the main or off hand and no screen is open. A `keybindings.txt` unbind removes the KeyMapping only, so the raw listener cannot be unbound by files. With a gun in the main hand and a detonator in the off hand, R can open the GUI and reload the gun (inference, not run).
 - 0.3.0 lang (first 12 entries read) adds `copy_tool_alt`, `copy_tool_ctrl` and `rbmk_crane_*` keys; more may exist. Their defaults were not read (no source in the release, no `javap` on this machine).
@@ -134,7 +134,7 @@ Method (Measured by reading): `scripts/mixin_scan.ts` reads the Mixin configs an
 ## Settings the candidate needs, and where they would live
 
 - 0.2.1: nothing is required to run. The config classes exist (23 in `config`), their file names and defaults were not read. Nothing is shipped.
-- 0.3.0: the radiation tuning is data in the jar (`data/hbm_m/ntm_radiation/config.json`: half-life 120 s, diffusivity 10, `world_rad_effects` true, fog chance 20). Changing it needs a data-pack channel; the pack has none (`refs/notes.md`).
+- 0.3.0: the radiation tuning is data in the jar (`data/hbm_m/ntm_radiation/config.json`: half-life 120 s, diffusivity 10, `world_rad_effects` true, fog chance 20). Changing it needs a data-pack channel; the pack has none (`.claude/refs/notes.md`).
 - Keys, if the user wants Alt+0 unbound: `config/defaultoptions/extra/options.txt` (Key Binding Patch line). The R raw listener needs a mod change, not a file.
 - Structure Layout Optimizer: keep `deduplicateShuffledTemplatePoolElementList` off (existing rule).
 - Libraries: none new for 0.2.1 or 0.3.0. Architectury 9.2.14 and Create 6.0.8 are installed and in range. If Nuclear Science were added instead: Electrodynamics `[1.0.11,)` and Voltaic `[1.0.10,)` (not installed).
@@ -154,9 +154,9 @@ Method (Measured by reading): `scripts/mixin_scan.ts` reads the Mixin configs an
 
 ## Files
 
-- `refs/comparisons/nuclear-tech/comparison.md` (this file)
-- `refs/comparisons/nuclear-tech/scripts/mixin_scan.ts` (Mixin scan and compare: `bun run mixin_scan.ts scan <rows.tsv> <jars...>`, `compare <rows.tsv> <jar name> <out.txt>`)
-- `refs/comparisons/nuclear-tech/scripts/tag_overlap.ts` (tag overlap; candidate name in env `CAND`)
-- `refs/comparisons/nuclear-tech/scripts/count_ns.ps1` (file counts per asset and data namespace)
-- `refs/comparisons/nuclear-tech/data/mixin_hard_scan.txt`, `mixin_hard_scan_0.3.0-beta.2.txt`, `mixin_hard_scan_space_m-0.1.0-beta.2.txt`, and five `mixin_hard_scan_<alternative>.txt`
-- `refs/comparisons/nuclear-tech/data/tag_overlap.tsv`, `tag_overlap_0.3.0-beta.2.tsv`, `content_counts.txt`, `github_open_issues.tsv`, `github_releases.tsv`
+- `.claude/refs/comparisons/nuclear-tech/comparison.md` (this file)
+- `.claude/refs/comparisons/nuclear-tech/scripts/mixin_scan.ts` (Mixin scan and compare: `bun run mixin_scan.ts scan <rows.tsv> <jars...>`, `compare <rows.tsv> <jar name> <out.txt>`)
+- `.claude/refs/comparisons/nuclear-tech/scripts/tag_overlap.ts` (tag overlap; candidate name in env `CAND`)
+- `.claude/refs/comparisons/nuclear-tech/scripts/count_ns.ps1` (file counts per asset and data namespace)
+- `.claude/refs/comparisons/nuclear-tech/data/mixin_hard_scan.txt`, `mixin_hard_scan_0.3.0-beta.2.txt`, `mixin_hard_scan_space_m-0.1.0-beta.2.txt`, and five `mixin_hard_scan_<alternative>.txt`
+- `.claude/refs/comparisons/nuclear-tech/data/tag_overlap.tsv`, `tag_overlap_0.3.0-beta.2.tsv`, `content_counts.txt`, `github_open_issues.tsv`, `github_releases.tsv`

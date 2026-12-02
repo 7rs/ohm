@@ -3,7 +3,7 @@
 
 usage: jtrans_keys.py JTRANS_JAR ENCH_TSV OUT.md NAMESPACE [NAMESPACE ...]
 
-Format (read in an earlier comparison, refs/comparisons/japanese-localization): META-INF/jtrans/db/v1/<hash>.bin,
+Format (read in an earlier comparison, .claude/refs/comparisons/japanese-localization): META-INF/jtrans/db/v1/<hash>.bin,
 magic 'JTD2', u32 count, then count entries of u32 length + UTF-8 key (quoted, JSON-escaped). Values are not read.
 ENCH_TSV is enchant_lang.py's *_enchantments.tsv: every enchantment name key is checked as <key>.desc / <key>.description.
 """

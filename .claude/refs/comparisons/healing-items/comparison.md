@@ -17,7 +17,7 @@ Short answer:
 - **ShineaL's Bandages** (dev build, numbers partly inferred): three bandages, a shared 150-tick (7.5 s) cooldown. Tier II gives Regeneration II for 10 s (8 HP, inferred). Tier III gives Regeneration plus +10 HP (inferred). Bleeding starts with a 1-in-20 roll on 44 damage types and lasts 10 s; its strength could not be resolved (see Bleeding below).
 - **No mod**: the vanilla golden apple (4 HP) and the potions of healing (4 or 8 HP). The installed mods already heal: Terramity's The Pill (Regeneration II for 20 s, about 16 HP, with Absorption II; cooldown 60 s), L2Hostility's Ring of Healing (a percent of max health per second; the percent was not read), Iron's Spells Heal and Greater Heal, Aether's Healing Stone and Regeneration Stone, and Superb Warfare's Heal Clip. The Heal Clip, the Ring and the spells were not read for amounts.
 
-How it compares with the pack's natural regeneration: vanilla natural regeneration heals 1 HP every 80 ticks (4 s) at hunger 18 or more, or with saturation above 0, and costs 6 exhaustion per HP (Claimed, minecraft.wiki Hunger). That is 0.25 HP/s. The pack ships no gamerule or option that changes it (`refs/settings.md` Vanilla section; no `naturalRegeneration` anywhere in `config/`, `defaultconfigs/` or `config/defaultoptions/`). The item heals are instant or add to it: they do not replace natural regeneration, and the Regeneration effects add to it. A Medkit's 20 HP is 80 s of natural regeneration; a Small Bandage's 2 HP is 8 s.
+How it compares with the pack's natural regeneration: vanilla natural regeneration heals 1 HP every 80 ticks (4 s) at hunger 18 or more, or with saturation above 0, and costs 6 exhaustion per HP (Claimed, minecraft.wiki Hunger). That is 0.25 HP/s. The pack ships no gamerule or option that changes it (`.claude/refs/settings.md` Vanilla section; no `naturalRegeneration` anywhere in `config/`, `defaultconfigs/` or `config/defaultoptions/`). The item heals are instant or add to it: they do not replace natural regeneration, and the Regeneration effects add to it. A Medkit's 20 HP is 80 s of natural regeneration; a Small Bandage's 2 HP is 8 s.
 
 Scale against the hardcore fights (Claimed, minecraft.wiki Zombie): a zombie hits for 2.5 HP on Easy, 3 HP on Normal, 4.5 HP on Hard. The wiki excerpt gives no attack interval, so the example below assumes one hit per second (an assumption, not measured):
 
@@ -31,7 +31,7 @@ Scale against the hardcore fights (Claimed, minecraft.wiki Zombie): a zombie hit
 | Large Bandage (Bandagez) | 5 s | 0 (8 HP come over the next 5 s) | -15 during the use; 8 HP after |
 | Bandage Tier II (Shineal's, inferred) | 2 s | 0 (8 HP over 10 s after) | -6 during the use; 8 HP after |
 
-So against a zombie in contact the Medical Remedies items are the only ones that give a net gain in the first seconds; the healing bandages of Bandagez and Shineal's must be used out of contact. At the pack's scaled mob damage (Improved Mobs and L2Hostility raise it; the factor was not computed, see `refs/issues.md` "Stacking") the margin is smaller.
+So against a zombie in contact the Medical Remedies items are the only ones that give a net gain in the first seconds; the healing bandages of Bandagez and Shineal's must be used out of contact. At the pack's scaled mob damage (Improved Mobs and L2Hostility raise it; the factor was not computed, see `.claude/refs/issues.md` "Stacking") the margin is smaller.
 
 ### Medical Remedies 1.3.0.0 (items)
 
@@ -112,7 +112,7 @@ What the no-mod route lacks: an instant, carried heal of 8 HP or more that is no
 
 - Bandagez adds Bleeding (0.27 HP/s, until treated) and Fractures. Its bandages cure only its own effects (`bandagez:bleeding`). Other bleed effects in the pack are not cured by them: L2 Complements' `Bleed` (damage every 3 s, stacks), Simply Swords' `Bleed`. Medical Remedies' Curative Pills remove all effects, so they remove those too (Measured by reading).
 - ShineaL's adds Bleeding from 44 damage types at 5 % per hit (Measured by bytecode). Strength to be tested before any decision.
-- TaCZ Bleeding (on hold, `refs/notes.md` line 181) would be a third bleed layer beside either of these.
+- TaCZ Bleeding (on hold, `.claude/refs/notes.md` line 181) would be a third bleed layer beside either of these.
 
 ### Downed state (PlayerRevive, installed)
 
@@ -148,7 +148,7 @@ Similar, not profiled (the brief's rule: profile only if the three do not cover 
 | Immersive Healing | 1.0.0 (6,318) | bandages, pills, first aid kit, herbs; "revamps healing with time-based healing and side effects" | bandages, pills, kit yes; herb growth and the healing system change not read | excluded (see open questions) |
 | Healing Campfire | 7.1 (Modrinth 3.2 M, multi-loader) | a campfire block that gives Regeneration in a radius | not an item; needs Collective (not installed) | excluded |
 | Healing Pretty Good | 1.4.1F (Forge) / 1.5.3 (multi-loader) | heart crystals and XP-based health (max health) | not a healing item | excluded |
-| FirstAid (excluded by the user) | - | - | - | not researched (refs/comparisons/index.md:329) |
+| FirstAid (excluded by the user) | - | - | - | not researched (.claude/refs/comparisons/index.md:329) |
 
 Candidates after the filter: 3 (not counting "no mod"). So this run did the four steps itself; no fan-out.
 
@@ -159,7 +159,7 @@ Candidates after the filter: 3 (not counting "no mod"). So this run did the four
 - **Conflicts (Mixin scan, Measured)**: `mixin_scan.py` on the three jars and `mixin_overlap.py` against the 147 indexed Mixin jars. Medical Remedies has 3 Mixin classes, all with their injectors commented out (targets `PotionItem`, `ThrownPotion`, `AreaEffectCloud`), so they hook nothing. Bandagez's Forge Mixin configs list no Mixin. ShineaL's has an empty Mixin list. Result: 0 hard conflicts, 0 shared methods for the three candidates (`data/overlap_candidates.md`). Healing Pretty Good (similar, not a candidate) shares two methods with Parcool (plain injects, not hard).
 - **Same function installed**: the healing items listed under "No mod" above. The three candidates add to them; none replaces an installed mod.
 - **Mod IDs and effects**: no clash. Medical Remedies registers an `immunity` effect that no item gives. Its config is never registered (`MarbledsFirstAid.java` line 53 is commented out; the jar has no `registerConfig` call), so `ServerConfig.effectsBlockedByImmunity` stays null. `ImmunityMobEffect.findCategory` iterates it, so the effect would throw a NullPointerException if a command applied it (inference from the source; not run).
-- **Default key bindings**: none of the three registers a key mapping (`KeyMapping`/`KeyBinding` not found in the sources; no `key.` lang entries in the jars). Nothing to check against `refs/notes.md` line 11.
+- **Default key bindings**: none of the three registers a key mapping (`KeyMapping`/`KeyBinding` not found in the sources; no `key.` lang entries in the jars). Nothing to check against `.claude/refs/notes.md` line 11.
 - **Repository issues** (Measured by reading the public issue pages; the GitHub API is not enabled for this session):
   - Medical Remedies (`MarbledHubb-Studios/Medical-Remedies`): 2 issues, both closed, both test or joke ("Test issue", "This mod is too cool"). No bug report.
   - Bandagez (`ancndz/Bandagez_Mod`): 18 issues; 3 open: #27 Forge update checker, #26 "Please return the regeneration of 0.5 hearts per 5 seconds of health from food" (the food regeneration question: unclear which version changed it), #23 bandages in common loot. Closed bugs of note: #29 a shield blocking an arrow gave Bleeding II (closed 2026-11-04, "fixed"), #25 "Issue using on Server" (closed 2026-11-04, "fixed"), #12 bandages not working after fracture (closed 2025-08-04, "fixed"), #17 shields did not stop the bleed chance (closed). The two 2026-11-04 fixes are later than the 0.2.5 release (2026-06-09); whether 0.2.5 includes them was not checked (unverified).
@@ -214,9 +214,9 @@ Each candidate gets one of add, hold or reject. The weights are not used: the th
 
 ## Files
 
-- `refs/comparisons/healing-items/comparison.md` (this file).
-- `refs/comparisons/healing-items/data/items.tsv`, `data/candidate_mixins.tsv`, `data/overlap_candidates.md`, `data/similar_mixins.tsv`, `data/overlap_similar.md`.
-- `refs/comparisons/healing-items/scripts/mixin_scan.py`, `scripts/mixin_overlap.py` (copies of the magic-systems scripts; the same files were already on dev at `a0aba84`).
+- `.claude/refs/comparisons/healing-items/comparison.md` (this file).
+- `.claude/refs/comparisons/healing-items/data/items.tsv`, `data/candidate_mixins.tsv`, `data/overlap_candidates.md`, `data/similar_mixins.tsv`, `data/overlap_similar.md`.
+- `.claude/refs/comparisons/healing-items/scripts/mixin_scan.py`, `scripts/mixin_overlap.py` (copies of the magic-systems scripts; the same files were already on dev at `a0aba84`).
 - Work directory, outside the repository (jars, extracted files, sources, meta): `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee76c/scratchpad/healing-items/` (`jars/`, `x/` (extracted), `src/` (shallow clones: `medical-remedies`, `bandagez` (tag v0.2.5), `bandagez-120` (dev/1.20.1), PlayerRevive full history), `meta/` (Modrinth JSON), `mix/`, `scan/`, `installed` symlink).
 
 ## Open questions for the user

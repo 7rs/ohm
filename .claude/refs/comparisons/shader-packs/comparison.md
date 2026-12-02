@@ -2,9 +2,9 @@
 
 Status: provisional. Research date: 2026-11-23. Nothing was run in the game. Every effect below was read from the shader zips and the platform pages. Scope, criteria and weights: `00_scope.md`. Gaps: `coverage_report.md`.
 
-Decision (2026-11-23, user): Complementary Reimagined r5.10 and BSL Shaders were added, and Colorwheel Patcher with them. BSL is pinned to 10.1 because the patcher lists exactly that version (`refs/notes.md`). The user also ruled that shader packs without Distant Horizons support are not wanted, and asked for lightness: see `dh_ranking.md` (37 packs left) and `lightness.md`. The TACZ scope problem has its own folder, `refs/comparisons/tacz-scope-shaders/`.
+Decision (2026-11-23, user): Complementary Reimagined r5.10 and BSL Shaders were added, and Colorwheel Patcher with them. BSL is pinned to 10.1 because the patcher lists exactly that version (`.claude/refs/notes.md`). The user also ruled that shader packs without Distant Horizons support are not wanted, and asked for lightness: see `dh_ranking.md` (37 packs left) and `lightness.md`. The TACZ scope problem has its own folder, `.claude/refs/comparisons/tacz-scope-shaders/`.
 
-Correction after the third reply (2026-11-23, from the user's crash reports): "official Colorwheel support" counted as a plus (weight 15), but Colorwheel 1.3.2 crashes when a pack with `shaders/colorwheel.properties` is selected and no Flywheel (Create) is installed. Complementary Reimagined, Mellow, I Like Vanilla, Solas and the patched BSL all have that file. The criterion only helps once Create is in the pack; today it is a liability. See `refs/issues.md`, section Colorwheel.
+Correction after the third reply (2026-11-23, from the user's crash reports): "official Colorwheel support" counted as a plus (weight 15), but Colorwheel 1.3.2 crashes when a pack with `shaders/colorwheel.properties` is selected and no Flywheel (Create) is installed. Complementary Reimagined, Mellow, I Like Vanilla, Solas and the patched BSL all have that file. The criterion only helps once Create is in the pack; today it is a liability. See `.claude/refs/issues.md`, section Colorwheel.
 
 Correction after the first reply: the Reimagined and Unbound zips are the same pack in the stricter sense that the one differing line, `SHADER_STYLE`, is the first entry of the shader's own options screen ("Visual Style"), so Reimagined with Visual Style set to Unbound is Unbound. Style-dependent defaults sit only in `common.glsl` (six references); `shaders.properties` and `en_US.lang` only list the option.
 
@@ -116,7 +116,7 @@ Sensitivity (top 10 under five weightings, rescored from `features.csv`; weights
 
 - `packwiz modrinth add <URL>` files a shader under `shaderpacks/`. CLAUDE.md has no `shaderpacks/` entry in Structure and no rule for first-launch selection; both need a record when a pack is added.
 - First-launch selection would be `shaderPack=<file name>` and `enableShaders=true` in `config/oculus.properties` (the file exists and holds `maxShadowRenderDistance=0`; it was `config/defaultoptions/extra/config/oculus.properties` with `16` when this was written, and moved on 2026-11-30 because Oculus creates its file before Default Options runs, so a first-launch selection would have been skipped there too). The zip name changes with every `packwiz update`, so the key must be updated with it, as for `resourcePacks`.
-- `refs/list.md`, `README.md`, `refs/settings.md`, `refs/notes.md` and `refs/issues.md` need entries per pack.
+- `.claude/refs/list.md`, `README.md`, `.claude/refs/settings.md`, `.claude/refs/notes.md` and `.claude/refs/issues.md` need entries per pack.
 - Each shader is client-only. The server needs nothing.
 
 ## Excluded from the ranking

@@ -22,7 +22,7 @@ Installed: TACZ 1.1.8-hotfix2, LR Tactical 0.4.3, Oculus 1.8.0, Embeddium 0.3.31
 | LR Tactical 0.4.4 (2026-11-09) | Not a fix. Its notes say "Requires TACZ 1.2.0", so a TACZ update needs this update too. The pack has 0.4.3 | Modrinth version list |
 | TaCZ:Accel 1.3.0 (Forge 1.20.1, 36,419 downloads, 2026-10-13) | No. A performance add-on (GPU-resident gun geometry, scope geometry caching "while keeping TaCZ stencil behaviour"); its page says Iris and Oculus packs keep their own framebuffer handling. It does not mention the scope band | Modrinth page |
 | TACZ PIP (shader-compatible picture-in-picture scopes) | Not for 1.20.1: its listing targets Minecraft 1.21.1 | Web search result of its CurseForge page; the Modrinth slug `tacz-pip` does not exist |
-| [TaCZ] Optimization | No. Already rejected (see `refs/notes.md`): its mixin targets the 1.1.8 `BulletHoleParticle` | notes |
+| [TaCZ] Optimization | No. Already rejected (see `.claude/refs/notes.md`): its mixin targets the 1.1.8 `BulletHoleParticle` | notes |
 | CGC Compat: Shader | Not for TACZ. It serves Custom Gun Continued (a separate gun mod) | TACZ issue 755 comments |
 | Shader Carry | Unrelated: fixes Carry On rendering with shaders (Fabric) | Modrinth page |
 
@@ -30,7 +30,7 @@ A Modrinth search of Forge 1.20.1 mods for "tacz shader", "tacz oculus", "tacz i
 
 ## Result
 
-No mod fixes the scope problem. The closest thing is the TACZ update itself, together with LR Tactical 0.4.4. It is a content update (many guns, attachments, configuration and recipes) and the pack's `refs/notes.md` already records that a rejected add-on breaks on 1.2.x, so it needs a test world, not a blind update. Whether 1.2.0 clears issue 662 is not known; the only way to know is to test a scope with each shader pack and Distant Horizons on.
+No mod fixes the scope problem. The closest thing is the TACZ update itself, together with LR Tactical 0.4.4. It is a content update (many guns, attachments, configuration and recipes) and the pack's `.claude/refs/notes.md` already records that a rejected add-on breaks on 1.2.x, so it needs a test world, not a blind update. Whether 1.2.0 clears issue 662 is not known; the only way to know is to test a scope with each shader pack and Distant Horizons on.
 
 ## Not done
 

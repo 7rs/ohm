@@ -90,7 +90,7 @@ Death and respawn (`ForgeEvents.copyFrom`, `PlayerEvent.Clone` with `wasDeath`) 
 
 PlayerRevive (installed, `playerrevive` 2.0.31) and the downed state (Measured by reading the jar):
 - PlayerRevive's `LivingDeathEvent` handler, when revive is active, the source is not a bypass source and the player has not bled out, calls `startBleeding` and then `setCanceled(true)`. So the first lethal hit is cancelled and the player is downed. Heart Crystals sees no clone and no change during the downed state.
-- Bleeding lasts `bleedTime` 1200 ticks (60 s), the pack's kept default (`refs/settings.md`, PlayerRevive section).
+- Bleeding lasts `bleedTime` 1200 ticks (60 s), the pack's kept default (`.claude/refs/settings.md`, PlayerRevive section).
 - When the bleed-out death happens, the death path above runs. (Measured by reading the branch order; the exact bleed-out branch was not traced line by line.)
 
 Hardcore: the mod has no hardcore check (Measured by reading). No shipped file sets the vanilla hardcore flag (Measured: no hardcore key in `config/` or `options.txt`). If a vanilla hardcore world is used, a death ends the run; whether `Clone` fires in vanilla's hardcore death flow was not checked. (inference)
@@ -120,7 +120,7 @@ Config (`config/heart_crystals.json`; Gson; the mod writes it on first start wit
 ## 5. Defaults
 
 - The main feature is on by default: the shard pool is added to the 10 chest tables (`addHeartCrystalShardsToDungeonLoot` true), both recipes are on, the cap is 80 HP, and each crystal gives 1 HP. (Measured by reading.)
-- Key bindings: none registered, so the key rule in `refs/notes.md` has nothing to check. (Measured.)
+- Key bindings: none registered, so the key rule in `.claude/refs/notes.md` has nothing to check. (Measured.)
 - The pack ships no `heart_crystals` config: no `config/heart_crystals.json`, no `config/defaultoptions/extra/config/heart_crystals.json`. The mod writes `config/heart_crystals.json` on first start with the defaults above.
 - Consequence for shipping: a value other than the default belongs in `config/`. The mod creates its file in its constructor, before Default Options runs, so a copy under `extra/config/` would be skipped (inference from the timing rule in `CLAUDE.md`; not run in a first-launch log).
 
@@ -141,7 +141,7 @@ Same function and options already shipped:
   - Heart Crystals sets the same base value absolutely (`setBaseValue` in `HeartCrystalItem.use`, `HeartCrystalsCommon.setupNewPlayer` and `HeartCrystalsForge.copyFrom`; the call is `AttributeInstance.m_22100_`, verified in the jar).
   - Result (inference, not run): using a crystal, respawning or joining while the ring is worn overwrites the ring's bonus. Unequipping then subtracts 2 (or 4) from the crystal value. The player's value can end up different from the stored record. This is a value conflict, not a Mixin conflict, and it is the case of issue #5 (attribute modifiers instead of the base).
   - The Life Ring's and Life Ring +'s equip procedures are named after other items (Honey Necklace, Celestial Brew). That suggests copied code (inference).
-- Improved Mobs and L2 Hostility: they scale mob health (`refs/settings.md` line 374: Improved Mobs `Max Health Increase` 17.0, for mobs). Their player code was not read; no max-health write to players is recorded in the records. (Claimed by the records.)
+- Improved Mobs and L2 Hostility: they scale mob health (`.claude/refs/settings.md` line 374: Improved Mobs `Max Health Increase` 17.0, for mobs). Their player code was not read; no max-health write to players is recorded in the records. (Claimed by the records.)
 - PlayerRevive: no write to MAX_HEALTH (name check of its jar). Its death handler is in section 4.
 - GraveStone (installed): its death handler `DeathEvents` and a ghost entity class refer to MAX_HEALTH by name (`GhostPlayerEntity`). This is the ghost, not the player's max health (inference). Not traced.
 - Curios 5.14.1, GeckoLib 4.8.4: no link found.

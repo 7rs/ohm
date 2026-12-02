@@ -81,7 +81,7 @@ Worldgen (Measured by reading the six biome modifiers in `data/occultism/forge/b
 - `ore_iesnium`: `#minecraft:is_nether`, step `underground_ores`.
 - `grove_underground`: `#minecraft:stronghold_biased_to`, step `underground_structures`.
 - `tree_otherworld` and `tree_otherworld_natural`: `#minecraft:stronghold_biased_to`, step `vegetal_decoration`.
-These are features only. Inference: a Distant Horizons generator concern for structures (refs/issues.md:205) does not apply to placed features; not tested.
+These are features only. Inference: a Distant Horizons generator concern for structures (.claude/refs/issues.md:205) does not apply to placed features; not tested.
 
 Hardcore (Measured by reading `handlers/FamiliarEventHandler.java` and the familiar entities):
 - Guardian familiar, death avoidance for the player: on a lethal hit to an enabled Guardian with lives left, the death is cancelled, the player's health is set to 1, all effects are removed, Regeneration II (10 s) and Absorption II (5 s) are given, and the guardian loses one life. Lives: random 1 to 5 when it spawns (`GuardianFamiliarEntity` `finalizeSpawn`), plus 1 for each blacksmith upgrade (up to 5, `canBlacksmithUpgrade`). It dies at 0 lives. Damage tagged `bypasses_invulnerability` is not saved. Not run.
@@ -112,8 +112,8 @@ Main feature on by default: yes. Spirits, rituals and familiars are enabled. Eve
 Pack state: `config/` has no `occultism` file (Measured). So the mod's defaults apply. No pack setting is shipped.
 
 Key bindings (read from the jar source at the tag):
-- `key.occultism.backpack`: `GLFW_KEY_B` (`ClientSetupEventHandler` lines 71 and 72). Context `BackpackKeyConflictContext`: active when no GUI is open, or when the Satchel screen is open. So B is active in game without an item. That is not "limited to an item, a ride or a screen", which the key rule (refs/notes.md:11) allows for B. Measured by reading; the rule check is mine.
-  - Conflict: Punchy Moves `free_camera` has default `b` (`parseKey("b")` in `punchymoves/client/emote/EmoteKeybindManager`, Punchy Moves 1.0.9b). Measured by reading. refs/issues.md:22 records that a clean first launch kept Punchy's four mappings on F7, V, B and C (the author's measurement, unverified). So B can be taken by both.
+- `key.occultism.backpack`: `GLFW_KEY_B` (`ClientSetupEventHandler` lines 71 and 72). Context `BackpackKeyConflictContext`: active when no GUI is open, or when the Satchel screen is open. So B is active in game without an item. That is not "limited to an item, a ride or a screen", which the key rule (.claude/refs/notes.md:11) allows for B. Measured by reading; the rule check is mine.
+  - Conflict: Punchy Moves `free_camera` has default `b` (`parseKey("b")` in `punchymoves/client/emote/EmoteKeybindManager`, Punchy Moves 1.0.9b). Measured by reading. .claude/refs/issues.md:22 records that a clean first launch kept Punchy's four mappings on F7, V, B and C (the author's measurement, unverified). So B can be taken by both.
 - `key.occultism.storage_remote`: `GLFW_KEY_N`. Context `StorageRemoteKeyConflictContext`: active when no GUI is open or the storage GUI is open. N is not on the rule's restricted list. Measured by reading. No other installed mod's N default was checked (section 10).
 - Familiar keys `key.occultism.familiar.<id>`: `InputConstants.Type.KEYSYM.getOrCreate(-1)`, so no default key (unbound). Measured by reading.
 - Pack `config/defaultoptions/keybindings.txt`: no line sets `key.keyboard.b` or `key.keyboard.n` (Measured by grep).
@@ -126,8 +126,8 @@ Required and optional (from the jar's `mods.toml`; the Modrinth version lists si
 | Mod | Declared (`mods.toml`) | Installed | In range | Own requirements and side |
 |---|---|---|---|---|
 | Forge | mandatory `[47,)` | Forge 47.4.28 | yes | n/a |
-| Curios API | mandatory `[5.2.0-beta.1,)` | 5.14.1 (`curios-forge-5.14.1+1.20.1.jar`) | yes, no downgrade needed | Curios is exact 5.14.1 (refs/notes.md:123) |
-| GeckoLib | mandatory `[4.4,)` | 4.8.4, pinned (`pin = true`) | yes, no move past 4.8.4 needed | refs/notes.md:134 |
+| Curios API | mandatory `[5.2.0-beta.1,)` | 5.14.1 (`curios-forge-5.14.1+1.20.1.jar`) | yes, no downgrade needed | Curios is exact 5.14.1 (.claude/refs/notes.md:123) |
+| GeckoLib | mandatory `[4.4,)` | 4.8.4, pinned (`pin = true`) | yes, no move past 4.8.4 needed | .claude/refs/notes.md:134 |
 | Modonomicon | mandatory `[1.79.0,)` | not installed | the newest 1.20.1 Forge build, 1.79.3 (2026-01-11, SHA-1 `bf2254dfd0d92345b7c7ed9082afb3e6b542ac2a`), would be in range | Forge `[47,)` mandatory; JEI and Patchouli optional; no Mixins (the two mixin configs list 0 mixins); no `clientSideOnly`; side both. Measured by reading. |
 | SmartBrainLib | mandatory `[1.11,)` | not installed | the only 1.20.1 Forge build, 1.15 (2024-08-23, SHA-1 `366e0f0c7ca746fee327392d3569b31aefd34b5a`), would be in range | Forge `[47.1.28,)` and Minecraft `[1.20.1,)` mandatory; no Mixins; no `clientSideOnly`; side both. Measured by reading. |
 | JEI | optional `[15.2.0.0,)` | 15.56.0.205 | yes | n/a |
@@ -151,11 +151,11 @@ Same function (installed mods, Claimed by summary unless marked):
 - Mekanism: "High-tech machinery, powerful energy generation, fancy gadgets and more" (Claimed). Overlap: machine automation (inference).
 - Options the installed mods already ship for these functions: not read (section 10).
 
-Mixin scan (Measured with `refs/comparisons/magic-systems/scripts/`):
+Mixin scan (Measured with `.claude/refs/comparisons/magic-systems/scripts/`):
 - `mixin_scan.py` on `occultism-1.20.1-1.158.0.jar`: 0 rows (the jar has no Mixins).
 - `mixin_overlap.py` against `installed-mixins.tsv`: no output (0 candidate rows, so no hard conflict and no shared method).
 - Installed index: 188 jars in `installed/`; `installed-mixins.tsv` holds 10,992 rows from 147 jars (the other 41 carry no Mixins).
-- Hard conflicts: 0. Hard conflict = the same `@Redirect` or `@ModifyConstant` call, or `@Overwrite` on a hooked method (refs/comparisons/index.md:11).
+- Hard conflicts: 0. Hard conflict = the same `@Redirect` or `@ModifyConstant` call, or `@Overwrite` on a hooked method (.claude/refs/comparisons/index.md:11).
 - Modonomicon 1.79.3 and SmartBrainLib 1.15 (the two libraries Occultism needs): 0 Mixins each. Their Mixin scan rows: 0. Hard conflicts: 0.
 
 Installed Mixins that target Occultism classes (6 rows, 3 Mixins, all in AllTheLeaks 1.1.6, `alltheleaks.mixins.json`: `"required": false`, plugin `ATLMixinPlugin`):
@@ -171,12 +171,12 @@ Installed Mixins that target Occultism classes (6 rows, 3 Mixins, all in AllTheL
 Dependency-based conflicts: none found beyond the table in section 6 (Curios and GeckoLib both in range). Access transformers: not compared with the installed mods.
 
 Rendering and dimensions:
-- Shaders, Oculus, Embeddium, Sodium, Iris: the source has no reference to them (grep, Measured). The Third Eye shader is a vanilla post-process effect loaded through `GameRenderer.loadEffect`, unless `disableDemonsDreamShaders` is true. Whether an Oculus shader pack keeps it: not tested (unverified). refs/issues.md:196 concerns Botania and is not about Occultism.
-- Distant Horizons: no reference in the source (grep). Its world generation is features only (section 4). Not tested (refs/issues.md:205 is unverified for generators).
+- Shaders, Oculus, Embeddium, Sodium, Iris: the source has no reference to them (grep, Measured). The Third Eye shader is a vanilla post-process effect loaded through `GameRenderer.loadEffect`, unless `disableDemonsDreamShaders` is true. Whether an Oculus shader pack keeps it: not tested (unverified). .claude/refs/issues.md:196 concerns Botania and is not about Occultism.
+- Distant Horizons: no reference in the source (grep). Its world generation is features only (section 4). Not tested (.claude/refs/issues.md:205 is unverified for generators).
 - Dimensions: no dimension is added (no dimension file in the jar). The worldgen biome list is in section 4.
 - GeckoLib: 16 GeckoLib geo JSON files under `assets/occultism/geo/` (Measured). The render path under a shader pack was not tested.
 
-Key conflicts: see section 5 (B with Punchy Moves `free_camera` and with the rule of refs/notes.md:11).
+Key conflicts: see section 5 (B with Punchy Moves `free_camera` and with the rule of .claude/refs/notes.md:11).
 
 ## 8. Issues
 

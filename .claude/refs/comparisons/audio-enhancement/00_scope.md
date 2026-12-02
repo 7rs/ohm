@@ -3,8 +3,8 @@
 - Question (from the user, translated): add sound-enhancing mods; among the five named, which overlap, which is better, or neither, and for each of them is there a competitor.
 - Market: Forge 1.20.1 mods (and sound resource packs as the "no mod" option) on Modrinth. CurseForge was not crawled.
 - Candidates: extrasoundsforge, ambientsounds, sound (Sounds by IMB11), sound-physics-remastered, audio-improvements.
-- Baseline: installed mods that cover the area (`refs/list.md`): none for ambience, reverb, footsteps or UI sounds; music is at 0 % in `options.txt`; Dynamic FPS handles unfocused volume; Vanilla Backport has music frequency and fade hooks. "No mod" is a candidate (vanilla settings, config, or a sound resource pack).
-- Hard constraints (the project's): a Forge build for 1.20.1; every required dependency installable; no new default key on the keys the pack reserves (`refs/notes.md`, "Key Binding Mods"). The Distant Horizons rule applies to shader packs only and does not apply here.
+- Baseline: installed mods that cover the area (`.claude/refs/list.md`): none for ambience, reverb, footsteps or UI sounds; music is at 0 % in `options.txt`; Dynamic FPS handles unfocused volume; Vanilla Backport has music frequency and fade hooks. "No mod" is a candidate (vanilla settings, config, or a sound resource pack).
+- Hard constraints (the project's): a Forge build for 1.20.1; every required dependency installable; no new default key on the keys the pack reserves (`.claude/refs/notes.md`, "Key Binding Mods"). The Distant Horizons rule applies to shader packs only and does not apply here.
 - No weights, curves or tiers: the result is a fact table plus a conditional recommendation (the caller gave none).
 - Open questions that Step 0 would ask the user: which functions are wanted (ambience, UI sounds, reverb, music tweaks, speed of sound); the acceptable client download size (AmbientSounds is 53 MB); whether to test SPR before adding.
 - Evidence levels: Measured, Measured by reading, Claimed, inference (see `comparison.md`).

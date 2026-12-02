@@ -18,11 +18,11 @@ Field mapping used below (Measured by reading the bytecode): `Attributes.f_22276
 - Modrinth: none. CurseForge: none. Repository: none. Official site and wikis: none (no project).
 - Repositories of the installed options read here (Measured: Modrinth `source_url`): AttributeFix https://github.com/Darkhax-Minecraft/AttributeFix, Improved Mobs https://github.com/Flemmli97/ImprovedMobs, L2 Hostility https://github.com/Minecraft-LightLand/L2Hostility. Terramity has no repository on Modrinth (Measured: `source_url` is null).
 
-Installed options that this profile reads (slug from `refs/list.md`; side from `mods/*.pw.toml`; loader from each jar's `META-INF/mods.toml`, Measured by reading):
+Installed options that this profile reads (slug from `.claude/refs/list.md`; side from `mods/*.pw.toml`; loader from each jar's `META-INF/mods.toml`, Measured by reading):
 
 | Option (slug) | File in `installed/` | Loader in `mods.toml` | Side | Role for max health |
 | --- | --- | --- | --- | --- |
-| AttributeFix (`attributefix`, `refs/list.md:113`) | `AttributeFix-Forge-1.20.1-21.0.5.jar` | javafml `[47,)` | both | the attribute cap |
+| AttributeFix (`attributefix`, `.claude/refs/list.md:113`) | `AttributeFix-Forge-1.20.1-21.0.5.jar` | javafml `[47,)` | both | the attribute cap |
 | Improved Mobs (`improved-mobs`) | `improvedmobs-1.20.1-1.13.7-forge.jar` | javafml `[47,)` | both | mob health |
 | L2 Hostility (`l2hostility`) | `l2hostility-2.5.19.jar` | javafml `[46,)` | both | mob health; a curse for the player |
 | L2 Complements (`l2-complements`) | `l2complements-2.6.1.jar` | javafml `[47,)` | both | Sculkium armor (player) |
@@ -43,8 +43,8 @@ Not applicable: there is no file. The option jars above each carry a Forge `mods
 Not applicable to "no mod" (no download count). Status of the options read here:
 - Modrinth downloads (2026-12-02, Measured by the API): AttributeFix 23,766,458; Improved Mobs 659,529; L2 Hostility 2,966,326; Terramity 2,435,982.
 - Modrinth `updated` (Measured by the API): AttributeFix 2026-09-25; Improved Mobs 2026-11-19; L2 Hostility 2026-03-26; Terramity 2025-01-05.
-- Git (Measured by `git ls-remote` and the clones): AttributeFix 1.20.1 head `3cecc17` (2026-02-11), jar 21.0.5 released 2026-02-12 (`refs/comparisons/difficulty-mods/libs.csv:30`); Improved Mobs 1.20.1 head `029b8c2` (2026-06-19, "changelog + version bump"), jar 1.13.7 released 2026-06-19; L2 Hostility head `a799baf` (2026-03-26, commit "2.5.19"), the same version as the jar.
-- Terramity: no release since 2025-01-05 and a pending "v1.0 rework" that may break items or saves (inference from `refs/notes.md:295`).
+- Git (Measured by `git ls-remote` and the clones): AttributeFix 1.20.1 head `3cecc17` (2026-02-11), jar 21.0.5 released 2026-02-12 (`.claude/refs/comparisons/difficulty-mods/libs.csv:30`); Improved Mobs 1.20.1 head `029b8c2` (2026-06-19, "changelog + version bump"), jar 1.13.7 released 2026-06-19; L2 Hostility head `a799baf` (2026-03-26, commit "2.5.19"), the same version as the jar.
+- Terramity: no release since 2025-01-05 and a pending "v1.0 rework" that may break items or saves (inference from `.claude/refs/notes.md:295`).
 - The authors' stated direction was not read; it is not needed for "no mod".
 
 ## 4. Function
@@ -148,7 +148,7 @@ Zombie, base 20 HP (Claimed base: vanilla). Computed, not run:
 
 - Combined: Improved Mobs' ADDITION is applied before L2's MULTIPLY_TOTAL, so the health is `base × IM × (1 + 0.03 × level)` (inference from the vanilla operation order, Claimed).
 - One Minecraft day is 20 minutes of real time at normal speed, so day 1000 is about 333 hours of play (inference; skipped time is counted only if the Improved Mobs switch for skipped time is on, not read).
-- Clanging Howl's own scaling and Terramity's bosses are not in these numbers (`refs/issues.md:296`, `:371`).
+- Clanging Howl's own scaling and Terramity's bosses are not in these numbers (`.claude/refs/issues.md:296`, `:371`).
 
 ### 4.5 Routes without a mod
 
@@ -157,7 +157,7 @@ Zombie, base 20 HP (Claimed base: vanilla). Computed, not run:
 | `/attribute <player> minecraft:generic.max_health base set <n>` (operator, cheats) | sets the base; the effective value is clamped by the attribute maximum (1024 vanilla; 1,000,000 with AttributeFix) (Claimed for the clamp) | the player's data in this world (inference: base values are saved with the player) | not in the pack; typed by hand |
 | `/attribute ... modifier add` | a modifier; permanent or transient depends on the command (inference) | the player's data | same |
 | `/effect give <player> minecraft:health_boost` | temporary max health (Claimed: +4 per amplifier level) | until the effect ends | not persistent |
-| Datapack (function, or loot `set_attributes` on an item) | items or player commands | the world's datapacks (inference) | the pack has no datapack channel; Open Loader is not installed (`refs/notes.md:180`) |
+| Datapack (function, or loot `set_attributes` on an item) | items or player commands | the world's datapacks (inference) | the pack has no datapack channel; Open Loader is not installed (`.claude/refs/notes.md:180`) |
 | KubeJS | scripts | the world | not installed; AttributeFix issue #78 is about KubeJS attributes (Claimed, tracker title) |
 | `config/attributefix.json` | caps only; not the base | `config/` (all worlds, overwritten on update) | not shipped; generated on first launch |
 | Aether `maximum_life_shards` | +2 HP per extra shard | SERVER: stored per world; `defaultconfigs/` for new worlds only | not shipped |
@@ -169,10 +169,10 @@ Config placement follows the rules in `CLAUDE.md` (`config/` is enforced, `defau
 
 ### 4.6 Death handling (none changes max health)
 
-- PlayerRevive 2.0.31 (installed): a bleeding player is revived at `healthAfter` 2 HP (1 heart) after `bleedTime` 1200 ticks; `bleedInSingleplayer` is shipped as `true` (`refs/settings.md:421-423`, read from the jar earlier; not re-read here).
-- GraveStone Mod (installed): no health change; its server defaults are kept (`refs/settings.md:424`).
-- Goety (not installed; on the open branch `add/model-gap-fix-better-fps`, not in the index): the Totem of Souls cancels a lethal hit when a full Totem is worn, held or in the off-hand; the player goes to 1 HP with Regeneration for 900 ticks, Absorption for 100 ticks and Fire Resistance for 800 ticks, and the souls reset (`refs/comparisons/magic-systems/profiles/goety.md:88`, Measured by reading the source at `27aa9136`). Arca (`arcaUndying`, `arcaLichUndying`): a lethal hit is cancelled with an Arca set and Soul Energy, and `maxSouls` is removed (`goety.md:89`, partly traced).
-- Occultism (not installed; same branch): the Guardian familiar cancels a lethal hit while it has lives: the player's health is set to 1, the effects are removed, Regeneration II for 10 s and Absorption II for 5 s are given, and the guardian loses one life. Lives: random 1 to 5 at spawn, plus 1 per blacksmith upgrade up to 5 (`refs/comparisons/magic-systems/profiles/occultism.md:87`, Measured by reading).
+- PlayerRevive 2.0.31 (installed): a bleeding player is revived at `healthAfter` 2 HP (1 heart) after `bleedTime` 1200 ticks; `bleedInSingleplayer` is shipped as `true` (`.claude/refs/settings.md:421-423`, read from the jar earlier; not re-read here).
+- GraveStone Mod (installed): no health change; its server defaults are kept (`.claude/refs/settings.md:424`).
+- Goety (not installed; on the open branch `add/model-gap-fix-better-fps`, not in the index): the Totem of Souls cancels a lethal hit when a full Totem is worn, held or in the off-hand; the player goes to 1 HP with Regeneration for 900 ticks, Absorption for 100 ticks and Fire Resistance for 800 ticks, and the souls reset (`.claude/refs/comparisons/magic-systems/profiles/goety.md:88`, Measured by reading the source at `27aa9136`). Arca (`arcaUndying`, `arcaLichUndying`): a lethal hit is cancelled with an Arca set and Soul Energy, and `maxSouls` is removed (`goety.md:89`, partly traced).
+- Occultism (not installed; same branch): the Guardian familiar cancels a lethal hit while it has lives: the player's health is set to 1, the effects are removed, Regeneration II for 10 s and Absorption II for 5 s are given, and the guardian loses one life. Lives: random 1 to 5 at spawn, plus 1 per blacksmith upgrade up to 5 (`.claude/refs/comparisons/magic-systems/profiles/occultism.md:87`, Measured by reading).
 - None of these changes max health. They change the outcome of a lethal hit: a second life at 1 HP. For hardcore: they are extra lives, and their interplay with PlayerRevive and GraveStone was not tested (`goety.md:140`, `goety.md:196`).
 
 ### 4.7 Summary of the kinds present (facts only)
@@ -192,7 +192,7 @@ Config placement follows the rules in `CLAUDE.md` (`config/` is enforced, `defau
 | AttributeFix maximum of `minecraft:generic.max_health` | 1,000,000 (AttributeFix's code) | no file in `config/` | the cap; vanilla is 1024 (Claimed) |
 | Aether `maximum_life_shards` | 10 (2 HP each) | none | +20 HP at 10 shards |
 | Iron's `maxUpgrades` | 3 | none | up to 3 health orbs per piece |
-| Terramity bauble values | fixed in code | none (`refs/settings.md:447`) | no config |
+| Terramity bauble values | fixed in code | none (`.claude/refs/settings.md:447`) | no config |
 | Botania Odin ring, L2 Complements Sculkium | fixed in code | none | no config |
 | L2 Hostility `healthFactor` | 0.03 (linear) | none | mob health per level |
 | L2 Hostility `maxMobLevel` | 3000 | none | mob level cap |
@@ -202,11 +202,11 @@ Config placement follows the rules in `CLAUDE.md` (`config/` is enforced, `defau
 | Improved Mobs `Max Health Increase` | 5 | `config/improvedmobs/common.toml`: 17.0 | the multiplier cap |
 | Improved Mobs `Difficulty Increase` | to 250 | `config/improvedmobs/common.toml`: to 1000 | the difficulty ceiling |
 | Improved Mobs `useScalingHealthMod` | ON, forced OFF without Scaling Health | not shipped | the health step runs |
-| PlayerRevive `healthAfter` | 2 HP (`refs/settings.md:423`) | `config/playerrevive.json` sets `bleedInSingleplayer` only | revive at 1 heart |
+| PlayerRevive `healthAfter` | 2 HP (`.claude/refs/settings.md:423`) | `config/playerrevive.json` sets `bleedInSingleplayer` only | revive at 1 heart |
 | Vanilla start | 20 | — | Claimed |
 
 - Main feature on by default: the AttributeFix cap (on), the Improved Mobs and L2 Hostility scaling (on, both `side = "both"`). The player's sources need an item, a shard, a curio or gear: none is on at a fresh character (inference).
-- Key bindings: none is needed for any source above, so the key rule of `refs/notes.md` is not touched. Terramity's seven keys are not health-related.
+- Key bindings: none is needed for any source above, so the key rule of `.claude/refs/notes.md` is not touched. Terramity's seven keys are not health-related.
 
 ## 6. Dependencies and side
 
@@ -220,10 +220,10 @@ Required dependencies (Measured by reading each `mods.toml`; optional ones marke
 - Aether: Curios `[5.3.1+1.20.1,)`.
 - Botania: Patchouli `[1.20.1-83,)`, Curios `[1.20.1-5.4.2,)`; optional Garden of Glass, CraftTweaker, Ears, vMinus.
 - Iron's Spells: PlayerAnimator `[1.0.2-rc1+1.20,)`, GeckoLib `[1.20.1:4.8.2,)`, Curios `[5.14.1+1.20.1,)`, Iron's Lib `[1.20.1-2,1.20.1-3)`.
-- PlayerRevive: CreativeCore `2.11.20` (bare range, `refs/issues.md:343`).
+- PlayerRevive: CreativeCore `2.11.20` (bare range, `.claude/refs/issues.md:343`).
 - Required entries are installed (Measured by folder names). Optional entries that are not installed: Curse of Pandora, Garden of Glass, CraftTweaker, Ears and vMinus (Measured by folder names). Terramity's optional entries: the folders for Curios, Caelus, Patchouli, GeckoLib and JEI are installed. The version ranges were not re-checked here, except the ones the records already cover.
 
-Sides (Measured from `mods/*.pw.toml`): all of AttributeFix, Improved Mobs, L2 Hostility, L2 Complements, L2 Library, Terramity, Aether, Botania, Iron's Spells, PlayerRevive and GraveStone are `side = "both"`. Improved Mobs' own `mods.toml` says `side="BOTH"` (`refs/notes.md:176`). So the server must carry them too (inference from `both`).
+Sides (Measured from `mods/*.pw.toml`): all of AttributeFix, Improved Mobs, L2 Hostility, L2 Complements, L2 Library, Terramity, Aether, Botania, Iron's Spells, PlayerRevive and GraveStone are `side = "both"`. Improved Mobs' own `mods.toml` says `side="BOTH"` (`.claude/refs/notes.md:176`). So the server must carry them too (inference from `both`).
 
 ## 7. Conflicts with the installed mods
 
@@ -233,7 +233,7 @@ Options that do the same job (the same route):
 - Cap route: AttributeFix is the only installed one. Max Health Fix (Darkhax, same author; not installed, `candidates.md:58`) would raise the same cap. Shipped: nothing in `config/`. A second cap mod is not needed (inference).
 - Base-health route (set the starting health by config): Customizable Player Health, Heart Balance, Scaling Health (not installed; `candidates.md` lists them). None is installed.
 - Items and gear that add hearts: Terramity (base edits), Aether (ADDITION shards), Botania (ADDITION ring), Iron's (ADDITION orbs), L2 Complements (ADDITION armor), L2 Hostility (curse). Whether any two of them write the same modifier UUID was not checked. None of them is configured in the pack.
-- Mob route: Improved Mobs (time based, `common.toml` shipped) and L2 Hostility (progress based, defaults) both raise mob health and both are installed. `refs/issues.md:296` said the combined strength was not computed; section 4.4 gives the formula result. No split is shipped (`refs/notes.md:176`, `:179`).
+- Mob route: Improved Mobs (time based, `common.toml` shipped) and L2 Hostility (progress based, defaults) both raise mob health and both are installed. `.claude/refs/issues.md:296` said the combined strength was not computed; section 4.4 gives the formula result. No split is shipped (`.claude/refs/notes.md:176`, `:179`).
 
 Interference found by reading:
 - Terramity edits the base value; AttributeFix's cap does not bind at these values (the cap is 1,000,000). The only ceiling in the game is the cap itself.
@@ -243,25 +243,25 @@ Interference found by reading:
 
 Stated options of the installed mods and what the pack ships now:
 
-| Option | Default | Shipped in `config/`, `defaultconfigs/` or `refs/settings.md` |
+| Option | Default | Shipped in `config/`, `defaultconfigs/` or `.claude/refs/settings.md` |
 | --- | --- | --- |
 | AttributeFix cap | 1,000,000 | nothing (`config/attributefix.json` not shipped) |
 | Aether `maximum_life_shards` | 10 | nothing |
 | Iron's `maxUpgrades` | 3 | nothing |
 | L2 Hostility (all) | see section 5 | nothing |
-| Improved Mobs `Max Health Increase`, `Difficulty Increase` | 5, 250 | `config/improvedmobs/common.toml`: 17.0, 1000 (`refs/settings.md:367-383`) |
-| Terramity, Botania, L2 Complements | fixed in code | nothing (`refs/settings.md:447`) |
-| PlayerRevive `healthAfter` | 2 | `config/playerrevive.json` (`bleedInSingleplayer` true) (`refs/settings.md:421-423`) |
+| Improved Mobs `Max Health Increase`, `Difficulty Increase` | 5, 250 | `config/improvedmobs/common.toml`: 17.0, 1000 (`.claude/refs/settings.md:367-383`) |
+| Terramity, Botania, L2 Complements | fixed in code | nothing (`.claude/refs/settings.md:447`) |
+| PlayerRevive `healthAfter` | 2 | `config/playerrevive.json` (`bleedInSingleplayer` true) (`.claude/refs/settings.md:421-423`) |
 
 ## 8. Issues
 
 Negative points, with their sources (Claimed unless marked; the tracker pages were read through WebFetch, titles and metadata only, not the issue bodies):
 - AttributeFix, cap: #75 "Why 1 million instead of Infinity?" (open, opened 2026-04-21, question); #77 "What is capping my stats?" (closed 2026-07-29, question); #4 "Raise cap from 2^16 to 2^32" (closed); #10 "Mob Properties Randomness not allowing over max cap" (closed, 1.12.2); #34 "[1.19.2] max attribute not working" (closed). Source: https://github.com/Darkhax-Minecraft/AttributeFix/issues.
 - AttributeFix, bugs: #66 "generic movement speed max doesnt work" (open, 2025-06-30, bug, unverified); #78 "Attributes registered via KubeJS are unable to be edited" (open, 2026-08-02, bug, unverified); #51 "1.20.1 Apotheosis + AttributeFix" (closed, bug); #14 "[Request] Save max health" (closed, request).
-- Improved Mobs: #221 "Zombie health scaling too much" (label unsupported, opened 2023-07-16); #334 "Apotheosis override mob's attribute from Improved Mobs" (label can't reproduce, opened 2025-09-18). Source: https://github.com/Flemmli97/ImprovedMobs/issues. The open issues 326 (difficulty speed wrong on a server) and 354 (deadlock while saving) are recorded in `refs/issues.md:299` (read earlier).
+- Improved Mobs: #221 "Zombie health scaling too much" (label unsupported, opened 2023-07-16); #334 "Apotheosis override mob's attribute from Improved Mobs" (label can't reproduce, opened 2025-09-18). Source: https://github.com/Flemmli97/ImprovedMobs/issues. The open issues 326 (difficulty speed wrong on a server) and 354 (deadlock while saving) are recorded in `.claude/refs/issues.md:299` (read earlier).
 - L2 Hostility: the open-issue search for "health" returned one issue (#21 "[Trait Suggestion] Flaying"), so no open health report was found (partial list; Claimed).
-- Stacking, both mob scalings: `refs/issues.md:296` (combined strength not computed). Section 4.4 gives the formula result, not checked in game.
-- Terramity: no release since 2025-01-05, a pending "v1.0 rework" that may break items or saves (inference, `refs/notes.md:295`); its bosses have no L2 or Improved Mobs data (`refs/issues.md:371`).
+- Stacking, both mob scalings: `.claude/refs/issues.md:296` (combined strength not computed). Section 4.4 gives the formula result, not checked in game.
+- Terramity: no release since 2025-01-05, a pending "v1.0 rework" that may break items or saves (inference, `.claude/refs/notes.md:295`); its bosses have no L2 or Improved Mobs data (`.claude/refs/issues.md:371`).
 - Terramity base edits: the risk above (double edit or loss after a reload); not tested (inference).
 - Categories: game balance (the mob stack, the cap, +20 HP from single items); complicated (mob numbers depend on two progressions: the day count and the L2 level); bugs (AttributeFix's unused `enabled` and self-calling `isEnabled`, Measured, minor); compatibility (KubeJS attributes, #78, Claimed); heavy: not measured.
 
@@ -282,7 +282,7 @@ Func ✓ (read from the jars and sources, sections 4 and 5) · Future – (no ca
 - L2 Complements Sculkium armor: how it is obtained. L2 Hostility: the Ring of Healing's per-second gate, and how the curse items are obtained.
 - Twilight Forest Charm of Life (no `MAX_HEALTH` reference in its classes; its effect not read); Cataclysm Vitality Ankh; Ice and Fire CE; Mekanism MekaSuit damage absorption; Simply Swords powers; L2 Library's `AttributeConfigGen` (a `MAX_HEALTH` reference, not read); Superb Warfare (no player reference found).
 - Forge 47.4.28 acceptance of the options' version ranges: not run.
-- Goety, Occultism and their numbers: taken from the magic-systems profiles (not installed; their jars were not read here). PlayerRevive's `healthAfter` and the shipped PlayerRevive config: taken from `refs/settings.md` (read from the jar earlier).
+- Goety, Occultism and their numbers: taken from the magic-systems profiles (not installed; their jars were not read here). PlayerRevive's `healthAfter` and the shipped PlayerRevive config: taken from `.claude/refs/settings.md` (read from the jar earlier).
 - Issue trackers: WebFetch summaries of titles and labels (Claimed), not the bodies; the GitHub API was refused for the AttributeFix repository in this session (`gh` 403); the other two were not queried through `gh`.
 - The class-level scan finds references, not behaviour: a reference built at run time (a string or reflection) would be missed.
 - Mixin scan: not applicable (no jar).

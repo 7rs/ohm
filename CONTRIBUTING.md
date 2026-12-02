@@ -6,7 +6,7 @@ How to change this repository: branches, pull requests and merging. For building
 
 | Branch | Role | Direct push | Deletion |
 | --- | --- | --- | --- |
-| `main` | Released state. Servers install from `main/pack.toml`. | Not allowed (enforced) | Not allowed (enforced) |
+| `main` | Released state. Servers install from `main/modpacks/ohm/pack.toml`. | Not allowed (enforced) | Not allowed (enforced) |
 | `dev` | Integration of finished topics. | Allowed technically; by convention only for [documentation](#documentation) and [syncing with `main`](#syncing-dev-with-main) | Not allowed (enforced) |
 | `<prefix>/<name>` | One category of change. Short-lived. | Allowed | Deleted after merge |
 
@@ -18,17 +18,15 @@ One branch per category (prefix), not one per topic.
 
 | Prefix | Use | Example |
 | --- | --- | --- |
-| `add/` | Add mods, resource packs or shader packs | `add/vehicle-mods` |
-| `update/` | Update mods, resource packs or shader packs | `update/all-mods` |
-| `config/` | Change settings | `config/shader-defaults` |
+| `mod/` | Change what the pack ships (everything under `modpacks/ohm/`): add, update or remove mods, resource packs and shader packs, and change their settings | `mod/vehicle-mods` |
 | `ci/` | Change CI only | `ci/export-curseforge` |
-| `feat/` | Covers every category above: work that is expected to span several of them (mods, settings, CI, scripts), and anything that fits none of them. It is not documentation | `feat/server-scripts` |
+| `feat/` | Covers every category above: work that is expected to span several of them (the pack, CI, scripts), and anything that fits none of them. It is not documentation | `feat/server-scripts` |
 
 - Name: `<prefix>/<short-kebab-case-name>`.
 - Before you cut a branch, check the open pull requests (`gh pr list`, or the Pull requests tab). If one has the same prefix, add the change to its branch and update the pull request. Cut a new branch only when no open pull request has that prefix.
-- The pull request title and body describe everything the branch holds. The branch name may be narrower than that (for example `config/parcool-skills-unlocked` that also carries other settings): it is a label, not the scope.
-- Do not mix `add/` and `config/`: the settings that a mod added in the same branch needs stay in the `add/` branch, other settings go in `config/`. `update/` and `ci/` stay by themselves.
-- `feat/` covers all of them. When the work is expected to touch several categories, use one `feat/` branch for it instead of one branch per category.
+- The pull request title and body describe everything the branch holds. The branch name may be narrower than that (for example `mod/parcool-skills-unlocked` that also carries other mods and settings): it is a label, not the scope.
+- `mod/` holds adds, updates, removals and settings together: the settings that a mod needs stay in the same branch as the mod. `ci/` stays by itself.
+- `feat/` covers all of them. When the work is expected to touch several categories (for example the pack and CI), use one `feat/` branch for it instead of one branch per category.
 - Branch from `dev`, never from `main`. This holds for any tool that creates the branch for you (for example a Claude Code cloud session): check the base before the first commit.
 - Do not reuse the branch of a pull request that was merged or closed, not even in the same session: cut a new one from `dev`.
 - A branch name that does not start with one of the prefixes above is not allowed. This holds for names a tool generates, such as `ccr-*` from a Claude Code cloud session. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a pushed `ccr-*` stays on the remote. GitHub does not enforce this: it is a convention.
@@ -37,14 +35,14 @@ One branch per category (prefix), not one per topic.
 ## Pull requests
 
 1. Open a pull request from the topic branch into `dev`. GitHub proposes `main` as the base: change it to `dev`. When you add commits to a branch that already has a pull request, rewrite its title and body to cover them.
-   - A Claude Code session opens the pull request itself when its work on the branch is finished, without being asked. If a problem blocks merging (a failed check, a jar that does not load or an unsettled conflict, a decision the user has not made, unfinished work), it opens a draft with the reason at the top of the body, and marks it ready when the problem is gone. A risk that is only recorded in `refs/issues.md` as `unverified` does not block.
+   - A Claude Code session opens the pull request itself when its work on the branch is finished, without being asked. If a problem blocks merging (a failed check, a jar that does not load or an unsettled conflict, a decision the user has not made, unfinished work), it opens a draft with the reason at the top of the body, and marks it ready when the problem is gone. A risk that is only recorded in `.claude/refs/issues.md` as `unverified` does not block.
 2. Wait for the [Build modpack](.github/workflows/build-mrpack.yml) workflow to pass (`build (modrinth)` and `build (curseforge)`).
 3. Squash merge. One pull request is one commit on `dev`.
 4. The topic branch is deleted after the merge (GitHub deletes it automatically).
 
 Checks on a pull request into `dev` are a convention: GitHub does not block the merge.
 
-A change to `mods/`, `resourcepacks/`, `shaderpacks/`, `config/` or `defaultconfigs/` changes the hash in `pack.toml`. Two open pull requests of different prefixes therefore conflict there once the first is merged: merge `origin/dev` into the other branch, take `dev`'s `pack.toml` and run `packwiz refresh`.
+A change to `mods/`, `resourcepacks/`, `shaderpacks/`, `config/` or `defaultconfigs/` under `modpacks/ohm/` changes the hash in `modpacks/ohm/pack.toml`. Two open pull requests that both change the pack (a `mod/` branch and a `feat/` branch that touches `modpacks/`) therefore conflict there once the first is merged: merge `origin/dev` into the other branch, take `dev`'s `pack.toml` and run `packwiz refresh` in `modpacks/ohm/`.
 
 ## Releasing
 
@@ -71,11 +69,11 @@ This and [documentation](#documentation) are the only direct pushes to `dev`. A 
 
 ## Documentation
 
-A change that touches only `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `.claude/` (the subagents), `docs/` or `refs/` is pushed to `dev` directly, without a topic branch. A change to `CLAUDE.md` alone is one of these.
+A change that touches only `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `.claude/` (the subagents and `.claude/refs/`) or `docs/` is pushed to `dev` directly, without a topic branch. A change to `CLAUDE.md` alone is one of these.
 
 If a Claude Code cloud session starts on a `ccr-*` branch, do not rename it for such a change: switch to `dev`, bring it up to date with `origin/dev`, then commit and push `dev`.
 
-Documentation that belongs to a topic (for example `refs/list.md` and `docs/modlist.md` for an added mod) goes in that topic's branch.
+Documentation that belongs to a topic (for example `.claude/refs/list.md` and `docs/modlist.md` for an added mod) goes in that topic's branch.
 
 ## Local checks
 
@@ -89,11 +87,11 @@ It is one POSIX `sh` file, and Git runs hooks through `sh` on every OS (Git for 
 
 | Staged change | Warning |
 | --- | --- |
-| A metafile added or removed | `refs/list.md` or `docs/modlist.md` not staged, a slug missing from or left in them |
+| A metafile added or removed | `.claude/refs/list.md` or `docs/modlist.md` not staged, a slug missing from or left in them |
 | A shader pack metafile | `side` is not `"client"` |
-| `mods/`, `resourcepacks/`, `shaderpacks/`, `config/`, `defaultconfigs/`, `.packwizignore` | `index.toml` or `pack.toml` is not what `packwiz refresh` gives |
-| `config/`, `defaultconfigs/` | `refs/settings.md` not staged, a `.json` that does not parse |
-| `.github/`, `.githooks/`, `.claude/`, `.editorconfig`, `.gitattributes`, `.packwizignore` | `CLAUDE.md` not staged |
+| `modpacks/ohm/` | `modpacks/ohm/index.toml` or `modpacks/ohm/pack.toml` is not what `packwiz refresh` gives |
+| `modpacks/ohm/config/`, `modpacks/ohm/defaultconfigs/` | `.claude/refs/settings.md` not staged, a `.json` that does not parse |
+| `.github/`, `.githooks/`, `.claude/` (not `.claude/refs/`), `.editorconfig`, `.gitattributes` | `CLAUDE.md` not staged |
 
 ## Repository settings
 

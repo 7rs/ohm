@@ -65,4 +65,4 @@ Only titles, states and dates of the tracker search results were read, apart fro
 
 ## Local files read
 
-`mods/oculus.pw.toml`, `mods/embeddium.pw.toml`, `mods/distanthorizons.pw.toml`, `config/defaultoptions/extra/config/oculus.properties`, `refs/notes.md`, `refs/issues.md`, `refs/settings.md`, `refs/list.md`.
+`mods/oculus.pw.toml`, `mods/embeddium.pw.toml`, `mods/distanthorizons.pw.toml`, `config/defaultoptions/extra/config/oculus.properties`, `.claude/refs/notes.md`, `.claude/refs/issues.md`, `.claude/refs/settings.md`, `.claude/refs/list.md`.

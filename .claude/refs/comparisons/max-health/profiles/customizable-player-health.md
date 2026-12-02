@@ -1,6 +1,6 @@
 # Profile: Customizable Player Health
 
-Topic: max-health. Research date 2026-12-02. Candidate listed in `refs/comparisons/max-health/candidates.md`.
+Topic: max-health. Research date 2026-12-02. Candidate listed in `.claude/refs/comparisons/max-health/candidates.md`.
 
 Stopper: none. The jar is a Forge 1.20.1 build by reading `mods.toml` (javafml, `[47,)`, Minecraft `[1.20.1,1.21)`). Nothing was run in the game or on a server.
 
@@ -90,23 +90,23 @@ Other max-health modifiers and the base value:
 On respawn and death (hardcore pack):
 
 - A real death followed by a respawn: `onPlayerRespawn` sets the base and health to the config value (Measured by reading). The respawn is a new player entity: inference that a vanilla respawn starts from the default attributes, so the handler is what sets the base after death. Not read in the game.
-- The pack's files do not set Minecraft's hardcore flag: no hit for "hardcore" in `config/`, `defaultconfigs/` or `refs/settings.md` (Measured). The world option is outside the files. If the world is hardcore, the death ends in spectator (inference). Whether `PlayerRespawnEvent` fires in that case was not checked.
+- The pack's files do not set Minecraft's hardcore flag: no hit for "hardcore" in `config/`, `defaultconfigs/` or `.claude/refs/settings.md` (Measured). The world option is outside the files. If the world is hardcore, the death ends in spectator (inference). Whether `PlayerRespawnEvent` fires in that case was not checked.
 
 With PlayerRevive 2.0.31 (installed; read from its jar, Measured by reading):
 
-- `playerDied` (`LivingDeathEvent`, read from the bytecode) cancels the death only for a player who is neither bleeding nor bled out (`IBleeding.bledOut()` and `isBleeding()` are both false). In that case it sets health to `bleedingHealth` (constructor default 10), sets the NBT key `playerrevive:bleeding`, and calls `setCanceled(true)`. The bleed lasts `bleedTime` 1200 ticks (60 s), the constructor default, which `refs/settings.md` also gives. The pack's `config/playerrevive.json` holds only `"bleedInSingleplayer": true`, so the other values are the defaults.
+- `playerDied` (`LivingDeathEvent`, read from the bytecode) cancels the death only for a player who is neither bleeding nor bled out (`IBleeding.bledOut()` and `isBleeding()` are both false). In that case it sets health to `bleedingHealth` (constructor default 10), sets the NBT key `playerrevive:bleeding`, and calls `setCanceled(true)`. The bleed lasts `bleedTime` 1200 ticks (60 s), the constructor default, which `.claude/refs/settings.md` also gives. The pack's `config/playerrevive.json` holds only `"bleedInSingleplayer": true`, so the other values are the defaults.
 - A death while already bleeding, or after the bleed-out, is not cancelled: it is a real death. `doesByPass` returns true for the `bled_to_death` damage type; its creative-mode branch was read only in part.
 - While the player is downed and not dead, no respawn event fires, so the candidate's respawn handler does not run. The base stays as it was last set.
 - On a login while downed, the candidate's login handler runs. It sets the base, and it sets health to the config value if the stored key differs. It does not check the `playerrevive:bleeding` tag, so the bleeding health can be replaced by the config value (read from the code, not run).
 - Bled out: the death is not cancelled. The vanilla death, the respawn and then the candidate's respawn handler follow.
-- Revive: PlayerRevive sets health to `healthAfter`, which `refs/settings.md` gives as 2 (read from the jar earlier). PlayerRevive has no reference to attributes or `setBaseValue`; its only health call is `setHealth` (Measured by reading).
+- Revive: PlayerRevive sets health to `healthAfter`, which `.claude/refs/settings.md` gives as 2 (read from the jar earlier). PlayerRevive has no reference to attributes or `setBaseValue`; its only health call is `setHealth` (Measured by reading).
 
 HUD with many hearts:
 
 - The jar has no client code (Measured by reading), so the bar is the vanilla bar. The Minecraft Wiki Health page describes "a single row of 10 heart icons" and does not describe rows beyond that (Claimed). How the bar draws 100 or more hearts was not read: the Minecraft jar is not in this environment.
-- No installed mod changes the health bar: a grep of `refs/list.md` for health, heart and attribute finds only AttributeFix. Colorful Hearts and Animated Hearts (HUD mods named in `candidates.md`) are not installed.
+- No installed mod changes the health bar: a grep of `.claude/refs/list.md` for health, heart and attribute finds only AttributeFix. Colorful Hearts and Animated Hearts (HUD mods named in `candidates.md`) are not installed.
 
-Mobs: the mod changes no mob (Measured: no mob class is referenced). The mob health scaling of Improved Mobs (`attributes."Max Health Increase"` 17.0, `refs/settings.md:374`) and of L2 Hostility acts on mobs only.
+Mobs: the mod changes no mob (Measured: no mob class is referenced). The mob health scaling of Improved Mobs (`attributes."Max Health Increase"` 17.0, `.claude/refs/settings.md:374`) and of L2 Hostility acts on mobs only.
 
 Category: a config-driven setter of the player's base max health, with enforcement at login and respawn. It adds no hearts, items or progression.
 
@@ -115,7 +115,7 @@ Is it only a config for what the "no mod" route can do with the attribute? Facts
 - Vanilla has no config file or option for max health (Claimed; not checked in the game).
 - The vanilla route is the attribute command, `/attribute <player> minecraft:generic.max_health base set <value>` (Claimed syntax, not run). It changes the base of one player. The base is saved in the player's data (Claimed for vanilla saving; not read). A respawn starts a new entity (inference, see above).
 - A datapack or a command function could run the same command at login or respawn (inference: no datapack is shipped in the repository, and none was built or run here).
-- The bound is the vanilla 1024 unless AttributeFix raises it. AttributeFix (installed, `refs/list.md:113`) raises it and sets no base (Measured). Nothing in the pack sets a player's base above 20 (Measured: `config/` and `defaultconfigs/` have no player max-health key).
+- The bound is the vanilla 1024 unless AttributeFix raises it. AttributeFix (installed, `.claude/refs/list.md:113`) raises it and sets no base (Measured). Nothing in the pack sets a player's base above 20 (Measured: `config/` and `defaultconfigs/` have no player max-health key).
 - So the candidate supplies the setter, the config value and the login and respawn enforcement, including the first-login heal. The command route does not enforce those by itself (inference).
 
 ## 5. Defaults
@@ -123,7 +123,7 @@ Is it only a config for what the "no mod" route can do with the attribute? Facts
 - `defaultMaxHealth = 20.0` (Measured by reading). It equals the vanilla base (Claimed). With the default, the raise is off: the value equals vanilla's.
 - The mod's handlers still run: each login and respawn sets the base to 20.0, and the first login with the mod sets health to 20.0 (Measured by reading). These are the only observable effects with the default.
 - Main feature on by default: the setter is on, the raise is off (the default is the vanilla value).
-- Key bindings: none. The jar has no key mapping and no client class (Measured by reading), so the key rule in `refs/notes.md:11` has nothing to check.
+- Key bindings: none. The jar has no key mapping and no client class (Measured by reading), so the key rule in `.claude/refs/notes.md:11` has nothing to check.
 - Server config: created on first start in `config/`, as Forge writes COMMON configs (inference; not run).
 
 ## 6. Dependencies and side
@@ -139,11 +139,11 @@ Is it only a config for what the "no mod" route can do with the attribute? Facts
 
 Same function among the installed mods: none sets a player's base max health (checked by the records and by reading the jars named in the brief). Options the installed mods already ship for the same thing:
 
-- AttributeFix 21.0.5 (installed, `refs/list.md:113`): the bound only. Default for `minecraft:generic.max_health`: maximum 1,000,000.0, minimum 1.0 (Measured by reading; its file is written at first launch, inference).
-- Improved Mobs (installed): `attributes."Max Health Increase"` 17.0 for mobs (`refs/settings.md:374`, `config/improvedmobs/common.toml`). Mobs only.
-- No player max-health key in `config/`, `defaultconfigs/` or `refs/settings.md` (Measured by grep).
+- AttributeFix 21.0.5 (installed, `.claude/refs/list.md:113`): the bound only. Default for `minecraft:generic.max_health`: maximum 1,000,000.0, minimum 1.0 (Measured by reading; its file is written at first launch, inference).
+- Improved Mobs (installed): `attributes."Max Health Increase"` 17.0 for mobs (`.claude/refs/settings.md:374`, `config/improvedmobs/common.toml`). Mobs only.
+- No player max-health key in `config/`, `defaultconfigs/` or `.claude/refs/settings.md` (Measured by grep).
 
-Mixin scan (`refs/comparisons/max-health/scripts/`):
+Mixin scan (`.claude/refs/comparisons/max-health/scripts/`):
 
 - `mixin_scan.py` on the jar: 0 rows. The jar has no Mixin config, no `*.mixins.json` and no Spongepowered annotation in its classes (Measured). The script prints "0 rows from 0 jars" because no jar in the input has a Mixin row.
 - `mixin_overlap.py` against `<work dir>/installed-mixins.tsv` (10,992 rows from 147 installed jars that have Mixin rows; the installed folder holds 188 mods): 0 pairs, 0 hard conflicts. The hard-conflict list is empty.
@@ -177,7 +177,7 @@ Checks: Func ✓ (read from the bytecode of the three classes and `mods.toml`; n
 - CurseForge: curl gets 403. Downloads, the file list and the comment count come from WebFetch summaries (Claimed); the comment text was not readable.
 - Other max-health modifiers: the installed jars were not scanned for item or Curios attribute modifiers (the shared index holds Mixin rows only). Stacking with those sources is described, not measured.
 - AttributeFix: its bounds and default map were read. Whether `applyChanges` skips disabled entries was not confirmed; for max health it does not matter, because the `minecraft` namespace entries are enabled.
-- PlayerRevive 2.0.31 was read for the death path only. Its `healthAfter` value comes from `refs/settings.md` (read from the jar earlier), not from this run.
+- PlayerRevive 2.0.31 was read for the death path only. Its `healthAfter` value comes from `.claude/refs/settings.md` (read from the jar earlier), not from this run.
 - The Forge display-test effect (the red X on a client without the mod) is claimed by the template comment only.
 - The vanilla `/attribute` syntax and the datapack route are Claimed or inference, not run.
 - Open questions for the caller and the user: which value is wanted (the topic question names none); whether the pack should use the AttributeFix bound, the vanilla bound, or neither; whether the first-login heal and the login overwrite of admin base changes are acceptable; the side (`both` by the pack rule, or `server` as Modrinth tags it).

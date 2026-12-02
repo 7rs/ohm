@@ -31,7 +31,7 @@ Fit review, not a market comparison. The candidates are different features. "No 
 | --- | --- |
 | Forge 1.20.1 build, release channel, date, downloads, side, dependencies (Modrinth API, 2026-11-24) | Measured |
 | Loader, required libraries, bundled libraries, content (`mods.toml`, `META-INF/jarjar`, language files) | Measured by reading |
-| Mixin conflicts against 118 jars (the 111 installed ones plus the seven of the second batch) and among the six candidates: same class and method; for `@Redirect` and `@ModifyConstant` the same `@At` target (`scripts/targets.ts`; `conflicts3.ts` is in `refs/comparisons/content-additions/scripts/`) | Measured by reading; not run |
+| Mixin conflicts against 118 jars (the 111 installed ones plus the seven of the second batch) and among the six candidates: same class and method; for `@Redirect` and `@ModifyConstant` the same `@At` target (`scripts/targets.ts`; `conflicts3.ts` is in `.claude/refs/comparisons/content-additions/scripts/`) | Measured by reading; not run |
 | Class linkage of Valkyrien Skies to Embeddium 0.3.31 and to Create 6.0.8 with its Flywheel 1.0.5, of Steam 'n' Rails to Create 6.0.8, of Man of Many Planes to Immersive Aircraft (`scripts/link.ts`; Create's nested Flywheel, Ponder and Catnip jars were unpacked and passed as targets; `scripts/targetcheck.ts` checks the classes the mixins target) | Measured by reading |
 | Reported problems (GitHub issue search and reading of the six trackers, a Shoulder Surfing issue) | Claimed by third parties |
 
@@ -44,7 +44,7 @@ No weights or scores. The result is a fact table plus a conditional recommendati
 
 ## What was not done
 
-- Nothing was run in the game. `refs/issues.md` records that nothing of the pack has been measured.
+- Nothing was run in the game. `.claude/refs/issues.md` records that nothing of the pack has been measured.
 - Config defaults were not read. Only key names were read from the jars.
 - Eureka, the content packs and the Small Ships addons were not scanned.
 - The method-level check of `targetcheck.ts` is unreliable for methods that a mod overrides from Minecraft (the jars use SRG names there), so only its class-level result is used.
@@ -53,4 +53,4 @@ No weights or scores. The result is a fact table plus a conditional recommendati
 
 ## Scripts
 
-`scripts/` holds the new scripts of this research (Bun with `fflate`, and PowerShell). `scan.ts`, `deps.ts`, `conflicts3.ts`, `q.ts` and the download scripts are in `refs/comparisons/content-additions/scripts/`. The jars were not kept.
+`scripts/` holds the new scripts of this research (Bun with `fflate`, and PowerShell). `scan.ts`, `deps.ts`, `conflicts3.ts`, `q.ts` and the download scripts are in `.claude/refs/comparisons/content-additions/scripts/`. The jars were not kept.

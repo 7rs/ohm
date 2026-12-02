@@ -164,7 +164,7 @@ Adventure and game mechanics (Modrinth tags, Claimed). By its function it is a p
 ## 5. Defaults
 
 - Defaults as shipped in the jar (section 4.3): minimum 4 hearts, maximum 10 hearts, +1 heart per 4 levels, locked store on. With these values the mod takes hearts away from a new player (4 hearts instead of vanilla 10). It does not raise the vanilla maximum.
-- Key bindings: none. No class of the jar refers to `KeyMapping` or `KeyBinding` (Measured: `javap` of all eight classes). Nothing to check against the key rule in `refs/notes.md`.
+- Key bindings: none. No class of the jar refers to `KeyMapping` or `KeyBinding` (Measured: `javap` of all eight classes). Nothing to check against the key rule in `.claude/refs/notes.md`.
 - Settings the pack would need to change to gain hearts: `maxHealth` above 20 (not shipped; not decided).
 
 ## 6. Dependencies and side
@@ -177,10 +177,10 @@ Adventure and game mechanics (Modrinth tags, Claimed). By its function it is a p
 
 Installed index: `installed-mixins.tsv` holds 10,992 rows from 147 jars (Measured: `wc` and unique jar count; the index was reused, not rebuilt).
 
-- Mods with the same function: none installed. No installed mod sets the max health from the XP level (checked by the name list in `refs/list.md` and the installed folder names). The similar mods are in `candidates.md` and are not installed.
+- Mods with the same function: none installed. No installed mod sets the max health from the XP level (checked by the name list in `.claude/refs/list.md` and the installed folder names). The similar mods are in `candidates.md` and are not installed.
 - Options the installed mods already ship: no health-by-XP option. AttributeFix (21.0.5, `attributefix`) removes the attribute bounds (Modrinth: "Removes arbitrary limits on Minecraft's attribute system"); its bounds are not in Vital XP's way (Vital XP's own maximum is 200 and vanilla's attribute upper bound is 1024; Claimed, vanilla value not read). No config for AttributeFix is in `config/`.
 - Health modifiers from installed mods: not an overlap of the base, because Vital XP writes the base only, and modifiers stack on top of it (inference). Targeted check of one installed jar (Terramity 0.9.8): 83 classes mention `MAX_HEALTH` (its entity attribute sets), and none of them also calls an attribute modifier method (string and constant check, not a full read). Curios slots (5.14.1) were not read for modifiers.
-- Mob health: L2 Hostility (2.5.19) and Improved Mobs (1.13.7) scale mob health (Claimed; `refs/settings.md`). Not checked whether either writes to a player's `MAX_HEALTH`.
+- Mob health: L2 Hostility (2.5.19) and Improved Mobs (1.13.7) scale mob health (Claimed; `.claude/refs/settings.md`). Not checked whether either writes to a player's `MAX_HEALTH`.
 - PlayerRevive (2.0.31): no overlap on the attribute (section 4.6). Its `bleedingHealth` 10 is clamped by the max.
 - Mixin scan of the candidate: `mixin_scan.py` gives 0 rows from 0 jars (the 0.5 jar has no Mixin config and no Mixin annotations). `mixin_overlap.py` against the 147-jar index: 0 hard conflicts (no same-call `@Redirect`, `@ModifyConstant` or `@Overwrite` rows). The output file is `vital-xp/overlap.md` (header only).
 - Overlaps by hand on the classes the feature uses (the scan compares names as written; these are plain or wrapper hooks, not hard conflicts):
@@ -189,7 +189,7 @@ Installed index: `installed-mixins.tsv` holds 10,992 rows from 147 jars (Measure
   - `Player.createAttributes` and `LivingEntity.createLivingAttributes`: Vanilla Backport changes the default attribute supplier (`ModifyReturnValue`). Whether it touches `MAX_HEALTH` was not read.
   - XP gain and enchanting: Enhanced Celestials 2 Core wraps `Player.giveExperiencePoints` and `EnchantmentMenu.getEnchantmentList` (its lunar events are in Enhanced Celestials 2 Default Lunar Events; not read). Vanilla Backport injects `EnchantmentHelper.getAvailableEnchantmentResults` and `LocalPlayer.setExperienceValues`. L2 Complements wraps `LivingEntity.dropExperience` (mob XP drops) and adds enchantments (Modrinth). Clumps merges XP orbs. ae2 touches `AnvilMenu` and `EnchantmentHelper`. None of them is a level-to-health rule (inference from the hook names and the Modrinth text; not read).
   - HUD: Create Steam 'n' Rails, Iron's Spells and Vanilla Backport inject `Gui.renderExperienceBar`; The Aether has a `Gui.HeartType` accessor. No injection into the health row (`renderPlayerHealth` or heart methods) was found in the index; the Aether entries there are accessors only. The HUD overlay of Vital XP would have no mixin overlap.
-- Enchanting overhaul or XP storage: none installed (name list and `refs/list.md`: the only enchantment mod is Enchantment Descriptions, text only). The XP hooks above are the only ones found.
+- Enchanting overhaul or XP storage: none installed (name list and `.claude/refs/list.md`: the only enchantment mod is Enchantment Descriptions, text only). The XP hooks above are the only ones found.
 
 ## 8. Issues
 

@@ -6,7 +6,7 @@ Research date: 2026-12-01. Nothing was run in the game. Evidence labels: Measure
 
 ## Question
 
-The user asked (2026-12-01): "how about Storage Drawers?" (https://moddex.gg/mod/storage-drawers). The records brief says no comparison covers drawers, chests or bulk storage; only backpacks were compared (`refs/comparisons/backpacks/`, Sophisticated Backpacks and Sophisticated Core added). Installed storage-type mods: Sophisticated Backpacks and Sophisticated Core only. Installed neighbours with storage of their own: Applied Energistics 2 (15.4.12), Create 6.0.8 (item vault), Mekanism 10.4.16.80 (bins), Create Crafts & Additions.
+The user asked (2026-12-01): "how about Storage Drawers?" (https://moddex.gg/mod/storage-drawers). The records brief says no comparison covers drawers, chests or bulk storage; only backpacks were compared (`.claude/refs/comparisons/backpacks/`, Sophisticated Backpacks and Sophisticated Core added). Installed storage-type mods: Sophisticated Backpacks and Sophisticated Core only. Installed neighbours with storage of their own: Applied Energistics 2 (15.4.12), Create 6.0.8 (item vault), Mekanism 10.4.16.80 (bins), Create Crafts & Additions.
 
 Pack state checked: 187 mod metafiles. The played instance (182 jars) matches the metafiles by SHA-512 for all 182 (CurseForge metafiles by SHA-1, 9 of them); the 5 added on 2026-12-01 (Ad Astra, Botarium, Caelus API, Resourceful Lib, Terramity) were downloaded and match their hashes (`data/pack_jar_hashes.tsv`). Pack: Minecraft 1.20.1, Forge 47.4.28.
 
@@ -90,7 +90,7 @@ Measured by reading the source (not measured in the game):
 
 Each item gives what was checked, the label, and the result. The Mixin scan for all candidates is in the "Mixin scan" paragraph below.
 
-- Sophisticated Core (shared inventory or screen code): Storage Drawers has no reference to any Sophisticated class (0 class matches; Measured). Sophisticated Storage uses the Core library (required, already installed). Core issue 533 (controller refresh with a Create packager) belongs to Sophisticated Storage (`refs/comparisons/backpacks/comparison.md`).
+- Sophisticated Core (shared inventory or screen code): Storage Drawers has no reference to any Sophisticated class (0 class matches; Measured). Sophisticated Storage uses the Core library (required, already installed). Core issue 533 (controller refresh with a Create packager) belongs to Sophisticated Storage (`.claude/refs/comparisons/backpacks/comparison.md`).
 - Applied Energistics 2: Storage Drawers has no AE2 code. For the drawer side, the Forge item capability is answered by the Chameleon capability `ITEM_HANDLER` and the `PlatformBlockEntity*` classes, which return a `LazyOptional` (Measured by reading); the AE2 side (storage buses and interfaces) is inference, not read. The default sided mode allows insert and extract from outside (see Features). Claimed: a 1.19.2 export bus into a 1x1 drawer keeps voiding items (1074); not tested on 1.20.1. Duplication with AE2 (1243) is on 1.21 and was excluded.
 - Create: the threshold switch crash (1305, 12.15.0, server, Create 6.0.8) came from an unsided capability lookup that returned no handler. The 12.15.1 commit `fa13651` ("Fix non-sided io crash") changes the controller, controller I/O, trim, standard and compacting platform block entities to return an empty `LazyOptional` in that case, and the changelog says the same (Measured by reading the commit; the jar's `PlatformBlockEntityTrim` and `PlatformBlockEntityController` classes reference `LazyOptional.empty`, Measured). Issue 1305 stays open with no maintainer reply: the link between the issue and the commit is inference from the matching description. Create's packager and funnels use the same item capability (inference). Create: Storage Drawers compat only changes recipes.
 - Mekanism: Storage Drawers has no Mekanism code. Logistical transporters insert through the item capability (inference). Claimed: 1130 (Forge 1.20.1, Storage Drawers 12.0.3, Mekanism 10.4.6): a watchdog stops a server whose crash report names a logistical transporter inserting into a drawer; no reply, not reproduced, old version. Mekanism bins are a separate block with no link to drawers.
@@ -100,7 +100,7 @@ Each item gives what was checked, the label, and the result. The Mixin scan for 
 - EMI and JEI: Storage Drawers has no JEI or EMI class (0 matches). Its recipes are standard. Claimed: EMI stuck on "waiting for recipe data" with Storage Drawers (1143, 1.20.1, closed the same day).
 - Curios: no reference in Storage Drawers (0 matches). Not relevant.
 - GraveStone Mod: no reference in Storage Drawers. A broken drawer carries its contents in its item NBT (`ItemDetachedDrawer` sets the stack tag), so a dead player's inventory could carry them to a grave (inference, not tested).
-- Almost Unified: the Almost Unified patterns (nuggets, dusts, gears, gems, ingots, raw_materials, ores, plates, rods, wires, storage_blocks) do not match Storage Drawers' tags (`storagedrawers:drawers`, `full_drawers`, `half_drawers`, `trim`, keyrings and keys) or Sophisticated Storage's `forge:barrels` and `forge:chests` (Measured tag names; the pattern list is from `refs/notes.md`, not from the Almost Unified jar).
+- Almost Unified: the Almost Unified patterns (nuggets, dusts, gears, gems, ingots, raw_materials, ores, plates, rods, wires, storage_blocks) do not match Storage Drawers' tags (`storagedrawers:drawers`, `full_drawers`, `half_drawers`, `trim`, keyrings and keys) or Sophisticated Storage's `forge:barrels` and `forge:chests` (Measured tag names; the pattern list is from `.claude/refs/notes.md`, not from the Almost Unified jar).
 - Jade: Storage Drawers ships a Jade plugin (on by default). Claimed: 1256 (1.20.1 Forge: only the count shows, the stack option does not work) and 1306 (1.20.1 Forge: not right with Jade; a 12.15.1 user says exact counts are gone, 2026-10-06). Both open.
 - Harium (installed) includes Lithium's hopper mixins (Redirects on `HopperBlockEntity` extract and insert-and-extract, Overwrite on `m_59397_`). Storage Drawers' own hopper and push logic is a block tick, not vanilla hoppers, so a hopper into a drawer is untested (inference). Sophisticated Storage has an open Lithium hopper report (800).
 - Access transformers: Storage Drawers' two entries make `RecipeManager.byType` and the `GuiGraphics` constructor public. Installed Mixins hook `RecipeManager.apply` (Almost Unified, ModernFix, Platform) and inject into the `GuiGraphics` constructor (ImmediatelyFast). An access change does not stop a Mixin injection (inference), so no clash is expected.
@@ -159,10 +159,10 @@ Expected verdict if the test passes: add Storage Drawers 12.15.1 (Modrinth, `sid
 
 ## Files
 
-- `refs/comparisons/bulk-storage/comparison.md` (this file)
-- `refs/comparisons/bulk-storage/scripts/pack_jars.sh` (hash check of the pack jars; fetches the five missing ones)
-- `refs/comparisons/bulk-storage/scripts/mixin_scan.ts` (Bun scanner, copied from `refs/comparisons/nuclear-tech/scripts/`)
-- `refs/comparisons/bulk-storage/scripts/run_scan.sh` (scan and compare commands)
-- `refs/comparisons/bulk-storage/data/` (`candidates.tsv`, `pack_jar_hashes.tsv`, `mixin_rows_pack_and_candidates.tsv`, `mixin_compare_*.txt`, `issues_selected.tsv`)
+- `.claude/refs/comparisons/bulk-storage/comparison.md` (this file)
+- `.claude/refs/comparisons/bulk-storage/scripts/pack_jars.sh` (hash check of the pack jars; fetches the five missing ones)
+- `.claude/refs/comparisons/bulk-storage/scripts/mixin_scan.ts` (Bun scanner, copied from `.claude/refs/comparisons/nuclear-tech/scripts/`)
+- `.claude/refs/comparisons/bulk-storage/scripts/run_scan.sh` (scan and compare commands)
+- `.claude/refs/comparisons/bulk-storage/data/` (`candidates.tsv`, `pack_jar_hashes.tsv`, `mixin_rows_pack_and_candidates.tsv`, `mixin_compare_*.txt`, `issues_selected.tsv`)
 
 Decision (user, 2026-12-01): add Storage Drawers 12.15.1 on the defaults; the five checks above gate the merge of the pull request. Functional Storage, Sophisticated Storage and Iron Chests are not added.

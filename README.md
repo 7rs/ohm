@@ -98,7 +98,7 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 
    ```sh
    git clone https://github.com/7rs/ohm.git
-   cd ohm
+   cd ohm/modpacks/ohm
    packwiz modrinth export
    ```
 
@@ -146,7 +146,7 @@ The server needs Java 17. Use an empty server directory.
 3. Install the server-side mods and configs:
 
    ```sh
-   java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/7rs/ohm/main/pack.toml
+   java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/7rs/ohm/main/modpacks/ohm/pack.toml
    ```
 
    `-g` turns off the GUI. `-s server` skips client-only mods.

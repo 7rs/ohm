@@ -9,7 +9,7 @@ The user named two resource packs to add and enable at first launch: Unique Dark
 ## Market and baseline
 
 - Market: resource packs for Minecraft 1.20.1 on Modrinth (API, category `gui`, version 1.20.1, project type `resourcepack`) and CurseForge (through the cfwidget mirror, no API key). Not a market of companies: no company dossier.
-- Baseline: "no pack" and the installed resource packs (`refs/list.md`, Resource Pack; `config/defaultoptions/extra/options.txt`).
+- Baseline: "no pack" and the installed resource packs (`.claude/refs/list.md`, Resource Pack; `config/defaultoptions/extra/options.txt`).
 - Hard constraints: works on Minecraft 1.20.1 (the game reads `pack_format` only and the pre-1.20.2 GUI layout: `textures/gui/widgets.png`, not `textures/gui/sprites/`). Shader-pack and Forge rules do not apply to a resource pack.
 - Preferences from the project: client side only; the first-launch `resourcePacks` and `incompatibleResourcePacks` keys; no pack that needs a mod that is not on Forge 1.20.1 (OptiGUI).
 
@@ -34,4 +34,4 @@ Downloads from the platform CDN into new empty directories outside the repositor
 
 ## Previous work used
 
-`refs/comparisons/index.md` has no GUI row. Used: `refs/notes.md` (entity pack order, Smooth Gui and Immersive UI, Quick Pack, Japanese Language Pack), `refs/issues.md`, `refs/settings.md` (`resourcePacks`, `incompatibleResourcePacks`, Simply Tooltips, Smooth Gui).
+`.claude/refs/comparisons/index.md` has no GUI row. Used: `.claude/refs/notes.md` (entity pack order, Smooth Gui and Immersive UI, Quick Pack, Japanese Language Pack), `.claude/refs/issues.md`, `.claude/refs/settings.md` (`resourcePacks`, `incompatibleResourcePacks`, Simply Tooltips, Smooth Gui).

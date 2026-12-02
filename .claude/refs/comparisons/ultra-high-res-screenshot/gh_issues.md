@@ -22,4 +22,4 @@ Read on 2026-11-25 with WebFetch on the public issue pages (the GitHub API and `
 ## Searches that found nothing
 
 - Distant Horizons GitLab issue search for "screenshot", "fabrishot", "bigshot", "high resolution": only unrelated hits (the Fabrishot hit #859 is a Bliss render report that lists Fabrishot in its mod list).
-- Oculus (GitHub Asek3/Oculus) issues 678, 679, 691 came up in a web search for large framebuffers with Oculus; they were not read (678 is the out-of-memory report already in `refs/issues.md`).
+- Oculus (GitHub Asek3/Oculus) issues 678, 679, 691 came up in a web search for large framebuffers with Oculus; they were not read (678 is the out-of-memory report already in `.claude/refs/issues.md`).

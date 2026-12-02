@@ -6,7 +6,7 @@ Work directory: `/tmp/claude-0/-home-user-ohm/81c5cd3b-757c-52d3-9764-69ca2f0ee7
 
 ## Candidates that passed the filter
 
-Filter applied on the listing: Minecraft 1.20.1, a Forge file, no known conflict with Embeddium or Oculus (no entry in `refs/notes.md` or `refs/issues.md` names any of these mods). Forge is Claimed from the listing for Occultism, Blood Magic, Malum and Goety; Alchemistry was Read from its jar.
+Filter applied on the listing: Minecraft 1.20.1, a Forge file, no known conflict with Embeddium or Oculus (no entry in `.claude/refs/notes.md` or `.claude/refs/issues.md` names any of these mods). Forge is Claimed from the listing for Occultism, Blood Magic, Malum and Goety; Alchemistry was Read from its jar.
 
 | Name | Slug | Kind (listing) | Modrinth | CurseForge | Repository | 1.20.1 Forge file (listing) | Required dependencies (listing; Alchemistry Read) | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Libraries of the candidates (not candidates themselves): Lodestone (`lodestoneli
 
 | Name | Slug | Reason |
 |---|---|---|
-| Ars Nouveau | ars-nouveau | Not chosen by the user on 2026-11-24 (`refs/notes.md`, Added 2026-11-24 "Reviewed" section). Not a candidate this run. |
+| Ars Nouveau | ars-nouveau | Not chosen by the user on 2026-11-24 (`.claude/refs/notes.md`, Added 2026-11-24 "Reviewed" section). Not a candidate this run. |
 | Alchemistry Plus | CurseForge `alchemistry-plus` (id 1771784) | A fork of Alchemistry made by one author "for my modpack" (`big_energy`), created 2026-10-29, 1,225 CurseForge downloads, 1.20.1 files up to 2.3.4-plus.13 (2026-11-24). It must not be installed beside Alchemistry (the caller's rule); it is not profiled. |
 | Lodestone Warps | modrinth `lodestone` | Not the Lodestone library. It has no 1.20.1 Forge file on Modrinth (0 of 7 versions), so it fails the filter. |
 | Alchemistry on Modrinth | - | No 1.20.1 project named Alchemistry on Modrinth (the slug and a search return nothing). "Alchemistry - Redox" is a 1.12.2 fork. Modrinth is not usable here, so Alchemistry is taken from CurseForge (rule: CurseForge when Modrinth has no project). |
@@ -47,14 +47,14 @@ Ars Nouveau is also outside the brief (not chosen 2026-11-24). It has 4,125,882 
 
 - Metafiles read: 188 (`/home/user/ohm/mods/*.pw.toml`). Jars downloaded and read: 188 (one folder per slug, 1,036 MB). Download problems: none. Hash mismatches: none (`dl_installed.log`).
 - Mixin scan (`mixin_scan.py`): 10,992 Mixin rows from 147 jars (the other 41 jars carry no Mixins). Output `installed-mixins.tsv`.
-- Scripts copied from `refs/comparisons/ally-power/scripts/`: `dl_installed.py`, `mixin_scan.py`, `mixin_overlap.py` (into `refs/comparisons/magic-systems/scripts/`).
+- Scripts copied from `.claude/refs/comparisons/ally-power/scripts/`: `dl_installed.py`, `mixin_scan.py`, `mixin_overlap.py` (into `.claude/refs/comparisons/magic-systems/scripts/`).
 
 ## Records checked (records-checker reported the same; read here for the constraints)
 
-- `refs/notes.md:123`: Curios API is exactly 5.14.1 and must not be downgraded. Each candidate's Curios range must be checked against it.
-- `refs/notes.md:134`: GeckoLib is pinned at 4.8.4 (`pin = true`). Occultism requires GeckoLib (listing). Check its range against the pin.
-- `refs/notes.md:11`: key defaults rule (no function key except F5; R only for the reload keys; Z X C V G B Tab left Alt only for keys limited to an item, a ride or a screen).
-- `refs/issues.md:196` (Botania shader issue) and `refs/issues.md:205` (worldgen and Distant Horizons unverified) apply to the candidates' worldgen and rendering checks.
+- `.claude/refs/notes.md:123`: Curios API is exactly 5.14.1 and must not be downgraded. Each candidate's Curios range must be checked against it.
+- `.claude/refs/notes.md:134`: GeckoLib is pinned at 4.8.4 (`pin = true`). Occultism requires GeckoLib (listing). Check its range against the pin.
+- `.claude/refs/notes.md:11`: key defaults rule (no function key except F5; R only for the reload keys; Z X C V G B Tab left Alt only for keys limited to an item, a ride or a screen).
+- `.claude/refs/issues.md:196` (Botania shader issue) and `.claude/refs/issues.md:205` (worldgen and Distant Horizons unverified) apply to the candidates' worldgen and rendering checks.
 
 ## Notes for the profilers
 
@@ -65,7 +65,7 @@ Ars Nouveau is also outside the brief (not chosen 2026-11-24). It has 4,125,882 
 
 ## Records: installed state
 
-- None of the candidates is installed. The only magic-topic row in `refs/comparisons/index.md` is the content addition at line 114.
+- None of the candidates is installed. The only magic-topic row in `.claude/refs/comparisons/index.md` is the content addition at line 114.
 
 ## Count
 

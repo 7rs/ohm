@@ -81,14 +81,14 @@ Hardcore facts (Measured by reading, not run):
 Worldgen (Measured by listing `data/bloodmagic`, `x-bm`):
 - No generated feature: there is no `configured_feature`, `placed_feature`, `structure`, `structure_set` or `biome_modifier` JSON. The only worldgen files are `worldgen/biome/none.json` and `worldgen/noise_settings/none.json`, for the dungeon dimension.
 - Demonite ore (`DUNGEON_ORE`) appears in loot tables (`GeneratorLootTable.java`) and, as inference, in the dungeon structure NBT (not read). Dungeon structure NBT under `data/bloodmagic/structures` is used by the rituals; not placed by worldgen (inference from the missing structure JSON).
-- Distant Horizons: the dungeon dimension is a custom data dimension; DH behaviour was not tested (`refs/issues.md:205` applies).
+- Distant Horizons: the dungeon dimension is a custom data dimension; DH behaviour was not tested (`.claude/refs/issues.md:205` applies).
 
 Dimensions and config files: `bloodmagic-common.toml` (COMMON) and `bloodmagic-client.toml` (CLIENT) (`BloodMagic.java:169-170`, default file names: inference).
 
 ## 5. Defaults
 
 - Main feature on by default: altars, sigils and rituals have no master switch in the source; they work with the defaults (inference from the code; no switch found).
-- **Key bindings** (Measured from the jar's `KeyBindings` bytecode): `OPEN_HOLDING` keycode -1, modifier NONE; `CYCLE_HOLDING_POS` keycode -1, modifier SHIFT; `CYCLE_HOLDING_NEG` keycode -1, modifier SHIFT. -1 is `GLFW_KEY_UNKNOWN`, so no key is bound by default (inference from the constant). Against `refs/notes.md:11`: no default key is taken, so nothing to ship. The Ritual Diviner is cycled by a left click, not by a key (`GenericHandler.java:196-212`).
+- **Key bindings** (Measured from the jar's `KeyBindings` bytecode): `OPEN_HOLDING` keycode -1, modifier NONE; `CYCLE_HOLDING_POS` keycode -1, modifier SHIFT; `CYCLE_HOLDING_NEG` keycode -1, modifier SHIFT. -1 is `GLFW_KEY_UNKNOWN`, so no key is bound by default (inference from the constant). Against `.claude/refs/notes.md:11`: no default key is taken, so nothing to ship. The Ritual Diviner is cycled by a left click, not by a key (`GenericHandler.java:196-212`).
 - **Common config defaults** (Measured by reading `ConfigManager.java`): `sacrificialDaggerConversion` 100; `defaultSacrificeValue` 25; `sacrificialValues` starts with villager 100, slime 15, enderman 10, cow 100, chicken 100, horse 100, sheep 100, wolf 100, ocelot 100, pig 100, rabbit 100; `wellOfSuffering` lists `dummmmmmy:target_dummy`; `makeDungeonRitualCreativeOnly` false; `default_upgrade_points` 100; `evolved_upgrade_points` 300; sigil costs (LP per use; toggles drain per 5 s): air 50, blood_light 10, water 100, lava 1000, void 50, teleposition 1000, fast_miner 100, green_grove 150, frost 100, magnetism 50, suppression 400; Geode ritual `activation_cost` 50000, `refresh_cost` 50, `harm_cost` 0.125, `hurt_damage` 2, `max_budding_blocks` 7, `max_harmed` 8.
 - **Client config defaults**: `alwaysRenderRoutingLines` false; `sigilHoldingSkipsEmptySlots` false.
 - Nothing from Blood Magic is in `config/` or `config/defaultoptions/extra/config/` of this pack (Measured: `ls`); `defaultconfigs/` was not listed. The pack would ship none unless a value must change.
@@ -100,7 +100,7 @@ Dimensions and config files: `bloodmagic-common.toml` (COMMON) and `bloodmagic-c
 | Patchouli | required (`mods.toml`, Modrinth) | yes: `patchouli.pw.toml`, `Patchouli-1.20.1-85-FORGE.jar`, Implementation-Version `1.20.1-85-FORGE` | yes: `[1.19.2-77,)` (Measured version; inference on the Maven order) | the guide loads only when Patchouli is loaded (`BloodMagic.java:246`) |
 | Minecraft | `[1.20.1,1.21)` | 1.20.1 | yes | |
 | Forge | `[47,)` | 47.4.28 | yes | |
-| Curios API | optional (`ModList.isLoaded("curios")`, `BloodMagic.java:308`; `compat/CuriosCompat.java`) | 5.14.1 (must not be downgraded, `refs/notes.md:123`) | not declared. The build compiles against 5.3.4 (`gradle.properties`, Measured) | calls under 5.14.1 not tested (inference) |
+| Curios API | optional (`ModList.isLoaded("curios")`, `BloodMagic.java:308`; `compat/CuriosCompat.java`) | 5.14.1 (must not be downgraded, `.claude/refs/notes.md:123`) | not declared. The build compiles against 5.3.4 (`gradle.properties`, Measured) | calls under 5.14.1 not tested (inference) |
 | JEI | optional (`compat/jei`) | 15.56.0.205 | not declared. The build uses 15.2.0.23 (`gradle.properties`) | the ARC mixin of AllTheLeaks targets the JEI category (see section 7) |
 | Mystical Agriculture | optional (`ModList.isLoaded("mysticalagriculture")`, `HarvestHandlerPlantable.java:170`; `compileOnly`) | not installed | n/a | |
 | AgriCraft | not declared; code references it unguarded (see section 7) | not installed | n/a | |
@@ -123,16 +123,16 @@ Mixin scan (`mixin_scan.py` on the 3.3.8-50 jar, 2 rows; `mixin_overlap.py` agai
 - `L2 Hostility` and `L2 Library` inject `Entity.isCurrentlyGlowing`: a different target class in the scan, so not matched (not checked by hand).
 - Blood Magic's own hooks: `client.MixinLivingEntity` only. Spectral Sight (potion) makes entities within 24 + 32 x amplifier blocks glow on the client (`MixinLivingEntity.java`). (Measured by reading)
 
-AllTheLeaks `ARCRecipeCategoryMixin` (in `refs/comparisons/audio-enhancement/data/mixin_installed.csv:173` and the installed index):
+AllTheLeaks `ARCRecipeCategoryMixin` (in `.claude/refs/comparisons/audio-enhancement/data/mixin_installed.csv:173` and the installed index):
 - Target: `wayoftime/bloodmagic/compat/jei/arc/ARCRecipeCategory`, `@ModifyExpressionValue` on `setRecipe(...)` at an INVOKE of `Ingredient.getItems()`. It is the only index row whose target is a Blood Magic class. (Measured)
 - `@CompatibleHashes(values = {1243424396})` on method `atl$safeStack` (javap of the AllTheLeaks class). The AllTheLeaks adjuster (`ATLMixinAdjuster`) keeps the mixin only when `MethodNodeHasher.hash` of the target `setRecipe` equals 1243424396; otherwise it drops the method and logs "cancelled due to not matching hash" (javap of `ATLMixinAdjuster` and `MethodNodeHasher`, Measured by reading).
 - The target call exists in 3.3.8-50: `setRecipe` invokes `Ingredient.m_43908_()` (the SRG name of `getItems`, read in the jar's bytecode; the SRG-to-Mojmap match is inference). (Measured by reading, inference on the name)
 - **Whether the mixin applies to 3.3.8-50 is not known.** The hash was not computed: it is an FNV-1a fold over instruction opcodes, names and label numbers, not ported (inference: a method changed since the value was recorded would not match). If it applies, `atl$safeStack` copies the stacks returned by `getItems()` on the ARC JEI page (inference from the method and the copy call). The effect is limited to that JEI category (inference).
-- The AllTheLeaks mixin is loaded only when Blood Magic is present (`refs/comparisons/magic-systems/candidates.md`, Notes for the profilers).
+- The AllTheLeaks mixin is loaded only when Blood Magic is present (`.claude/refs/comparisons/magic-systems/candidates.md`, Notes for the profilers).
 
 Other conflicts:
 - Keys: none (section 5).
-- Rendering and shaders: no reference to Oculus, Iris, Embeddium, Distant Horizons or GeckoLib in the jar or in the source (grep -w: 0 hits). Mystical Agriculture appears only in `HarvestHandlerPlantable.java`, behind the `isLoaded` check. Its one client hook is `isCurrentlyGlowing`. Shader behaviour not tested; `refs/issues.md:196` (Botania) and `:205` (worldgen and DH) do not name Blood Magic.
+- Rendering and shaders: no reference to Oculus, Iris, Embeddium, Distant Horizons or GeckoLib in the jar or in the source (grep -w: 0 hits). Mystical Agriculture appears only in `HarvestHandlerPlantable.java`, behind the `isLoaded` check. Its one client hook is `isCurrentlyGlowing`. Shader behaviour not tested; `.claude/refs/issues.md:196` (Botania) and `:205` (worldgen and DH) do not name Blood Magic.
 - Worldgen: none generated (section 4). The dungeon dimension is custom; DH unverified.
 - Teleport and death: the Teleposer and Sigil of Teleposition move players and entities; no installed mod is shown to conflict with them (not tested).
 - Curios 5.14.1 and JEI 15.56.0.205 are newer than the versions the build compiled against: the calls are not tested (inference).

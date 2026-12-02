@@ -6,7 +6,7 @@ Question: add Model Gap Fix (Modrinth `modelfix`, project `QdG47OkI`, by MehVahd
 
 ## Result
 
-Hold. Adding it is low risk: client only, no dependency, no hard mixin conflict, no key binding, nothing to ship. The benefit for this pack is not shown. The only record that it could address (refs/issues.md:164, BSL block-seam white dots) is unverified, and the mod's own tracker has an open shader report on the same path (#61, torch in hand with Oculus).
+Hold. Adding it is low risk: client only, no dependency, no hard mixin conflict, no key binding, nothing to ship. The benefit for this pack is not shown. The only record that it could address (.claude/refs/issues.md:164, BSL block-seam white dots) is unverified, and the mod's own tracker has an open shader report on the same path (#61, torch in hand with Oculus).
 
 Settle two things in game before adding (about 15 minutes, one instance, BSL on and off):
 
@@ -32,7 +32,7 @@ Not chosen: `kST7zzvZ` (same 1.15 content, uploaded 2024-03-20; the two zips dif
 | No Gaps in Yo Items (`no-gaps-in-yo-items`) | Modrinth | Excluded | Fabric only (Measured) |
 | UV Fixes (texture pack) | CurseForge | Excluded | 1.17 and 1.17.1 only; 173 downloads; last update 2021-11-27 (Measured) |
 | Item Model Fix (Fabric) | CurseForge search hit (399798) | Excluded | Fabric by its title; not opened |
-| Better Mipmaps (`better-mipmaps`) | Repo record `refs/comparisons/ultra-high-res-screenshot/data/mr_merged.csv:58` | Excluded | Fabric (record) |
+| Better Mipmaps (`better-mipmaps`) | Repo record `.claude/refs/comparisons/ultra-high-res-screenshot/data/mr_merged.csv:58` | Excluded | Fabric (record) |
 | No mod (vanilla) | none | Status quo | The zoom is computed in vanilla code (4 / atlas size); no switch was found in that code path (the options screen was not checked); `mipmapLevels:0` is already set |
 
 Search: Modrinth keyword search (model gap, gaps, texture bleeding, bleed, seam, mipmap, atlas, texture zoom, block model; facets Forge and 1.20.1) returns only modelfix as a model-gap mod for Forge 1.20.1 (Measured; the keyword search is noisy). CurseForge search for "model gap" with the 1.20.1 and mods filters returns one result: Model Gap Fix (Measured, through WebFetch of the search page). No Forge 1.20.1 mod that fixes texture bleeding or seams was found.
@@ -60,11 +60,11 @@ Authorship: project owner MehVahdJukaar (Modrinth members list, Measured).
 
 ## 2. Issues and conflicts
 
-- Mixin hard-conflict scan (method in `refs/comparisons/index.md`). Candidate rows: 5 (`data/candidate_mixins.tsv`): Inject RETURN on `TextureAtlasSprite.uvShrinkRatio`, Inject RETURN on `ItemModelGenerator.createSideElements`, Overwrite of `ItemModelGenerator.m_111665_` (createOrExpandSpan). Installed jars: 188 downloaded with their hashes checked, 147 of them with mixins, 10,992 rows (scanner `refs/comparisons/ultra-high-res-screenshot/scripts/mixin_scan.py`). Overlap result: 0 hard conflicts (`data/overlap_hard_conflicts.md`). No installed mixin targets `ItemModelGenerator`, so the Overwrite has no other hook.
+- Mixin hard-conflict scan (method in `.claude/refs/comparisons/index.md`). Candidate rows: 5 (`data/candidate_mixins.tsv`): Inject RETURN on `TextureAtlasSprite.uvShrinkRatio`, Inject RETURN on `ItemModelGenerator.createSideElements`, Overwrite of `ItemModelGenerator.m_111665_` (createOrExpandSpan). Installed jars: 188 downloaded with their hashes checked, 147 of them with mixins, 10,992 rows (scanner `.claude/refs/comparisons/ultra-high-res-screenshot/scripts/mixin_scan.py`). Overlap result: 0 hard conflicts (`data/overlap_hard_conflicts.md`). No installed mixin targets `ItemModelGenerator`, so the Overwrite has no other hook.
 - Shared classes, different methods (no hard conflict): Embeddium's `SpriteMixin` (ModifyReturnValue on `TextureAtlasSprite.getU0` and `getU`, marks sprites active), Embeddium's `FaceBakery.fillVertex` (RETURN, `undoForgeUVExpansion`) and `BakedQuad.<init>`, Oculus's `SpriteContents` mixins (`increaseMipLevel` redirect, `createTicker`, `close`, PBR and Sodium hooks), Steam 'n' Rails `SpriteContents.<init>` and Flerovium's `SimpleBakedModel.getRenderTypes` overwrite. All are in `data/installed_hooks_on_candidate_targets.tsv`.
 - Direct calls (constant-pool scan of all 188 jars, `scripts/refs_scan.py`, output `data/direct_references_names.tsv`): the name `uvShrinkRatio` (`m_118417_`) is called only by Create 6.0.8 (`FluidMesh$FluidStreamMesh` and `FluidMesh$FluidSurfaceMesh`, Measured). No installed jar calls `createSideElements` or `createOrExpandSpan` (Measured). Oculus contains the string `atlasSize` as a uniform name only (Measured). This closes the check of the Mixin names: a call written with the Mojang name would show up here too.
-- Same function installed: none (records-checker, refs/notes.md, refs/issues.md).
-- Key bindings: none in the jar (no `KeyMapping` class, Measured by reading). Nothing for the key rule of `refs/notes.md`.
+- Same function installed: none (records-checker, .claude/refs/notes.md, .claude/refs/issues.md).
+- Key bindings: none in the jar (no `KeyMapping` class, Measured by reading). Nothing for the key rule of `.claude/refs/notes.md`.
 - Side: client. The client Mixin list is the only mixin list (`modelfix.mixins.json`: `mixins` empty, `client` has the two classes). Modrinth: client required, server unsupported (Measured).
 
 ## 3. Interaction with the pack
@@ -79,7 +79,7 @@ The name `undoForgeUVExpansion` shows that Forge also changes UVs in `FaceBakery
 
 - Oculus 1.8.0 hooks the same atlas classes but not `uvShrinkRatio` or `ItemModelGenerator` (Measured).
 - The mod changes UVs at bake time. Shaders sample the same atlas, so they see the new UVs (inference; not run).
-- The record in `refs/issues.md:164` (BSL, Oculus issue 592, flickering white dots at block seams): the Oculus issue page returned 404 through WebFetch, so the text was not read. The closest match found is an Answer Overflow thread (Iris 1.6.2, Sodium 0.4.4; stone blocks flicker at their edges when the camera moves, "looks like a gap in the model"; Complementary, Reimagined and BSL all show it). That is a different thread, and the Iris version is old (Claimed, unverified). The symptom belongs to the gap family that this mod targets (inference). Whether the mod helps is not known.
+- The record in `.claude/refs/issues.md:164` (BSL, Oculus issue 592, flickering white dots at block seams): the Oculus issue page returned 404 through WebFetch, so the text was not read. The closest match found is an Answer Overflow thread (Iris 1.6.2, Sodium 0.4.4; stone blocks flicker at their edges when the camera moves, "looks like a gap in the model"; Complementary, Reimagined and BSL all show it). That is a different thread, and the Iris version is old (Claimed, unverified). The symptom belongs to the gap family that this mod targets (inference). Whether the mod helps is not known.
 - Tracker issue #61 (open, opened 2025-04-27, "Torch item in hand + shaders = white line on the screen", Oculus, Minecraft and mod version not stated, reporter says the line goes when the mod is removed, a second user on 2025-08-12 says the same, no maintainer reply) (Claimed). It is the nearest known risk for this pack.
 
 ### Distant Horizons
@@ -92,7 +92,7 @@ Create 6.0.8 reads `uvShrinkRatio()` to place its fluid mesh UVs (direct call, M
 
 ### Mipmaps (pack setting)
 
-`config/defaultoptions/extra/options.txt` sets `mipmapLevels:0` (Measured; `refs/settings.md:20`). The vanilla zoom is the mitigation against bleeding from mip levels, and this pack builds no mip levels. With texel sampling at the face edge, a neighbour texel should not be reached (inference from the sampling rules; not measured). So the bleeding risk that the mod's own text warns about is low here. Raising `mipmapLevels` would raise it (inference). No measurement was possible.
+`config/defaultoptions/extra/options.txt` sets `mipmapLevels:0` (Measured; `.claude/refs/settings.md:20`). The vanilla zoom is the mitigation against bleeding from mip levels, and this pack builds no mip levels. With texel sampling at the face edge, a neighbour texel should not be reached (inference from the sampling rules; not measured). So the bleeding risk that the mod's own text warns about is low here. Raising `mipmapLevels` would raise it (inference). No measurement was possible.
 
 ### Tracker issues (all Claimed, by reporters)
 
@@ -115,11 +115,11 @@ Weights: none. The only real candidate is modelfix (1.15); "no mod" is the statu
 
 ## 6. Records to update if the user adds it
 
-- `refs/list.md` and `docs/modlist.md`: name, slug `modelfix`, Modrinth, CurseForge and repository links (`https://github.com/MehVahdJukaar/modefix-multi`), last commit badge of the default branch (2026-02-03). No official site or wiki was found (`-`).
-- `refs/issues.md`: #61 (Oculus white line, open, unverified); #55 and #60 (gaps reported on 1.20.1, open); the Create fluid call (unverified); the macOS default; the Oculus 592 link (unverified).
-- `refs/notes.md`: a section stating the build (1.15, `og4A1nN8`), the defaults, that Create's fluids read the same ratio, that no Fabric build is used, and the excluded alternatives (Item Stitching Fix, No Gaps in Yo Items, UV Fixes).
-- `refs/settings.md`: nothing shipped.
-- `refs/comparisons/index.md`: the Overview row, the section and the Candidates and checks row for this comparison. The caller updates it when the user decides.
+- `.claude/refs/list.md` and `docs/modlist.md`: name, slug `modelfix`, Modrinth, CurseForge and repository links (`https://github.com/MehVahdJukaar/modefix-multi`), last commit badge of the default branch (2026-02-03). No official site or wiki was found (`-`).
+- `.claude/refs/issues.md`: #61 (Oculus white line, open, unverified); #55 and #60 (gaps reported on 1.20.1, open); the Create fluid call (unverified); the macOS default; the Oculus 592 link (unverified).
+- `.claude/refs/notes.md`: a section stating the build (1.15, `og4A1nN8`), the defaults, that Create's fluids read the same ratio, that no Fabric build is used, and the excluded alternatives (Item Stitching Fix, No Gaps in Yo Items, UV Fixes).
+- `.claude/refs/settings.md`: nothing shipped.
+- `.claude/refs/comparisons/index.md`: the Overview row, the section and the Candidates and checks row for this comparison. The caller updates it when the user decides.
 
 ## 7. Not checked
 
@@ -137,15 +137,15 @@ Weights: none. The only real candidate is modelfix (1.15); "no mod" is the statu
 
 ## 8. Files
 
-- `refs/comparisons/model-gap-fix/comparison.md` (this file).
-- `refs/comparisons/model-gap-fix/data/candidate_mixins.tsv` (the candidate's Mixin rows).
-- `refs/comparisons/model-gap-fix/data/installed_hooks_on_candidate_targets.tsv` (installed hooks on the same classes).
-- `refs/comparisons/model-gap-fix/data/direct_references_names.tsv` (direct references to the changed names).
-- `refs/comparisons/model-gap-fix/data/overlap_hard_conflicts.md` (the overlap result: no hard conflicts).
-- `refs/comparisons/model-gap-fix/data/modrinth_versions.tsv` (the Modrinth file list of the project).
-- `refs/comparisons/model-gap-fix/scripts/fetch_jars.py` (download and hash check of one or more jars).
-- `refs/comparisons/model-gap-fix/scripts/refs_scan.py` (constant-pool name scan of jars).
-- Reused scripts: `refs/comparisons/ultra-high-res-screenshot/scripts/dl_installed.py`, `mixin_scan.py`, `mixin_overlap.py`.
+- `.claude/refs/comparisons/model-gap-fix/comparison.md` (this file).
+- `.claude/refs/comparisons/model-gap-fix/data/candidate_mixins.tsv` (the candidate's Mixin rows).
+- `.claude/refs/comparisons/model-gap-fix/data/installed_hooks_on_candidate_targets.tsv` (installed hooks on the same classes).
+- `.claude/refs/comparisons/model-gap-fix/data/direct_references_names.tsv` (direct references to the changed names).
+- `.claude/refs/comparisons/model-gap-fix/data/overlap_hard_conflicts.md` (the overlap result: no hard conflicts).
+- `.claude/refs/comparisons/model-gap-fix/data/modrinth_versions.tsv` (the Modrinth file list of the project).
+- `.claude/refs/comparisons/model-gap-fix/scripts/fetch_jars.py` (download and hash check of one or more jars).
+- `.claude/refs/comparisons/model-gap-fix/scripts/refs_scan.py` (constant-pool name scan of jars).
+- Reused scripts: `.claude/refs/comparisons/ultra-high-res-screenshot/scripts/dl_installed.py`, `mixin_scan.py`, `mixin_overlap.py`.
 - Downloaded jars, the source clone and the Mojang client jar are in `/tmp/claude-0/-home-user-ohm/cf68e09c-6479-5b4b-adff-92520c0c3e1d/scratchpad/mgf` (outside the repository, not kept; the scripts above recreate them).
 
 Decision: pending (user).

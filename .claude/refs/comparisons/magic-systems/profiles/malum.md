@@ -79,7 +79,7 @@ Lodestone (library), function as a dependency:
 
 ## 5. Defaults
 
-- [Measured] Malum key bindings: none. `javap` on the 1.6.7 jar finds no `KeyMapping` constructor and no `RegisterKeyMappingsEvent`. Lodestone has none either. Malum's codex reads the player's own keys: `keyInventory` (closes the codex, `AbstractMalumScreen`), `keyLeft` and `keyRight` (page turns, `EntryScreen`). Lodestone reads `keyAttack` and `keyUse` as held state (`LodestonePlayerDataCapability`). The pack sets none of these keys: `config/defaultoptions/keybindings.txt` (46 lines) and `config/defaultoptions/extra/options.txt` have no line for them. So the key rule (`refs/notes.md:11`) has nothing to check for either mod.
+- [Measured] Malum key bindings: none. `javap` on the 1.6.7 jar finds no `KeyMapping` constructor and no `RegisterKeyMappingsEvent`. Lodestone has none either. Malum's codex reads the player's own keys: `keyInventory` (closes the codex, `AbstractMalumScreen`), `keyLeft` and `keyRight` (page turns, `EntryScreen`). Lodestone reads `keyAttack` and `keyUse` as held state (`LodestonePlayerDataCapability`). The pack sets none of these keys: `config/defaultoptions/keybindings.txt` (46 lines) and `config/defaultoptions/extra/options.txt` have no line for them. So the key rule (`.claude/refs/notes.md:11`) has nothing to check for either mod.
 - [Measured by reading] Malum config, client (`malum-client.toml`): `client/codex` `bookTheme` = default; `scrollDirection` = false.
 - [Measured by reading] Malum config, common (`malum-common.toml`): `enableCodexDrop` = true; `noFancySpirits` = false; `noFancySpiritsTotem` = true; `lameSpawners` = false; `defaultSpiritValues` = true; `soulWardPhysical` = 0.7; `soulWardMagic` = 0.1; `soulWardRate` = 100; `ironsSpellbooksPlayerSpiritDrops` = true; `ironsSpellbooksNonPlayerSpiritDrops` = true.
 - [Measured by reading] Main features on at defaults: spirit drops (through Iron's exposure, on by default), the codex drop, the soul ward, the Weeping Well and the ores and trees (no switch in config). Spirits take item form only with `noFancySpirits`.
@@ -91,12 +91,12 @@ Lodestone (library), function as a dependency:
   - Forge `[47,)`: installed (Forge 47.4.28), in range.
   - Minecraft `[1.20.1,1.21]`: in range.
   - Lodestone `[1.20.1-1.6.4,)`, mandatory: NOT installed (no `lodestone` or `lodestonelib` metafile). Lodestone 1.20.1-1.6.4.1 satisfies the range once added.
-  - Curios API `[5.7.0,)`, mandatory: installed 5.14.1, in range. The pack's rule that Curios stays exactly 5.14.1 (`refs/notes.md:123`) is not affected: Malum needs no change.
+  - Curios API `[5.7.0,)`, mandatory: installed 5.14.1, in range. The pack's rule that Curios stays exactly 5.14.1 (`.claude/refs/notes.md:123`) is not affected: Malum needs no change.
   - Fusion (`fusion`) `[1.0.0,)`, optional, client: not installed; not required.
 - [Measured] Lodestone requires only Forge `[47,)` and Minecraft `[1.20.1,1.21]`. Oculus, Curios and Embeddium are read with `ModList.isLoaded`, not required.
-- [Measured] GeckoLib: neither mod declares or references it. The GeckoLib pin (4.8.4, `refs/notes.md:134`) is not affected.
+- [Measured] GeckoLib: neither mod declares or references it. The GeckoLib pin (4.8.4, `.claude/refs/notes.md:134`) is not affected.
 - [Measured] No installed metafile names Lodestone or Malum, and no installed Mixin row targets a class of `com.sammy.malum` or `team.lodestar`. Whether another installed jar uses Lodestone's API without a mixin was not checked.
-- [Measured] MixinExtras: none installed as a separate mod (no metafile). Malum bundles 0.3.2 (jar-in-jar). Other installed jars bundle MixinExtras too (`refs/notes.md`, Punchy Moves). The bundled versions were not compared.
+- [Measured] MixinExtras: none installed as a separate mod (no metafile). Malum bundles 0.3.2 (jar-in-jar). Other installed jars bundle MixinExtras too (`.claude/refs/notes.md`, Punchy Moves). The bundled versions were not compared.
 - [Measured by reading] Side: `both` for Malum and for Lodestone (Modrinth client and server required; `mods.toml` has no `clientSideOnly`). Client-only parts inside: Malum's 10 `client` mixins and its client config; Lodestone's 11 `client` mixins and its client config. Both mixin configs are required: true.
 
 ## 7. Conflicts with the installed mods
@@ -109,13 +109,13 @@ Same function:
 - [inference] Iron's damage types are `irons_spellbooks:*_magic` (`ISSDamageTypes`). No `forge:is_magic` or `minecraft:magic` tag in the installed jars lists them (the tag files found are in the L2 Complements and L2 Hostility jars, and vanilla's pair in Lodestone). So the soul ward's magic factor (0.1) probably does not apply to Iron's damage, and its physical factor (0.7) probably does.
 - [Measured] Options installed mods already ship that cover spirits: none.
 
-Mixin scan (`mixin_scan.py` and `mixin_overlap.py`, `refs/comparisons/magic-systems/scripts/`):
+Mixin scan (`mixin_scan.py` and `mixin_overlap.py`, `.claude/refs/comparisons/magic-systems/scripts/`):
 
 - [Measured] Installed index: 188 jars, 147 with Mixins, 10,992 rows (`installed-mixins.tsv`).
 - [Measured] Malum jar: 46 rows (17 CLASS, 29 method rows: Inject 10, ModifyArg 6, WrapOperation 3, ModifyVariable 2, ModifyReturnValue 2, Accessor 2, Invoker 2, ModifyExpressionValue 1, WrapWithCondition 1). Lodestone jar: 44 rows (16 CLASS, 28 method rows: Inject 19, ModifyVariable 7, ModifyArg 2).
 - [Measured] `mixin_overlap.py` on the names as written: Malum 55 installed pairs on the same class and method, 0 hard. Lodestone 159 pairs, 0 hard.
 - [Measured] Second pass (`srg_join.py`, in this profile's work folder, joins the candidate's own refmap so SRG and Mojmap spellings both match): Malum 54 installed rows share a class and method (8 only by SRG spelling), 0 hard. Lodestone 112 rows (18 only by SRG spelling), 0 hard. Overwrite on any hooked method of either jar, in either spelling: 0.
-- [Measured] Hard-conflict rows quoted: none. The definition is `refs/comparisons/index.md:11`.
+- [Measured] Hard-conflict rows quoted: none. The definition is `.claude/refs/comparisons/index.md:11`.
 - [Measured] SRG-spelled rows in the index: 653 rows (601 outside BadOptimizations, 52 in it). The name scan cannot match them. The join above covers the classes these two jars hook, and nothing else.
 
 Read by hand (the overlaps on the classes these features depend on; not hard by the rule, shared or same call):
@@ -145,14 +145,14 @@ Lodestone:
 
 Data (Measured):
 - Tags: Malum adds `forge:items/ingots` (`malum:soul_stained_steel_ingot`, `malum:hallowed_gold_ingot`), `forge:items/nuggets/copper` (`malum:copper_nugget`), `forge:items/ores` and `forge:blocks/ores` (8 ores), `storage_blocks` (many), `gems/quartz` and `ores/quartz` (`malum:natural_quartz`, its ores), `slimeballs`, `forge:damage_type/is_magic` (`malum:voodoo`, `malum:voodoo_playerless`), `forge:damage_type/can_trigger_magic_damage` (`malum:scythe_melee`, `malum:scythe_sweep`), and `curios` item tags. Installed holders of the same tag names: `nuggets/copper` in Create 6.0.8 and Vanilla Backport; `ingots` in Create, Botania, Iron's Spells and others. These are unions, not conflicts.
-- Almost Unified (installed, 0.11.0 per `refs/notes.md:126`): its revisit rule there is about a second mod adding copper or another listed metal. `malum:copper_nugget` joins `forge:nuggets/copper`, which Create and Vanilla Backport already share [inference: AU unifies forge tags; not run].
+- Almost Unified (installed, 0.11.0 per `.claude/refs/notes.md:126`): its revisit rule there is about a second mod adding copper or another listed metal. `malum:copper_nugget` joins `forge:nuggets/copper`, which Create and Vanilla Backport already share [inference: AU unifies forge tags; not run].
 
-Botania: ModifyArg on `Player.attack` (shared with Malum, above); Inject on `renderLevel` (shared with Lodestone). No worldgen overlap. Its client `rendering.shaders` switch (`refs/notes.md:127`) does not touch Malum or Lodestone.
+Botania: ModifyArg on `Player.attack` (shared with Malum, above); Inject on `renderLevel` (shared with Lodestone). No worldgen overlap. Its client `rendering.shaders` switch (`.claude/refs/notes.md:127`) does not touch Malum or Lodestone.
 
 Rendering and shaders (Measured by reading unless stated):
 - Oculus 1.8.0: Lodestone calls Iris's API when `oculus` is loaded (`OculusCompat`). Not run. Malum #409 (Oculus, Forge 1.20.1) is closed, see Issues.
 - Embeddium 0.3.31: Lodestone's 2 MiB buffers (above). Lodestone's jar has no Embeddium mixin target. The Fabric-era Embeddium conflict (Lodestone #46) is not in the 1.6.4.1 jar.
-- Distant Horizons 3.3.3 (fabric-forge): neither source mentions it (grep). Worldgen (runewood trees, ores, the underground well) and Distant Horizons are unverified (`refs/issues.md:205`).
+- Distant Horizons 3.3.3 (fabric-forge): neither source mentions it (grep). Worldgen (runewood trees, ores, the underground well) and Distant Horizons are unverified (`.claude/refs/issues.md:205`).
 - JEI 15.56.0.205 (installed) and EMI (installed): Malum has a JEI compat folder (`jei`). Malum #502 (JEI recipes on a multiplayer server) is open; its version (15.74.0.233) differs from the pack's.
 - Create 6.0.8 with Flywheel (bundled): Lodestone #63 (Create 6 and Flywheel 1.0.0-215) reported a render-thread crash in Lodestone's batch flush. Its workaround removed FogLooksModernNow (not installed here). Not reproduced.
 
@@ -208,7 +208,7 @@ Lodestone (library):
 - Complicated: none found.
 - Game balance: none.
 - Closed for 1.20.1 or other lines (not counted): #71 (1.8.0 GPU error), #74 (Fabric), #54 (World particles stop working, closed 2024-10-28), #56, #55 (license mismatch, closed).
-- [Measured] The "24 Lodestone crash" in `refs/comparisons/difficulty-mods/comparison.md:34` does not match a Lodestone issue: Lodestone #24 is a merged PR, "Fix Post Processing" (2024-04-01). Which tracker holds that item was not checked.
+- [Measured] The "24 Lodestone crash" in `.claude/refs/comparisons/difficulty-mods/comparison.md:34` does not match a Lodestone issue: Lodestone #24 is a merged PR, "Fix Post Processing" (2024-04-01). Which tracker holds that item was not checked.
 
 ## 9. Checks
 

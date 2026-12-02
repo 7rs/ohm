@@ -142,7 +142,7 @@ Recipes and loot (Measured): no recipe makes the crystal item; no loot modifier;
 ## 5. Defaults
 
 - Main feature (the gain): on. 10 uses, 2 HP each, generation on, all four structures on. The Mini Heart Lantern regen is on.
-- Default key bindings: none. The jar registers no key mapping (no `KeyMapping`, no keybind or key-registration class: Measured by searching the disassembly). The key rule in `refs/notes.md:11` does not apply; nothing goes into `keybindings.txt`.
+- Default key bindings: none. The jar registers no key mapping (no `KeyMapping`, no keybind or key-registration class: Measured by searching the disassembly). The key rule in `.claude/refs/notes.md:11` does not apply; nothing goes into `keybindings.txt`.
 - Default Options: nothing shipped for this mod. The pack's `config/` has no `LifeCrystalConfigs.toml` (Measured).
 - Vanilla settings: none for max health; the vanilla attribute has no option.
 
@@ -163,7 +163,7 @@ Recipes and loot (Measured): no recipe makes the crystal item; no loot modifier;
   - Both change the base value like the crystal does, so the bonuses add up while they are worn (inference from the code).
 - Other Terramity items (Measured from the language file and class names): Crystal Heart (an active accessory: a rune circle with Regeneration II for 8.5 s, 45 s cooldown; no max-health change), Holy Heart Necklace (effect not read), Chthonic Crystal and its block (an ore), Block and Cluster of Prismatic Crystal (blocks), Music Sheet of Resilience (Health Boost III for 60 s: a temporary effect), Forbidden Fruit (lose half your health), Focus Scarf (revive with half a heart on death), Daemonium Glass Ring (half a heart after a fatal hit, 2 uses). None of them is a crystal. Terramity's config classes hold boss health values and one client flag, and no player max-health key (Measured by reading the config classes).
 - AttributeFix (21.0.5, installed): not a gain; it changes the min and max bounds of ranged attributes through a Mixin accessor (`AccessorRangedAttribute`: `minValue`, `maxValue`). Its default map sets the max of `MAX_HEALTH`, `ARMOR`, `ARMOR_TOUGHNESS`, `ATTACK_DAMAGE` and `ATTACK_KNOCKBACK` to 1,000,000 (Measured by reading the static initializer; the file is `config/attributefix.json`). The pack does not ship that file (Measured), so the defaults apply after first launch (inference that the generated file keeps them). Vanilla's cap of 1024 is therefore raised. The crystal's 20 HP at default is far below both.
-- Improved Mobs and L2 Hostility scale mob health and damage, not the player's max health (from `refs/settings.md` and `refs/issues.md:293`). Their jars were not read for player attributes (Not checked).
+- Improved Mobs and L2 Hostility scale mob health and damage, not the player's max health (from `.claude/refs/settings.md` and `.claude/refs/issues.md:293`). Their jars were not read for player attributes (Not checked).
 - By folder name, no other installed mod is a heart, health or life mod (the keyword search `heart|health|life|crystal|max|hp|...` over the 188 folders returned only Terramity, AttributeFix, Curios, GraveStone, PlayerRevive, Improved Mobs and the L2 mods). The content of the other jars was not scanned for max-health items.
 - No installed mod has an option for this mod (none has one for crystals or max health; Terramity's configs have none).
 - "No mod" (other profile): the installed options are AttributeFix's cap and Terramity's rings above.
@@ -186,7 +186,7 @@ The crystal's respawn, clone and death paths share Forge events with these insta
 ### 7.4 Pack settings that touch the same values
 
 - AttributeFix: see 7.1 (no pack file; defaults).
-- PlayerRevive (`config/playerrevive.json`, `bleedInSingleplayer` true; `refs/settings.md:421`): a bleeding player is alive and gets no respawn, so the crystal's respawn path runs only after a real death.
+- PlayerRevive (`config/playerrevive.json`, `bleedInSingleplayer` true; `.claude/refs/settings.md:421`): a bleeding player is alive and gets no respawn, so the crystal's respawn path runs only after a real death.
 - GraveStone: nothing shipped; no max-health path (its jar names the death and clone events only).
 
 ## 8. Issues
@@ -203,7 +203,7 @@ Sources: no issue tracker, no repository, no review text (the CurseForge comment
   - Config: no ranges (4.6). A chance above 1 means the feature never runs; below 0 it always runs (inference from `dcmpg`).
 - Compatibility: no Mixin, so no hard conflict. The event overlap is listed in 7.3 (not run).
 - Conflicting: the Terramity Life Ring and Life Ring + give the same kind of permanent max health (7.1). Overlap, not a clash found in code.
-- Heavy: worldgen adds up to 3 crystal tries per chunk plus four structure features per chunk (the structure features are gated by a chunk roll and a neighbourhood test). The cost was not measured. Distant Horizons and the new structures are unverified (`refs/issues.md:205`).
+- Heavy: worldgen adds up to 3 crystal tries per chunk plus four structure features per chunk (the structure features are gated by a chunk roll and a neighbourhood test). The cost was not measured. Distant Horizons and the new structures are unverified (`.claude/refs/issues.md:205`).
 - Complicated: 23 config keys in five sections. The "Failure chance" keys are the chance that nothing is generated (the pass chance is 1 minus it). The Medium section does nothing (no recipe, no spawn).
 - Game balance (facts): 10 uses give +20 HP at default, per player, and the counter is kept through death. Whether that is too much or too little for a hardcore pack is for the researcher, not this profile.
 
@@ -221,6 +221,6 @@ Func ✓ (jar read: bytecode, JSON, NBT; not run) · Future ~ (no repository; da
 - PlayerRevive's bleeding path with the crystal (not run).
 - Whether the pack uses Minecraft's hardcore flag (the repository does not set it; only the title says hardcore).
 - Whether L2 Hostility or Improved Mobs read the player's max health (their jars were not read for it).
-- Distant Horizons with the four structures and the single crystal (`refs/issues.md:205`, unverified).
+- Distant Horizons with the four structures and the single crystal (`.claude/refs/issues.md:205`, unverified).
 - The ocean remark and the water-cell reading (inference).
 - The structure rolls and the crystal roll use an unseeded `RandomSource` (Measured from the mapped name; whether that changes placements against a fixed seed was not run).

@@ -14,7 +14,7 @@ Decide whether Cubes Without Borders belongs in the pack ohm (Minecraft 1.20.1, 
 
 ## Comparison type
 
-Product comparison between mods, plus the "no mod" baseline: vanilla fullscreen (exclusive) is available and the window size is a launcher setting (see `refs/settings.md`). The installed Chloride also has a borderless mode; this was missed when the research was done (see the correction in `comparison.md`).
+Product comparison between mods, plus the "no mod" baseline: vanilla fullscreen (exclusive) is available and the window size is a launcher setting (see `.claude/refs/settings.md`). The installed Chloride also has a borderless mode; this was missed when the research was done (see the correction in `comparison.md`).
 
 ## Criteria
 

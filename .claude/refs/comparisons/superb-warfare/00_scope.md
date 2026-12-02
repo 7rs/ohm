@@ -16,7 +16,7 @@ Fit review. The pack already has a gun system (TaCZ plus LR Tactical, both under
 | --- | --- |
 | Forge 1.20.1 build, release channel, date, downloads, side, dependencies (Modrinth API, 2026-11-24) | Measured |
 | Loader, required libraries, bundled libraries (`mods.toml` and `META-INF/jarjar` of `superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar`) | Measured by reading |
-| Mixin conflicts against 111 jars (the 91 installed mods, the 14 mods added the same day with their libraries): class, method, and for `@Redirect` and `@ModifyConstant` the same `@At` target (`refs/comparisons/content-additions/scripts/`) | Measured by reading; not run |
+| Mixin conflicts against 111 jars (the 91 installed mods, the 14 mods added the same day with their libraries): class, method, and for `@Redirect` and `@ModifyConstant` the same `@At` target (`.claude/refs/comparisons/content-additions/scripts/`) | Measured by reading; not run |
 | Item tag overlap with installed mods (`forge:` and `c:` item tags in the jars) | Measured by reading |
 | Reported problems (GitHub issue search of Mercurows/SuperbWarfare) | Claimed by third parties |
 

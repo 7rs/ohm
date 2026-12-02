@@ -6,7 +6,7 @@ Research date: 2026-12-01. Nothing was run in the game. Result is provisional: o
 
 ## Question
 
-The user asked (translated from Japanese): which is better, Traveler's Backpack or Sophisticated Backpacks, or neither? The pack (Forge 47.4.28, Minecraft 1.20.1, 176 mod metafiles) has no backpack and no storage mod today (read `refs/list.md`; Curios API 5.14.1, Mouse Tweaks, InvMove, EMI, JEI, AE2, Mekanism, Create 6.0.8, GraveStone Mod, Touhou Little Maid are installed). `refs/comparisons/index.md` has no row on backpacks, and `refs/notes.md` and `refs/issues.md` hold no backpack entry.
+The user asked (translated from Japanese): which is better, Traveler's Backpack or Sophisticated Backpacks, or neither? The pack (Forge 47.4.28, Minecraft 1.20.1, 176 mod metafiles) has no backpack and no storage mod today (read `.claude/refs/list.md`; Curios API 5.14.1, Mouse Tweaks, InvMove, EMI, JEI, AE2, Mekanism, Create 6.0.8, GraveStone Mod, Touhou Little Maid are installed). `.claude/refs/comparisons/index.md` has no row on backpacks, and `.claude/refs/notes.md` and `.claude/refs/issues.md` hold no backpack entry.
 
 ## Result
 
@@ -60,7 +60,7 @@ Which settings are off by default and needed to reach the purpose: none. Both mo
 
 ## Keys against the pack's key rule (Measured by reading: KeyMapping constructor arguments from the jars; GLFW codes B 66, C 67, Z 90, X 88, [ 91, ] 93)
 
-The rule (`refs/notes.md`, `refs/settings.md`): no function key except F5, no number key, R only for reload, and Z X C V G B Tab and left Alt only for keys limited to an item, a ride or a screen (wearing an item counts).
+The rule (`.claude/refs/notes.md`, `.claude/refs/settings.md`): no function key except F5, no number key, R only for reload, and Z X C V G B Tab and left Alt only for keys limited to an item, a ride or a screen (wearing an item counts).
 
 | Mod | Mapping | Default | Limit | Against the rule |
 | --- | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ Hooks by yyz's Backpack (135 rows, redirects of `InventoryMenu` and `CraftingMen
 Function overlaps, none a hard conflict:
 
 - Curios API 5.14.1 (installed, pinned for Iron's Spells): Traveler's Backpack adds the `back` slot to the player through its own data file; the Curios jar has no player entity data, and which installed mod, if any, gives players a `back` slot was not checked. Sophisticated Backpacks lists its backpacks in `curios:back` and needs a slot from someone else (inference). The pack unbinds the Curios key (G), so a backpack in a Curios slot is opened through its own key.
-- GraveStone Mod: it has no Curios code and hooks `LivingDropsEvent` (`refs/notes.md`). Traveler's Backpack's `backpackDeathPlace` (true) puts the backpack on the ground where the player died while GraveStone collects drops: which one gets the backpack was not read. Items in Curios slots and the grave were already `unverified` (`refs/issues.md`); a backpack in the `back` slot adds to that question.
+- GraveStone Mod: it has no Curios code and hooks `LivingDropsEvent` (`.claude/refs/notes.md`). Traveler's Backpack's `backpackDeathPlace` (true) puts the backpack on the ground where the player died while GraveStone collects drops: which one gets the backpack was not read. Items in Curios slots and the grave were already `unverified` (`.claude/refs/issues.md`); a backpack in the `back` slot adds to that question.
 - Create 6.0.8, AE2, Mekanism: Sophisticated Core has a Create mixin and exposes item, fluid and energy capabilities (inference: pipes and AE2 buses can reach placed backpacks). Core issue 524 (Tank Upgrade crashes with Mekanism) is closed 2026-11-06; the current Core (2026-11-29) is newer. Not run.
 - Touhou Little Maid: maids have their own backpack items (a different system, no shared code seen; inference).
 - Mouse Tweaks and InvMove: no overlap seen. Sophisticated Core's sort is a middle click; Mouse Tweaks uses wheel and drag.
@@ -129,4 +129,4 @@ Neither needs a setting to work. Optional, for a hardcore pack: Traveler's Backp
 
 ## Files
 
-`00_scope.md`, `products.csv`, `sources.md`, `coverage_report.md`, `data/` (candidate mixin rows, overlap table, key scan), `scripts/` (Modrinth and CurseForge queries; the mixin scanner used is `refs/comparisons/ultra-high-res-screenshot/scripts/mixin_scan.py` and `mixin_overlap.py`, run with `uv run --no-project python -I`).
+`00_scope.md`, `products.csv`, `sources.md`, `coverage_report.md`, `data/` (candidate mixin rows, overlap table, key scan), `scripts/` (Modrinth and CurseForge queries; the mixin scanner used is `.claude/refs/comparisons/ultra-high-res-screenshot/scripts/mixin_scan.py` and `mixin_overlap.py`, run with `uv run --no-project python -I`).

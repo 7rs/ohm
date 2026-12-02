@@ -66,7 +66,7 @@ Zombie base 20 HP (Claimed, vanilla).
 | Customizable Player Health | customizable-player-health | Flat base value (server) | 1,983 / 3,298 (Claimed) | `customizable_player_health-1.20.1-1.0.0.jar`, 2025-11-10 | none | MIT |
 | Scaling Health (no profile) | scaling-health | Player and mob health by config | 405,359 / 37,690,846 (Claimed) | `ScalingHealth-1.20.1-8.0.2+9.jar`, 2025-04-05 | github.com/SilentChaos512/ScalingHealth, branch 1.20 | listed only (section 8) |
 
-Checks. Marks follow `refs/comparisons/index.md` (`✓` done, `~` partly, `–` not checked). Conf counts the installed jars read: 188 folders, of which 147 hold Mixin rows (10,992 rows, `installed-mixins.tsv`).
+Checks. Marks follow `.claude/refs/comparisons/index.md` (`✓` done, `~` partly, `–` not checked). Conf counts the installed jars read: 188 folders, of which 147 hold Mixin rows (10,992 rows, `installed-mixins.tsv`).
 
 | Candidate | Func | Future | DL | Build | Conf | Gaps |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Terramity's login fix (Checked): `CuriosBugFixProcedure.onPlayerLoggedIn` runs 3
 ### 4.3 Mixin results
 
 - Candidate jars: only Healing Pretty Good has Mixin rows (10 rows, four classes: `EnderDragonMixin`, `ItemEntityMixin`, `PlayerMixin`, `ClientPacketListenerMixin`). `mixin_overlap.py` against `installed-mixins.tsv`: 12 pairs, 0 hard conflicts (plain injects). The other four candidate jars have no Mixin rows (`mixin_overlap.py` with each pair gives no pair).
-- Between candidates: 0 Mixin pairs, because only one candidate has Mixin rows (`refs/comparisons/max-health/scripts/`).
+- Between candidates: 0 Mixin pairs, because only one candidate has Mixin rows (`.claude/refs/comparisons/max-health/scripts/`).
 - Modifier UUIDs (Checked): Healing Pretty Good's two fixed UUIDs (`c1732758-a5cb-4825-bc2c-53e95a3d290b`, `ffd34a3d-591f-445b-968f-057152634a3d`) are not in any top-level class of the 188 installed jars (`scripts/uuid_scan.py`). Nested jars were not searched. Vanilla throws if the same modifier UUID is added twice to one attribute (inference: not read).
 - Pack-wide, not caused by a candidate (Checked): BadOptimizations 2.4.1 overwrites `LivingEntity.getHealth()` (SRG `m_21223_`, mapped with `resolve_srg.py` and the Forge `joined.tsrg`) and `Player.getAbsorptionAmount()` (`m_6103_`). Both return a cached field (`bo$health`) refreshed from the entity data. Vanilla heal reads `getHealth` (inference: not read). Every heal in the pack shares this. The other 11 overwrites are on unrelated methods. No candidate hooks any of them.
 
@@ -161,7 +161,7 @@ Max health (HP) after respawn unless said otherwise. "Revive" is PlayerRevive's 
 
 ## 7. Settings needed if one is picked
 
-Placement: each mod writes its own config at first launch, before Default Options runs. A shipped value therefore goes in `config/` and not in `extra/config/` (CLAUDE.md, the timing rule). None of the candidates is client-only, and none registers a key, so the key rule in `refs/notes.md` is not touched (each profile, Measured by reading).
+Placement: each mod writes its own config at first launch, before Default Options runs. A shipped value therefore goes in `config/` and not in `extra/config/` (CLAUDE.md, the timing rule). None of the candidates is client-only, and none registers a key, so the key rule in `.claude/refs/notes.md` is not touched (each profile, Measured by reading).
 
 | Candidate | File and placement | Keys (default unless said) | Side | First-launch checks |
 | --- | --- | --- | --- | --- |

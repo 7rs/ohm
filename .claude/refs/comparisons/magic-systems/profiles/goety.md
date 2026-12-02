@@ -4,7 +4,7 @@ Topic: magic-systems. Candidate: Goety - The Dark Arts, Modrinth slug `goety`. F
 
 **Stopper: none found, but the load is not verified.** The jar's `META-INF/mods.toml` keeps two Gradle placeholders literal in its dependency ranges (`${forge_version_range}`, `${minecraft_version_range}`). The same placeholders are in the 2.5.60.6 build and in the installed Doggy Talents Next, so this is the author's long-standing pattern, not a 2.5.61 regression. Whether Forge 47.4.28 accepts them was not run (see section 10).
 
-Evidence (outside the repository): `<work dir>/goety/` holds the jar (`dl/goety-2.5.61.1.jar`), the source clone (`src-goety/`), the Mixin scan (`mixins-goety.tsv`, `overlap.md`), the key scan (`installed-keys.tsv`, `installed-goety-mention.tsv`) and the API answers. The key scan script is copied to `refs/comparisons/magic-systems/scripts/keyscan.py`.
+Evidence (outside the repository): `<work dir>/goety/` holds the jar (`dl/goety-2.5.61.1.jar`), the source clone (`src-goety/`), the Mixin scan (`mixins-goety.tsv`, `overlap.md`), the key scan (`installed-keys.tsv`, `installed-goety-mention.tsv`) and the API answers. The key scan script is copied to `.claude/refs/comparisons/magic-systems/scripts/keyscan.py`.
 
 ## 1. Identity
 
@@ -47,7 +47,7 @@ Evidence (outside the repository): `<work dir>/goety/` holds the jar (`dl/goety-
   - #173 "Performance issue for mob processing of Goety" (label 1.21.1, 2026-08-29).
   - #168 "Brews in brew bags become infinite" (label 1.21.1, 2026-08-20).
   - #184 "Telekinesis Blacklist not working" (1.21.1, 2026-09-23).
-  - #200 crash with A Reliquified Artifacts' power glove on a wildfire (1.21.1, 2026-11-20); #201 soul_taking tag items give no souls on strike (1.21.1, 2026-11-22); #202 crash on startup with Mob AI Tweaks (1.21.1, 2026-11-25; Mob AI Tweaks is Fabric-only and not installed, per `refs/notes.md`).
+  - #200 crash with A Reliquified Artifacts' power glove on a wildfire (1.21.1, 2026-11-20); #201 soul_taking tag items give no souls on strike (1.21.1, 2026-11-22); #202 crash on startup with Mob AI Tweaks (1.21.1, 2026-11-25; Mob AI Tweaks is Fabric-only and not installed, per `.claude/refs/notes.md`).
   - #192 "Neoforge not loading" (1.21.1, 2 comments, 2026-10-17); #191 "Cant mount Cerberus" (1.21.1, 2 comments, 2026-10-17); #176 "Weird Blighted Shack behavior" (NeoForge 1.21.1, 2026-09-03).
   - Enhancements: #188 upgradable evoker servants (2026-10-11); #178 mini boss bars mob config (2026-09-06); #151 Soul Energy meter GUI scaling (2026-06-21); #73 Immersive Melodies compatibility (2025-04-04, 1 comment); #30 Night Beacon beam visible from any distance (2023-11-23, 1 comment).
   - Reading: most open issues carry the 1.21.1 label, and none carries a 1.20.1 label. The repository also serves the 1.21.1 line (inference from the labels and the Modrinth `game_versions`, which list 1.16.5, 1.19.2, 1.20.1 and 1.21.1).
@@ -84,7 +84,7 @@ Category: equipment, magic, mobs (Modrinth).
 
 ## 5. Defaults
 
-- Magic is not behind a switch that was checked; its features are on by default (defaults read from `MainConfig`, `MobsConfig` and `SpellConfig`, Measured by reading). The pack ships no Goety config: `config/`, `defaultconfigs/` and `refs/settings.md` hold no Goety file or entry (Measured by grep). The defaults apply.
+- Magic is not behind a switch that was checked; its features are on by default (defaults read from `MainConfig`, `MobsConfig` and `SpellConfig`, Measured by reading). The pack ships no Goety config: `config/`, `defaultconfigs/` and `.claude/refs/settings.md` hold no Goety file or entry (Measured by grep). The defaults apply.
 - Totem of Souls: `totemUndying` true. A lethal hit on a player is cancelled when a Totem of Souls with a full soul count (`MAX_SOULS`, which is `maxSouls`, 10,000) sits in a curio, hotbar or off-hand slot. The player goes to 1 HP with regeneration 900 ticks, absorption 100 ticks, fire resistance 800 ticks, the souls reset to 0 (`ITotem.UndyingEffect`, `SoulEnergyEvents` around lines 400 to 420; Measured by reading). For mobs, a Totem in hand revives them (`SoulEnergyEvents` line 316 onward; not read in full).
 - Arca: `arcaUndying` true and `arcaLichUndying` true. With an Arca block set and Soul Energy active, a lethal hit is cancelled and `maxSouls` (10,000) is removed from the player's Soul Energy. The branch for a non-Lich player was not traced in full (`SoulEnergyEvents` lines 345 to 372; Measured by reading, partly).
 - Illagers can steal Totems of Souls and Totems of Undying: `IllagerSteal` true (`MobsConfig` line 973).
@@ -93,7 +93,7 @@ Category: equipment, magic, mobs (Modrinth).
 - Servants harming their owner's allies: `servantsHarmEffectApply` false. `goodwillFullAlly` false.
 - Lich: `lichEnable` true, `lichNightVision` true, `lichMagicResist` false, `lichPowerfulHostile` true.
 
-Default key bindings (Measured: read from the jar's `init/ModKeybindings` bytecode with `javap -c`; the parser output matches the source; 15 mappings, 14 keys). The rule is `refs/notes.md:11`: no function key except F5; no number key; R only for the TaCZ and Superb Warfare reload and for keys that cannot coincide with a reload; Z, X, C, V, G, B, Tab and left Alt only for keys limited to an item, a ride or a screen.
+Default key bindings (Measured: read from the jar's `init/ModKeybindings` bytecode with `javap -c`; the parser output matches the source; 15 mappings, 14 keys). The rule is `.claude/refs/notes.md:11`: no function key except F5; no number key; R only for the TaCZ and Superb Warfare reload and for keys that cannot coincide with a reload; Z, X, C, V, G, B, Tab and left Alt only for keys limited to an item, a ride or a screen.
 
 | Mapping (name) | Key | Handler (server or client, source) | Limit | Rule |
 |---|---|---|---|---|
@@ -121,11 +121,11 @@ Default key bindings (Measured: read from the jar's `init/ModKeybindings` byteco
 
 - Side: `both`. Modrinth lists `client_side` and `server_side` as `required`. The jar has no `clientSideOnly`, it has 12 client Mixins and client render code, and its server code is shared (Measured).
 - Required mods (Modrinth dependency list, checked against `mods.toml`):
-  - Curios API (`curios`): mandatory in `mods.toml` with `[1.20-5.3.4,)`; Modrinth lists it required. Installed: `curios-forge-5.14.1+1.20.1` (exactly 5.14.1, the pack's pin in `refs/notes.md:123`). In range. Goety needs nothing newer, and the 5.14.1 pin stays.
+  - Curios API (`curios`): mandatory in `mods.toml` with `[1.20-5.3.4,)`; Modrinth lists it required. Installed: `curios-forge-5.14.1+1.20.1` (exactly 5.14.1, the pack's pin in `.claude/refs/notes.md:123`). In range. Goety needs nothing newer, and the 5.14.1 pin stays.
   - Patchouli: Modrinth lists it required. Not declared in `mods.toml`; every use is guarded by `PatchouliLoaded`, and the Black Book needs it. Installed: `Patchouli-1.20.1-85-FORGE`. No range to check.
   - Forge `[47,)` (placeholder; gradle value `[47,)`): installed Forge 47.4.28, in range.
   - Minecraft `[1.20,1.21)` (placeholder; gradle value): installed 1.20.1, in range.
-- GeckoLib: not a dependency (no declaration, no reference). The GeckoLib pin at 4.8.4 (`refs/notes.md:134`) does not constrain Goety.
+- GeckoLib: not a dependency (no declaration, no reference). The GeckoLib pin at 4.8.4 (`.claude/refs/notes.md:134`) does not constrain Goety.
 - SmartBrainLib, Lodestone, Malum, Lionfish and Citadel: no reference (Measured by grep).
 - Recommended, not required: JEI ("Highly recommend using JEI", Claimed). Installed JEI 15.56.0.205 (pinned); Goety guards its JEI integration (`JeiLoaded`).
 - No jar-in-jar, so no bundled libraries.
@@ -136,9 +136,9 @@ Same function, and options the installed mods already ship:
 - Iron's Spells 'n Spellbooks 3.16.4 (installed): spells and summons. Summon kinds that match Goety's: Vex (Iron's `SummonVexSpell` makes `SummonedVex`; Goety has a vex cap of 8) and undead (Iron's `RaiseDeadSpell` makes a `SummonedSkeleton` 30% of the time and otherwise a `SummonedZombie`; Goety has zombie and skeleton servants). Iron's also has polar bear, horse, swords and ender chest summons (no Goety counterpart by name). Goety's code checks Iron's loaded state in 9 places (robes and garbs, `LichEvents`), so the two were built to coexist (inference from the guards). Iron's keys (`KeyMappings.java`): spell wheel R, spellbook cast V, spell bar modifier left Alt; the pack unbinds all three (`keybindings.txt`).
 - Botania 456: mana, no overlapping magic kind read. Touhou Little Maid Spell: no overlap read.
 - Boss mods: L_Ender's Cataclysm 3.31 (installed) and Mowzie's Mobs 1.8.2 (installed). Entity names from their lang files: Cataclysm has Ender Guardian, Coralssus, Ceraunus, Aptrgangr and others; Mowzie's has Frostmaw, Ferrous Wroughtnaut, Umvuthi, Umvuthana and others. No name is shared with Goety's bosses (Apostle, Vizier, Ender Keeper, Skull Lord, Heresiarch, Crone, Wildfire). Whether a boss from one mod spawns or fights beside another was not checked.
-- Difficulty mods (`refs/notes.md` lines 158 to 184): L2 Hostility 2.5.19, L2 Library, L2 Complements, Improved Mobs, Clanging Howl, Zombie Awareness (enhanced mobs), Simple Enemy (installed). Whether L2 Hostility's levels and traits apply to Goety's mobs was not read. Inference: Goety's mobs are Monster entities, so the scaling mods probably apply to them.
+- Difficulty mods (`.claude/refs/notes.md` lines 158 to 184): L2 Hostility 2.5.19, L2 Library, L2 Complements, Improved Mobs, Clanging Howl, Zombie Awareness (enhanced mobs), Simple Enemy (installed). Whether L2 Hostility's levels and traits apply to Goety's mobs was not read. Inference: Goety's mobs are Monster entities, so the scaling mods probably apply to them.
 - Death handling installed: PlayerRevive 2.0.31 (revives a bleeding player) and GraveStone Mod 1.0.35 (grave on death). Goety's Totem of Souls and Arca cancel a lethal hit, so no death event follows for that hit. The interplay with PlayerRevive and GraveStone was not tested (inference).
-- Sophisticated Backpacks (installed): keys B (open) and C (inventory interaction) according to `refs/notes.md` (read 2026-12-01). The key scan could not resolve its mappings (below).
+- Sophisticated Backpacks (installed): keys B (open) and C (inventory interaction) according to `.claude/refs/notes.md` (read 2026-12-01). The key scan could not resolve its mappings (below).
 - Curios 5.14.1 (installed): Goety's Totems of Souls, Witch Robes and Brew bags sit in curio slots (`CuriosFinder`).
 
 Mixins (Measured by `mixin_scan.py` and `mixin_overlap.py`, against `<work dir>/installed-mixins.tsv`):
@@ -158,9 +158,9 @@ Mixins (Measured by `mixin_scan.py` and `mixin_overlap.py`, against `<work dir>/
 
 Keys (Measured by `keyscan.py` over the 188 installed jars: 54 jars with `KeyMapping`, 179 mappings, 52 with a computed key code that the scan could not read, 6 mouse; then cross-checked with `config/defaultoptions/keybindings.txt`, which unbinds 45 names):
 - X: still bound to Ice and Fire CE `dragon_down` and L_Ender's Cataclysm `cataclysm.ability`. The pack unbinds one more X mapping (Touhou Little Maid `stt_chat`).
-- C: still bound to L_Ender's Cataclysm `helmet_ability` and Touhou Little Maid `dismount`. ParCool's crawl moved to Tab in the pack, so it is not on C. Sophisticated Backpacks' C (from `refs/notes.md`) is not counted.
+- C: still bound to L_Ender's Cataclysm `helmet_ability` and Touhou Little Maid `dismount`. ParCool's crawl moved to Tab in the pack, so it is not on C. Sophisticated Backpacks' C (from `.claude/refs/notes.md`) is not counted.
 - V: still bound to L_Ender's Cataclysm `boots_ability`, Aether `invisibility_toggle`, Deeper and Darker `transmit`, Maid Useful Tasks `switch_vehicle_control`, and TaCZ `melee` and `zoom`.
-- B: still bound to Deeper and Darker `boost`. Sophisticated Backpacks' B (from `refs/notes.md`) is not counted.
+- B: still bound to Deeper and Darker `boost`. Sophisticated Backpacks' B (from `.claude/refs/notes.md`) is not counted.
 - G: still bound to GuideME `guide`, Ice and Fire `dragon_strike`, SimplyTooltips `cycle_tab`, TaCZ-SEWV `open_tdt` and TaCZ `fire_select`. Curios `open` is unbound by the pack.
 - H: still bound to SimplyTooltips `capture_gif` and TaCZ `inspect`.
 - R: still bound to Ice and Fire `dragon_fireAttack`, Punchy `tuning.reset`, Small Ships `ship_sail`, and TaCZ `reload` and `unload`. Mine Menu, Oculus reload and three ParCool keys are unbound by the pack.
@@ -194,7 +194,7 @@ Func ✓ (jar and source at `27aa9136`) · Future ~ (changelog and the public is
 - Mixin bodies: only those listed above were read. The bodies of L_Ender's Cataclysm, Wither Reincarnated, Harium, Iron's Spells, AE2, L2 Complements and Doggy Talents Next were not read.
 - Runtime cost: the 360 `getEntitiesOfClass` and `getEntities` call sites were not measured for frequency. Large scans (256-block boxes in `Apostle` and `RaiderServant.getRaidVillagers`, 100-block in `SkullLord.stopAttackersFromAttacking`) were located but not timed or checked for every-tick use. The Enchanter's cost was not measured.
 - L2 Hostility's effect on Goety's mobs was not read. PlayerRevive, GraveStone and the Totem save were not tested together.
-- Oculus, Embeddium and Distant Horizons: the custom core shaders and the lightning overlay were not tested. The Distant Horizons worldgen note in `refs/issues.md:205` is not re-checked against Goety's 16 structure sets.
+- Oculus, Embeddium and Distant Horizons: the custom core shaders and the lightning overlay were not tested. The Distant Horizons worldgen note in `.claude/refs/issues.md:205` is not re-checked against Goety's 16 structure sets.
 - Structure Layout Optimizer and issue #186: not tested.
 - Config defaults are read from source; a running instance's values were not read.
 - Modrinth reviews and CurseForge comments were not read.

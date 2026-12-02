@@ -1,6 +1,6 @@
 # GUI resource packs: Unique Dark Refined, JavaUI and alternatives
 
-Decision 2026-12-01 (user): none of the packs is added. See `refs/comparisons/index.md`.
+Decision 2026-12-01 (user): none of the packs is added. See `.claude/refs/comparisons/index.md`.
 
 Research date: 2026-12-01. Nothing was run in the game. The user has not approved anything. The result is provisional and not exhaustive (see `coverage_report.md`).
 
@@ -90,15 +90,15 @@ Config screens (Cloth Config, YACL, Fzzy Config, MidnightLib) get dark vanilla b
 
 Resource packs have no Mixin, so there is no class-level scan. Findings:
 
-- `refs/notes.md` and `refs/issues.md` hold no rule against a GUI pack. No installed mod or pack ships a path that UDR also ships, except the Japanese lang file above.
+- `.claude/refs/notes.md` and `.claude/refs/issues.md` hold no rule against a GUI pack. No installed mod or pack ships a path that UDR also ships, except the Japanese lang file above.
 - Smooth Gui (screen slide-in, 220 ms) and Immersive UI (hotbar selector, cursor item): both draw on top of whatever `widgets.png` says; Immersive UI uses its own `spark.png` and vanilla particles. The pack ships `widgets.png` with a dark hotbar and selector, consistent with both (inference, not seen). Smooth Gui reads `container/generic_54.png` (string), so its slide shows the dark chest background.
 - Simply Tooltips draws tooltips from JSON themes, not from vanilla GUI PNGs, so neither pack changes it.
 - EMI and JEI: UDR leaves both light; UD themes JEI almost fully and EMI's background, buttons and widgets. Both mods also show vanilla container art in recipe views (EMI uses vanilla `brewing_stand.png` and `grindstone.png`), so a dark icon on a light recipe panel appears with UDR.
 - Better Advancements ships its own `widgets.png`, `tabs.png` and `window.png`, so the vanilla advancement textures UDR replaces do not apply to its screen: it stays light.
 - Sophisticated Backpacks (added 2026-12-01, the user's choice): light with UDR. Two small add-ons dark it (Dark GUI for Sophisticated Backpacks 1.1, 2024-08, pack_format 4; True Dark UI Sophisticated Backpacks 1.20-26.x, 2026-09-28, pack_format 15, 8 files; both replace 6 of 7 Sophisticated Core textures; not run). UD covers all 7.
 - Oculus shader packs: see the core shader paragraph. The pack ships four shader packs and none is selected at first launch. Distant Horizons draws no text.
-- Quick Pack hooks `SpriteLoader` and `FilePackResources` (`refs/issues.md`); a bigger zip does not change that. Not run.
-- Japanese: jtrans hooks text drawing (`refs/issues.md`); whether it changes the blank keys was not checked.
+- Quick Pack hooks `SpriteLoader` and `FilePackResources` (`.claude/refs/issues.md`); a bigger zip does not change that. Not run.
+- Japanese: jtrans hooks text drawing (`.claude/refs/issues.md`); whether it changes the blank keys was not checked.
 - Fluid & Foolish, Visual Titles, entity packs: no shared path.
 - Mod GUIs with a config for colour: not found in the installed set by reading (Jade has theme settings; not read).
 
@@ -114,7 +114,7 @@ Resource packs have no Mixin, so there is no class-level scan. Findings:
 ## Q6. Cost
 
 - UDR: 5.77 MB, 1132 entries (225 live: 200 `minecraft`, 22 Create, 3 ETF; 904 inert). UD: 8.15 MB, 1136 entries. The 11 existing resource packs hold 7,600 asset entries (Melody's Villagers 4,196, Japanese Language Pack 2,315), so either pack adds about 15 %.
-- GUI textures are not stitched into an atlas; they are read when a screen opens. Quick Pack's gain depends on file counts in zip packs (`refs/notes.md`); the added count is small. Reload time was not measured (inference).
+- GUI textures are not stitched into an atlas; they are read when a screen opens. Quick Pack's gain depends on file counts in zip packs (`.claude/refs/notes.md`); the added count is small. Reload time was not measured (inference).
 - Two core shaders recompile at every reload; negligible (inference).
 
 ## Settings and first launch (if the user adds a pack)
@@ -123,7 +123,7 @@ Resource packs have no Mixin, so there is no class-level scan. Findings:
 - `config/defaultoptions/extra/options.txt`, key `resourcePacks`: add one id. Suggested place: after `file/Visual Titles 1.3.zip` and before `file/AzukiV57.zip`, so the Japanese pack keeps the top slot its author asks for and no shared path changes hands. Example (UDR): `...,"file/Visual Titles 1.3.zip","file/UD Refined - Lite - 1.20.1.zip","file/AzukiV57.zip"]`; for Unique Dark `file/Unique Dark - Lite - 1.20.1.zip`.
 - `incompatibleResourcePacks`: no change for UDR or UD (pack_format 15). Entries would be needed for JavaUI (9) and for any alternative listed in Q3.
 - Existing instances keep their own `options.txt`; players enable the pack by hand. After adding, check the first-launch log of a new instance for a `Populated options.txt` line and the pack list in-game.
-- Records on adding: `refs/list.md` and `docs/modlist.md` (Resource Pack), `refs/settings.md` (the `resourcePacks` row), `refs/notes.md` (the lang blanks and core shader), `refs/issues.md`.
+- Records on adding: `.claude/refs/list.md` and `docs/modlist.md` (Resource Pack), `.claude/refs/settings.md` (the `resourcePacks` row), `.claude/refs/notes.md` (the lang blanks and core shader), `.claude/refs/issues.md`.
 
 ## Open questions for the user
 

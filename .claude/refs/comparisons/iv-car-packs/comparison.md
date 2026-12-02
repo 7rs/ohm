@@ -36,7 +36,7 @@ Measured values come from the downloaded jars (`measurements.csv`). Region split
 - GT CRAFT and KMW use OCP's crafting materials (plating, screws, plastic, headlights, circuits) and OCP's sounds: 55 of 56 and 11 of 11 external references resolve in OCP V29. Modrinth lists OCP as a required dependency of GT CRAFT, and the community list says KMW requires OCP. Without OCP their recipes cannot be crafted. OCP is 67.7 MB and brings 17 vehicles of its own (8 planes and helicopters, a tank, trucks and cars) plus the bombs, rockets and turrets named on the community list.
 - KMW also references two sounds (gear shifts, 28 uses) of a pack `potatpacc` that is not installed.
 - Craftspeed is self-contained. Its only OCP reference is one horn sound. IV core itself references one OCP sound.
-- None of the pack jars holds code beyond one `ForgePackLoader` stub per pack id, so Mixin conflicts with the installed mods cannot occur. Conflicts with the pack come only from IV itself (see `refs/issues.md`).
+- None of the pack jars holds code beyond one `ForgePackLoader` stub per pack id, so Mixin conflicts with the installed mods cannot occur. Conflicts with the pack come only from IV itself (see `.claude/refs/issues.md`).
 
 ## Excluded or not a fit
 
@@ -51,7 +51,7 @@ Measured values come from the downloaded jars (`measurements.csv`). Region split
 
 ## Risks and unknowns
 
-- Nothing was run. Whether each pack loads without errors on IV 24.0.0 with this pack's Embeddium, Oculus and Distant Horizons is untested. Shader fragility of IV is already recorded in `refs/issues.md`.
+- Nothing was run. Whether each pack loads without errors on IV 24.0.0 with this pack's Embeddium, Oculus and Distant Horizons is untested. Shader fragility of IV is already recorded in `.claude/refs/issues.md`.
 - KMW predates IV 22.18, 23.0.0 and 24.0.0. IV 23.0.0 changed part ordering and slot choice ("part order in internal lists align with JSON", "placed parts from choosing first slot defined over closest slot"). Whether that changes KMW's behaviour is unverified; GT CRAFT 2.1 and Craftspeed 1.7.5 were released after IV 24.0.0.
 - A search snippet (third party, not on the pages read) said a GT CRAFT 2.0.x note warned that its suspension setter did not work on IV 23.0.0. GT CRAFT 2.1 replaced the suspension system.
 - Craftspeed's jar README calls it an in-development version with possible missing icons, glitches and unwanted behaviour. 13 of its 97 vehicles have no recipe list (for example the AE86, 997 and AMG GT), so they cannot be built in survival through the bench.

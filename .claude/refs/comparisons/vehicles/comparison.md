@@ -2,7 +2,7 @@
 
 Status: provisional. Research date: 2026-11-24. Nothing was run in the game.
 
-Decision (2026-11-24, user): add Immersive Vehicles, Immersive Aircraft, Create: Steam 'n' Rails, Man of Many Planes and Small Ships; hold Valkyrien Skies. The Immersive Vehicles content pack is chosen later. The five were added as Modrinth releases (`packwiz modrinth add`); see `refs/notes.md`, "Added 2026-11-24: vehicles". Scope and limits: `00_scope.md`. Third-party reports: `gh_issues.md` (raw: `gh_raw_search.txt`, `gh_raw_issues.txt`). Facts per project: `products.csv`.
+Decision (2026-11-24, user): add Immersive Vehicles, Immersive Aircraft, Create: Steam 'n' Rails, Man of Many Planes and Small Ships; hold Valkyrien Skies. The Immersive Vehicles content pack is chosen later. The five were added as Modrinth releases (`packwiz modrinth add`); see `.claude/refs/notes.md`, "Added 2026-11-24: vehicles". Scope and limits: `00_scope.md`. Third-party reports: `gh_issues.md` (raw: `gh_raw_search.txt`, `gh_raw_issues.txt`). Facts per project: `products.csv`.
 
 ## Result
 
@@ -74,5 +74,5 @@ The user only asked whether they can be added. Findings: all six load on Forge 4
 ## Risks that apply to all of them
 
 - Everything is `side = "both"` (the Modrinth side data says client and server required for all six). The `.mrpack` grows by about 54 MB for all six (Steam 'n' Rails 16.3, Valkyrien Skies 26.5, Immersive Vehicles 6, Small Ships 2.8, Immersive Aircraft 2.3, Man of Many Planes 0.3), less without Valkyrien Skies.
-- The pack's Create stack (6.0.8, Colorwheel, Create Better FPS, Flerovium, Oculus, Embeddium, Distant Horizons) has never been run (`refs/issues.md`). Adding more Flywheel-related mods makes a crash harder to trace. Add in groups and launch after each: first Steam 'n' Rails, then the air and sea mods.
+- The pack's Create stack (6.0.8, Colorwheel, Create Better FPS, Flerovium, Oculus, Embeddium, Distant Horizons) has never been run (`.claude/refs/issues.md`). Adding more Flywheel-related mods makes a crash harder to trace. Add in groups and launch after each: first Steam 'n' Rails, then the air and sea mods.
 - Entity-heavy mods (aircraft, ships, cars) and the pack's entity tick throttling (Immersive Optimization) and culling (Entity Culling) have not been tried together.

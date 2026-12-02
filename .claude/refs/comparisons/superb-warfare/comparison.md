@@ -28,7 +28,7 @@ It can be added: no blocker was found. Whether it fits is the user's call, becau
 ## Overlap with the pack
 
 - TaCZ plus LR Tactical already cover guns. A second system means two sets of aiming, recoil, reload keys and HUD, and two ammo families. Vehicles, aircraft, artillery and missiles have no installed equivalent.
-- Materials: Superb Warfare adds lead (galena), silver, tungsten, steel, plates and powders. With it, item tags from 2 or more mods rise from 2 to 12: `ingots/lead`, `ores/lead`, `raw_materials/lead`, `storage_blocks/lead`, `storage_blocks/raw_lead`, `ingots/steel`, `storage_blocks/steel` (all with Mekanism), `dusts/iron` and `dusts/coal` (Mekanism), `plates/copper` (Create), and the two dust tags already seen. Almost Unified (not installed) would then have a job: see `refs/notes.md`.
+- Materials: Superb Warfare adds lead (galena), silver, tungsten, steel, plates and powders. With it, item tags from 2 or more mods rise from 2 to 12: `ingots/lead`, `ores/lead`, `raw_materials/lead`, `storage_blocks/lead`, `storage_blocks/raw_lead`, `ingots/steel`, `storage_blocks/steel` (all with Mekanism), `dusts/iron` and `dusts/coal` (Mekanism), `plates/copper` (Create), and the two dust tags already seen. Almost Unified (not installed) would then have a job: see `.claude/refs/notes.md`.
 - Create: Superb Warfare bundles Flywheel 1.0.5 and Ponder 1.0.91, the same versions as Create's own. Forge should load one copy of each; not run.
 
 ## Reported problems (GitHub, Mercurows/SuperbWarfare)
@@ -46,7 +46,7 @@ No report was found for Punchy!, Colorwheel, Shoulder Surfing Reloaded, Fleroviu
 
 ## Risks and open questions
 
-- Punchy! draws held items itself, so Superb Warfare guns would hit the same double-render and animation fight as TaCZ items (see `refs/issues.md`, Punchy!). Not tested.
+- Punchy! draws held items itself, so Superb Warfare guns would hit the same double-render and animation fight as TaCZ items (see `.claude/refs/issues.md`, Punchy!). Not tested.
 - Superb Warfare's own server performance work exists (pull request 156, closed 2026-07-28), but how its projectiles and vehicles interact with Immersive Optimization and Entity Culling is unknown.
 - Explosion block destruction in a world with Create contraptions and Mekanism machines is a gameplay decision. The setting lives in the world's `serverconfig`, which the pack's `config/` does not ship; a default would need a `defaultconfigs/` folder, which the pack does not have.
 - The `.mrpack` grows by about 42 MB (jtrans already adds 52.7 MB).

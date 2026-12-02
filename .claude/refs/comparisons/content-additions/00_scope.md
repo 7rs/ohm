@@ -44,7 +44,7 @@ No weights or scores. The result is a fact table plus a conditional recommendati
 
 ## What was not done
 
-- Nothing was run in the game, so every result below is a static reading. `refs/issues.md` records that no FPS or TPS has been measured for the pack.
+- Nothing was run in the game, so every result below is a static reading. `.claude/refs/issues.md` records that no FPS or TPS has been measured for the pack.
 - The six CurseForge installed jars were scanned (their CDN links worked); nested Jar-in-Jar jars were scanned two levels deep.
 - Mixin scanning finds conflicts on the same method and the same hooked call. It does not find behavior conflicts (two mods changing the same mob), registry clashes, or world-generation overlaps.
 - Config keys were not read except where noted. Default values of the candidates are unverified.

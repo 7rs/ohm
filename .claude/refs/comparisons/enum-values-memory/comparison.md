@@ -1,6 +1,6 @@
 # Redirected against Harium's `enum_values` mixins (Forge 1.20.1)
 
-Status: provisional. Research date: 2026-11-23. Nothing was run in the game; every behavior below comes from reading the jars and the platform pages. This re-checks the 2026-11-22 note "Redirected overlaps Harium's `enum_values` mixins" (`refs/notes.md`).
+Status: provisional. Research date: 2026-11-23. Nothing was run in the game; every behavior below comes from reading the jars and the platform pages. This re-checks the 2026-11-22 note "Redirected overlaps Harium's `enum_values` mixins" (`.claude/refs/notes.md`).
 
 Decision: pending (user). The earlier decision, not to add, stands on this evidence.
 
@@ -35,7 +35,7 @@ Redirected covers far more sites than Harium (more than 100 per its description)
 ## Observations for this pack
 
 - No config-only fix was verified. A possible path is switching off Harium's `enum_values` group in its config; whether Harium exposes it was not checked.
-- `refs/issues.md` already records that Harium's redstone mixin stays at default beside Alternate Current.
+- `.claude/refs/issues.md` already records that Harium's redstone mixin stays at default beside Alternate Current.
 
 ## Excluded
 

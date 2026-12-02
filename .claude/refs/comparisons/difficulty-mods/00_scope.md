@@ -15,9 +15,9 @@ The user wants to add a mod that raises the difficulty. On the first question th
 
 ## What the pack already has (so it is not asked for again)
 
-Added on 2026-11-24 (`refs/notes.md`, "enemy difficulty"): Simple Enemy and Combined Arms (armed Russian and American units), Enhanced Celestials 2 (blood moons), Clanging Howl (time-scaled techno-flesh), Zombie Awareness with hordes, Guard Villagers. Also installed: True Ending, End Remastered, Deeper and Darker, The Twilight Forest, The Aether, Iron's Spells 'n Spellbooks, Zombie Awareness with TACZ-Sound Attracts Zombies. On hold since 2026-11-24: Champions Unofficial, In Control!. Rejected: TaCZ NPCs (one gun-enemy system only), Wither Storm, Enhanced Celestials 1.
+Added on 2026-11-24 (`.claude/refs/notes.md`, "enemy difficulty"): Simple Enemy and Combined Arms (armed Russian and American units), Enhanced Celestials 2 (blood moons), Clanging Howl (time-scaled techno-flesh), Zombie Awareness with hordes, Guard Villagers. Also installed: True Ending, End Remastered, Deeper and Darker, The Twilight Forest, The Aether, Iron's Spells 'n Spellbooks, Zombie Awareness with TACZ-Sound Attracts Zombies. On hold since 2026-11-24: Champions Unofficial, In Control!. Rejected: TaCZ NPCs (one gun-enemy system only), Wither Storm, Enhanced Celestials 1.
 
-The pack's power sources that the difficulty has to answer: TaCZ guns and attachments, Touhou Little Maid maids with guns, Superb Warfare and Immersive Vehicles vehicles, Iron's Spells, Create, Mekanism, AE2. The user does not want gun damage lowered (`refs/comparisons/mob-difficulty/00_scope.md`).
+The pack's power sources that the difficulty has to answer: TaCZ guns and attachments, Touhou Little Maid maids with guns, Superb Warfare and Immersive Vehicles vehicles, Iron's Spells, Create, Mekanism, AE2. The user does not want gun damage lowered (`.claude/refs/comparisons/mob-difficulty/00_scope.md`).
 
 ## Comparison type
 
@@ -64,7 +64,7 @@ CurseForge was checked only through web search (Infernal Mobs, Eldritch Mobs). C
 
 ## What was not done
 
-- Nothing was run in the game or on a server. No TPS or FPS was measured (see `refs/issues.md`, General).
+- Nothing was run in the game or on a server. No TPS or FPS was measured (see `.claude/refs/issues.md`, General).
 - CurseForge descriptions and comments were not read.
 - Mixin scanning finds conflicts on the same method and hooked call. It does not find behavior conflicts (two mods changing the same mob, damage or spawn rule).
 - Config defaults were read only where noted.

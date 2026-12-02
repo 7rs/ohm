@@ -2,7 +2,7 @@
 
 Status: provisional. Research date 2026-12-01. Nothing was run in the game; facts come from reading the zip, the other installed packs, the installed mod jars, the Minecraft 1.20.1 client jar and the platform pages.
 
-Decision 2026-12-01 (user): not added. See `refs/comparisons/index.md`.
+Decision 2026-12-01 (user): not added. See `.claude/refs/comparisons/index.md`.
 
 ## Headline
 
@@ -115,7 +115,7 @@ Reading: on function (coverage plus sounds) MMG leads; on maintenance and compat
 2. `config/defaultoptions/extra/options.txt`, key `resourcePacks`: insert `"file/MyMonsterGirls.zip"` right after `"file/Piglin-Chan.zip"`. Resulting tail: `...,"file/Iron Girl v2.0.zip","file/Piglin-Chan.zip","file/MyMonsterGirls.zip","file/Melodys Cute Traders 1.0.0_pre-26.1.zip",...`.
 3. `incompatibleResourcePacks`: no change (`pack_format` 15).
 4. No settings file, no config, no dependency. Existing instances keep their own `options.txt`: enable and reorder by hand.
-5. Records afterwards: `refs/list.md`, `docs/modlist.md`, `refs/notes.md` (pack order rule: MMG above Piglin-Chan and Fresh Animations), `refs/settings.md` (the `resourcePacks` key), `refs/issues.md` (the unverified risks), `refs/comparisons/index.md`.
+5. Records afterwards: `.claude/refs/list.md`, `docs/modlist.md`, `.claude/refs/notes.md` (pack order rule: MMG above Piglin-Chan and Fresh Animations), `.claude/refs/settings.md` (the `resourcePacks` key), `.claude/refs/issues.md` (the unverified risks), `.claude/refs/comparisons/index.md`.
 
 ## 9. Open questions for the user
 

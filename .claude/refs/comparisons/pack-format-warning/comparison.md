@@ -12,7 +12,7 @@ Why it matters here: Minecraft 1.20.1 reads only `pack_format` (the `PackMetadat
 
 Criteria: download count, release date, repository activity (Measured); mixin targets read from the jars (Measured by reading). No weights; no score.
 
-Baseline without a mod: list the packs in `incompatibleResourcePacks` of `options.txt`. This is what the pack ships now (see `refs/settings.md`). The game keeps them enabled, but the red label and the confirm dialog stay in the pack screen. `Options.loadSelectedResourcePacks` removes an incompatible pack from the list at load unless it is listed there (strings in the client jar: "Removed resource pack {} from options because it is no longer compatible").
+Baseline without a mod: list the packs in `incompatibleResourcePacks` of `options.txt`. This is what the pack ships now (see `.claude/refs/settings.md`). The game keeps them enabled, but the red label and the confirm dialog stay in the pack screen. `Options.loadSelectedResourcePacks` removes an incompatible pack from the list at load unless it is listed there (strings in the client jar: "Removed resource pack {} from options because it is no longer compatible").
 
 ## Headline
 

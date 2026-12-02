@@ -2,11 +2,11 @@
 
 Status: provisional. Research date: 2026-11-23. Nothing was run in the game; every behavior below comes from the platform data and the existing notes.
 
-Decision: pending (user). The earlier rule in `refs/notes.md` ("never add Iris & Oculus Flywheel Compat") stands on this evidence.
+Decision: pending (user). The earlier rule in `.claude/refs/notes.md` ("never add Iris & Oculus Flywheel Compat") stands on this evidence.
 
 ## Scope
 
-Mods that keep Flywheel (bundled in Create 6) running under Oculus shader packs. Candidate: Iris & Oculus Flywheel Compat. Installed: Colorwheel. Create is not installed yet. Modrinth searches were not repeated; the candidate was named by the user. Ocuwheel was already checked on 2026-11-22 (see `refs/notes.md`).
+Mods that keep Flywheel (bundled in Create 6) running under Oculus shader packs. Candidate: Iris & Oculus Flywheel Compat. Installed: Colorwheel. Create is not installed yet. Modrinth searches were not repeated; the candidate was named by the user. Ocuwheel was already checked on 2026-11-22 (see `.claude/refs/notes.md`).
 
 Criteria: download count and release date (Measured), declared incompatibility (Measured, Modrinth dependency data of the pinned Colorwheel version).
 
@@ -26,7 +26,7 @@ Not needed, and it cannot be installed with Colorwheel. The pinned Colorwheel ve
 
 ## Observations for this pack
 
-- Create is not installed, so neither mod has anything to do yet (see `refs/notes.md`).
+- Create is not installed, so neither mod has anything to do yet (see `.claude/refs/notes.md`).
 
 ## Coverage
 

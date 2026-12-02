@@ -4,13 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - pack.toml
-      - index.toml
-      - mods/**
-      - config/**
-      - resourcepacks/**
-      - shaderpacks/**
-      - .packwizignore
+      - modpacks/ohm/**
       - .github/workflows/build-mrpack.yml
   pull_request:
   workflow_dispatch:
@@ -30,6 +24,9 @@ jobs:
     name: build (${{ matrix.platform }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modpacks/ohm
     strategy:
       fail-fast: false
       matrix:
@@ -62,8 +59,8 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
           EXT: ${{ matrix.ext }}
         run: |
-          mkdir -p dist
-          file="dist/ohm-${GITHUB_SHA::7}-${PLATFORM}.${EXT}"
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          file="$GITHUB_WORKSPACE/dist/ohm-${GITHUB_SHA::7}-${PLATFORM}.${EXT}"
           packwiz "$PLATFORM" export --output "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
