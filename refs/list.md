@@ -43,6 +43,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Botania | botania | modrinth | github.com/VazkiiMods/Botania |
 | Iron's Spells 'n Spellbooks | irons-spells-n-spellbooks | modrinth | github.com/iron431/Irons-Spells-n-Spellbooks |
 | Occultism | occultism | modrinth | github.com/klikli-dev/occultism |
+| Goety - The Dark Arts | goety | modrinth | github.com/Polarice3/Goety-2 |
 | [TaCZ] Timeless and Classics Zero | timeless-and-classics-zero | modrinth | github.com/MCModderAnchor/TACZ |
 | Superb Warfare | superb-warfare | modrinth | github.com/Mercurows/SuperbWarfare |
 | Immersive Vehicles | immersive-vehicles | modrinth | github.com/DonBruce64/MinecraftTransportSimulator |

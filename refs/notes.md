@@ -320,21 +320,30 @@ The user asked for Model Gap Fix, then for Better FPS - Render Distance too, aft
 
 ## Added 2026-12-02: Occultism (the user decided after the comparison)
 
-The user chose Occultism from `refs/comparisons/magic-systems/` (2026-12-02). The comparison recommended holding it; Blood Magic and Goety are still pending, Malum and Alchemistry were recommended against.
+The user chose Occultism from `refs/comparisons/magic-systems/` (2026-12-02). The comparison recommended holding it; Goety was added the same day (next section); Blood Magic is still pending; Malum and Alchemistry were recommended against.
 
 - Occultism 1.20.1-1.158.0 (Modrinth `occultism`, version `hs5pHmiU`, 2026-06-04, `side = "both"`) with Modonomicon 1.79.3 (`modonomicon`, `J0YtwRxM`, `both`) and SmartBrainLib 1.15 (`smartbrainlib`, `YkeJNm33`, `both`), which packwiz added as required dependencies. Remove each library with the last mod that needs it (only Occultism uses them). The jar hashes match the profile (SHA-1 of Occultism `86e5a091...`, Modonomicon `bf2254df...`); `mods.toml` of all three is javafml `[47,)`. Curios 5.14.1 and GeckoLib 4.8.4 (pinned) are inside Occultism's ranges: do not move either. The three jars have no Mixin, so 0 hard conflicts against the 188 jars installed before.
 - Shipped: `key_key.occultism.backpack:key.keyboard.unknown:NONE` in `config/defaultoptions/keybindings.txt` (the backpack key B is active with no item, which breaks the key rule; Punchy Moves' `free_camera`, also B by default, was already unbound). Nothing else: defaults. `key.occultism.storage_remote` stays on N (allowed) and the 16 familiar keys have no default.
-- Kept as it is, known when the user chose it: a Guardian familiar cancels a lethal hit to its player (1 to 5 lives); no config key turns it off. Goety's Totem of Souls and Arca do the same; if Goety is added later, which save takes a hit first is untested.
+- Kept as it is, known when the user chose it: a Guardian familiar cancels a lethal hit to its player (1 to 5 lives); no config key turns it off. Goety's Totem of Souls and Arca do the same and Goety is installed too: which save takes a hit first is untested.
 - Check on the first launch of a new instance: the mapping `key.occultism.backpack` is unbound (the log line of Default Options for `keybindings.txt`); else add a `key_` line to `extra/options.txt`.
 
-## Reviewed 2026-12-02: magic systems (Occultism added; Blood Magic and Goety held; Malum and Alchemistry not added)
+## Added 2026-12-02: Goety (the user decided after the comparison)
 
-The user asked about Occultism, Blood Magic, Malum and Alchemistry beside Iron's Spells 'n Spellbooks and Botania. The comparison `magic-systems` (`refs/comparisons/index.md`) recommends holding Occultism, Blood Magic and Goety and rejecting Malum and Alchemistry. The user then chose Occultism (see "Added 2026-12-02: Occultism" above); Blood Magic and Goety stay pending, and nothing else is added until the user decides.
+The user chose Goety right after Occultism, from `refs/comparisons/magic-systems/` (2026-12-02). The comparison recommended holding it.
+
+- Goety - The Dark Arts 2.5.61.1 (Modrinth `goety`, version `a2sxG7G0`, 2026-12-01, `side = "both"`). It needs no new library: Curios (5.14.1, in range `[1.20-5.3.4,)`) and Patchouli are installed, and it uses no GeckoLib, so the 4.8.4 pin is not touched. The jar's SHA-1 (`06c0faa0...`) matches the profile. 0 hard Mixin conflicts against the 188 jars installed before.
+- Shipped: `key_key.goety.ceaseFire`, `key_key.goety.lich.magnet` and `key_key.goety.mount.roar` unbound in `config/defaultoptions/keybindings.txt` (B and R by the key rule). X opens the focus menu only with a wand or tesseract in hand, so it stays; C, V, G are item-limited. Nothing else: defaults. Goety creates its mappings late (`FMLClientSetupEvent`), so the unbinds may be missed on the first launch (`refs/issues.md`).
+- Kept as it is, known when the user chose it: Totem of Souls and Arca cancel a lethal hit at full Soul Energy (keys `totemUndying` and `arcaUndying` in `config/goety/goety.toml`, a COMMON config, default `true`; shipping `false` there would switch them off, not done). With Occultism's Guardian there are two kinds of save; the order is untested.
+- Check on the first launch and with `spark`: the game starts (literal `${...}` version ranges in `mods.toml`), the three mappings are unbound, and tick cost with servants and structures.
+
+## Reviewed 2026-12-02: magic systems (Occultism and Goety added; Blood Magic held; Malum and Alchemistry not added)
+
+The user asked about Occultism, Blood Magic, Malum and Alchemistry beside Iron's Spells 'n Spellbooks and Botania. The comparison `magic-systems` (`refs/comparisons/index.md`) recommends holding Occultism, Blood Magic and Goety and rejecting Malum and Alchemistry. The user then chose Occultism and Goety (see the two "Added 2026-12-02" sections above); Blood Magic stays pending, and nothing else is added until the user decides.
 
 - Iron's Spells is not only scroll-cast: a worn spellbook (mana, cooldown), swords with spells and scrolls (no mana, no cooldown). The pack unbinds its spell wheel, cast key and spell-bar modifier (`keybindings.txt` lines 18, 30, 39), so a spellbook needs a key the player binds. Botania adds mana, the Gaia ritual and the alchemy catalyst; no installed mod has rituals, spirit automation or soul gear.
 - Do not add Malum: the maintainer says "1.20 is unsupported" (#409), no 1.20.1 commit since 2025-06-13, and it needs Lodestone (stale, on `renderLevel` beside Oculus and Create).
 - Do not add Alchemistry: not magic, 1.20.1 unchanged since 2023-09-26, needs ChemLib, AlchemyLib and a Forge Energy source. Alchemistry Plus (a one-author fork, same mod id) is not an alternative: never install both.
 - Occultism: added 2026-12-02; the settings and constraints are in the section above.
-- If Goety is added: unbind `key.goety.ceaseFire` (B), `key.goety.lich.magnet` and `key.goety.mount.roar` (R); read the held-item condition of `key.goety.focusCircle` (X) first. Its Totem of Souls and Arca cancel a lethal hit, and which save runs first beside Occultism's is untested. Its `mods.toml` keeps unreplaced version placeholders: check the first launch.
+- Goety: added 2026-12-02; the settings and constraints are in the section above.
 - If Blood Magic is added: run a dedicated server first (#2194, `GenericHandler` sends a packet on a Ritual Diviner click with no side check). It has no key bound and needs no config. Its HP fallback and the dagger near 2 HP are design choices for a hardcore pack. Patchouli is installed.
 - Not profiled (found by search): Theurgy (Occultism's author), Hex Casting, Hexalia, Spell Engine, Mahou Tsukai, Enchanted: Witchcraft. Ars Nouveau stays "not chosen" (2026-11-24).

@@ -82,7 +82,7 @@ hash = "17f32cc72ea8ea44022704dbc7a19c805c32fb84fc73270bf8e9ef316eee18e4"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "582fd1e84430fde74f9bfa363ddd89eeb0a1b6ca4222db624a32c35bc2047aea"
+hash = "16064fde75449b8ece680d0f290666db4e624e3a64f497205ce3bebb01ef10a0"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -528,6 +528,11 @@ metafile = true
 [[files]]
 file = "mods/gnetum.pw.toml"
 hash = "849905f436cac0fb824b0d14f7b062e2014c68b4c7579dc557b989781bc77a9c"
+metafile = true
+
+[[files]]
+file = "mods/goety.pw.toml"
+hash = "1bdfdc8f59b9186950e7bcaa8a7e6ae5f27947046929ebb9b7fe4e888bd75ca8"
 metafile = true
 
 [[files]]
