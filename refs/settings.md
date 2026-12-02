@@ -255,9 +255,19 @@ File: `config/defaultoptions/extra/config/simplytooltips/config.toml` (a client 
 
 Added 2026-11-23. Nothing is shipped. Create's and Colorwheel's configs are at their defaults (not read).
 
+### AmbientSounds
+
+File: `config/defaultoptions/extra/config/ambientsounds-client.json` (CreativeCore's client config: the file is `<config dir>/ambientsounds-client.json`, read from the CreativeCore 2.12 `ConfigEventHandler` bytecode). Changed 2026-12-02 on the user's word ("the ambient sound is too loud, make it about 0.1"): the file holds only the key that differs.
+
+| Key | Value | Reason |
+| --- | --- | --- |
+| `volume` | `0.1` | The mod's volume of its own ambient sounds. A `double` with the range 0.0 to 1.0, default 1.0 (read from `AmbientSoundsConfig`). The user found the default too loud. The other keys (`engines`, `useSoundMasterSource`, `scanStepAmount`, `playSoundWithOffset`) stay at their defaults. |
+
+A partial file is expected to load, with the other keys at their defaults (inference from CreativeCore's loader; not run). Check the first-launch log for a `Populated ambientsounds-client.json` line: if it is missing, the mod wrote its file first and the copy was skipped, so move it to `config/`. A player can change it in the mod's config screen.
+
 ### Sophisticated Backpacks, audio mods
 
-Added 2026-12-01 (the user chose them after the comparisons `backpacks` and `audio-enhancement`). Nothing is shipped for Sophisticated Backpacks, Sophisticated Core, AmbientSounds, Sound Physics Perfected, Audio Improvements and Presence Footsteps [FORGE]: the pack runs them on their defaults, and none needs a setting switched on to do its job (read from the jars and the lang files; Audio Improvements' defaults are in its `Config` class). The one change is a key.
+Added 2026-12-01 (the user chose them after the comparisons `backpacks` and `audio-enhancement`). Nothing is shipped for Sophisticated Backpacks, Sophisticated Core, Sound Physics Perfected, Audio Improvements and Presence Footsteps [FORGE]: the pack runs them on their defaults, and none needs a setting switched on to do its job (read from the jars and the lang files; Audio Improvements' defaults are in its `Config` class). The one change is a key.
 
 - Keys. Presence Footsteps: `key.presencefootsteps.settings` defaults to F10 and is unbound in `keybindings.txt` (the function key rule above); `key.presencefootsteps.toggle` has no default. Sophisticated Backpacks: B opens the backpack (its own conflict context, active with a backpack), C is the inventory interaction, Alt+Z and Alt+X toggle upgrades, four more are unbound; Sophisticated Core: middle click sorts, `[` and `]` transfer, all in container screens. They are limited to the worn item or a screen, so they stay under the key rule, and B, C, Z and X are letters that other item or ride keys keep too (a rebind if two clash: Key Binding Patch fires both). Alt combinations under Key Binding Patch are untested. Audio Improvements and Sound Physics Perfected register no key, AmbientSounds neither.
 - Audio Improvements defaults (read from the `Config` class): mono music discs and note blocks on, music disc and note block fade on, no repeat of the same music on, logarithmic volume sliders on, thunder and explosion sound delay on (100), delay of other sounds off, Doppler off, stereo fix off, custom music frequency off. The pack's music volume stays 0 (`soundCategory_music:0.0`).

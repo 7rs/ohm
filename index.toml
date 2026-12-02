@@ -17,6 +17,10 @@ file = "config/defaultoptions/extra/config/DistantHorizons.toml"
 hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
+file = "config/defaultoptions/extra/config/ambientsounds-client.json"
+hash = "7ab726c366df94ef715c12a9e6c624fbe4568a69e24a9abccea0c4ce7b22ed56"
+
+[[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
 hash = "855162a97e1bfd943b83292f1486465705a12132349ca6af363d3719c3623844"
 
