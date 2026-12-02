@@ -17,6 +17,10 @@ file = "config/defaultoptions/extra/config/DistantHorizons.toml"
 hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
+file = "config/defaultoptions/extra/config/ambientsounds-client.json"
+hash = "7ab726c366df94ef715c12a9e6c624fbe4568a69e24a9abccea0c4ce7b22ed56"
+
+[[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
 hash = "855162a97e1bfd943b83292f1486465705a12132349ca6af363d3719c3623844"
 
@@ -31,6 +35,10 @@ hash = "9c73905c44dcc42f2e12e045f13ca9c10dc883f93f0bca532c8972c4fa7936ba"
 [[files]]
 file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
 hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
+
+[[files]]
+file = "config/defaultoptions/extra/config/punchy_moves/tutorial_seen_v1"
+hash = "47a8dea66db04a6f2a18b6e27ef53a56f2122c0733e67f3908f1485fe1d4547f"
 
 [[files]]
 file = "config/defaultoptions/extra/config/renderscale.json5"
@@ -78,7 +86,7 @@ hash = "17f32cc72ea8ea44022704dbc7a19c805c32fb84fc73270bf8e9ef316eee18e4"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7bce71ce5277044c3607e0534325a0e5d81f857d08a3c9d12aab0503f83d7bc7"
+hash = "16064fde75449b8ece680d0f290666db4e624e3a64f497205ce3bebb01ef10a0"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -517,6 +525,11 @@ hash = "849905f436cac0fb824b0d14f7b062e2014c68b4c7579dc557b989781bc77a9c"
 metafile = true
 
 [[files]]
+file = "mods/goety.pw.toml"
+hash = "1bdfdc8f59b9186950e7bcaa8a7e6ae5f27947046929ebb9b7fe4e888bd75ca8"
+metafile = true
+
+[[files]]
 file = "mods/gputape.pw.toml"
 hash = "5e9d7c8fe15e7342aee0070e7e6dbf24659fe6d44fdc06c161f39830a98dce50"
 metafile = true
@@ -544,6 +557,16 @@ metafile = true
 [[files]]
 file = "mods/harium.pw.toml"
 hash = "ca75fcd0621d9fce36cbb4095053a9fd8a63cf8f99ccb414c3fda673a7b85a29"
+metafile = true
+
+[[files]]
+file = "mods/healing-pretty-good.pw.toml"
+hash = "50358a94844ee9b91e2da0518560001ac733997c4d70154b119c8c2bff749678"
+metafile = true
+
+[[files]]
+file = "mods/heart-crystals.pw.toml"
+hash = "4b201fd70ec946c844da119280bff52f9786322bd65d36ec488a4b531649e131"
 metafile = true
 
 [[files]]
@@ -712,6 +735,11 @@ hash = "0b4cf3763061e4bc1f90d933e9d830244be087ab74176f9cda00773767ee9958"
 metafile = true
 
 [[files]]
+file = "mods/medical-remedies.pw.toml"
+hash = "20b8fafdbb6303f685c97ae3f5e0c7eadff9b9b26da462b61be0c5f69f57843a"
+metafile = true
+
+[[files]]
 file = "mods/mekanism-generators.pw.toml"
 hash = "ff3c572cc8a57df72f4a9ee7aa06388bec703a7f9bf08068a62fe3221efe3e80"
 metafile = true
@@ -732,8 +760,18 @@ hash = "2a0f149f18e2973dd86d0d8b344346faf719e9080817faa8a039761db61cccd7"
 metafile = true
 
 [[files]]
+file = "mods/modelfix.pw.toml"
+hash = "ab170eabaeec3e80c59e850a7d8aee32edfffd6a1e40e2c2f44575c69d122054"
+metafile = true
+
+[[files]]
 file = "mods/modernfix.pw.toml"
 hash = "5f5ae83e022377bb87eaf4eef68adffb7958f682f74cd24427f303b6d2a123ce"
+metafile = true
+
+[[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "11a52fe3ca031baf3f9425b0ac98bc79c8818bc261ee8f59ee7d322193902658"
 metafile = true
 
 [[files]]
@@ -754,6 +792,11 @@ metafile = true
 [[files]]
 file = "mods/obe.pw.toml"
 hash = "aca6c42c4d926c00adedf53eee7e7611da453cb9cf4035f234cf0910c0faaf46"
+metafile = true
+
+[[files]]
+file = "mods/occultism.pw.toml"
+hash = "2b4193156e0322eb82ce6dd168530cdcc77c64c186e277eec788f5bb30a22271"
 metafile = true
 
 [[files]]
@@ -874,6 +917,11 @@ metafile = true
 [[files]]
 file = "mods/small-ships.pw.toml"
 hash = "94496c76ed94dd7170681e9fafc4125c7f8405318fbadbbb1a0044e5bec7423d"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "b592adf84840a655afc338c00be282ebe451a295a3ef73ec9d6c54e84a7803c2"
 metafile = true
 
 [[files]]

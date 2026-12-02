@@ -42,6 +42,8 @@ Installed mods by category. The human-facing version with links and badges is th
 | Applied Energistics 2 | ae2 | modrinth | github.com/AppliedEnergistics/Applied-Energistics-2 |
 | Botania | botania | modrinth | github.com/VazkiiMods/Botania |
 | Iron's Spells 'n Spellbooks | irons-spells-n-spellbooks | modrinth | github.com/iron431/Irons-Spells-n-Spellbooks |
+| Occultism | occultism | modrinth | github.com/klikli-dev/occultism |
+| Goety - The Dark Arts | goety | modrinth | github.com/Polarice3/Goety-2 |
 | [TaCZ] Timeless and Classics Zero | timeless-and-classics-zero | modrinth | github.com/MCModderAnchor/TACZ |
 | Superb Warfare | superb-warfare | modrinth | github.com/Mercurows/SuperbWarfare |
 | Immersive Vehicles | immersive-vehicles | modrinth | github.com/DonBruce64/MinecraftTransportSimulator |
@@ -63,6 +65,9 @@ Installed mods by category. The human-facing version with links and badges is th
 | Spartan Shields | spartan-shields | modrinth | github.com/ObliviousSpartan/SpartanShields |
 | Sophisticated Backpacks | sophisticated-backpacks | modrinth | github.com/P3pp3rF1y/SophisticatedBackpacks |
 | Storage Drawers | storagedrawers | modrinth | github.com/jaquadro/StorageDrawers |
+| Medical Remedies | medical-remedies | modrinth | github.com/MarbledHubb-Studios/Medical-Remedies |
+| Heart Crystals | heart-crystals | modrinth | github.com/n643064/HeartCrystals |
+| Healing Pretty Good | healing-pretty-good | modrinth | github.com/Deadlydiamond98/HealingPrettyGood |
 
 ## Addon/Plugin
 
@@ -165,6 +170,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | Colorwheel | colorwheel | modrinth | github.com/djefrey/Colorwheel |
 | Colorwheel Patcher | colorwheel-patcher | modrinth | github.com/djefrey/Colorwheel-Patcher |
 | Enhanced Celestials 2: Shader Support | enhanced-celestials-2-shader-support | modrinth | - |
+| Model Gap Fix | modelfix | modrinth | github.com/MehVahdJukaar/modefix-multi |
 
 ## Graphic Optimization
 
@@ -259,6 +265,8 @@ Installed mods by category. The human-facing version with links and badges is th
 | Botarium | botarium | modrinth | github.com/terrarium-earth/Botarium |
 | Resourceful Lib | resourceful-lib | modrinth | github.com/Team-Resourceful/ResourcefulLib |
 | Caelus API | caelus | modrinth | github.com/TheIllusiveC4/Caelus |
+| Modonomicon | modonomicon | modrinth | github.com/klikli-dev/modonomicon |
+| SmartBrainLib | smartbrainlib | modrinth | github.com/Tslat/SmartBrainLib |
 
 ## Resource Pack
 
