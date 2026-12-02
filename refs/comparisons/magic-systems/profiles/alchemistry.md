@@ -27,7 +27,7 @@ Newest 1.20.1 Forge file: version 2.3.4.
 - Hashes (Measured on the downloaded file): sha1 `f0656d019a7254befb87e46bcae1dc0ce7acd173`, sha256 `fe993f8e0586a9c65209c230de21225991d9e91c5482a262ce80b3eab2eb02e1`, md5 `46e1caf3400d7cdb91a6c4671de68e7d`. Not compared with a CurseForge hash: the CurseForge API needs an `x-api-key` this session does not have, and cfwidget gives no hash.
 - Loader and range (Measured by reading `META-INF/mods.toml`): `modLoader="javafml"`, `loaderVersion="[47,)"`; dependencies `forge [47,)`, `minecraft [1.20.1,1.21)`, `chemlib [2.0.18,)`, `alchemylib [1.0.29,)`, all `mandatory = true`, `side = "BOTH"`. A Forge build for 1.20.1, not Fabric.
 - Other 1.20.1 files on CurseForge (Measured): 2.3.3 (2023-07-20), 2.3.2 (2023-07-20), 2.3.1 (2023-07-19), 2.3.0 (2023-07-10). No 1.20.1 file has been uploaded after 2023-09-26.
-- Newer files are NeoForge builds for 1.20.2 to 1.21.5 (2.4.1 to 2.4.9, uploaded 2026-06-08 to 2026-08-26, Measured). They are not 1.20.1 Forge files.
+- Newer files are NeoForge builds for 1.20.2 to 1.21.5 (2.4.1 to 2.4.9, uploaded 2026-06 to 2026-08, Measured). They are not 1.20.1 Forge files.
 
 ## 3. Downloads and future
 
@@ -44,7 +44,7 @@ What it does (Measured by reading the jar; the machine code is from the 1.20.1 s
 
 - Dissolver: one input item or tag, decomposed into element items (ChemLib) in one or more groups.
 - Combiner: several element items into one item (ChemLib compounds, or 77 vanilla items, for example `minecraft:apple` from sucrose and cellulose, `minecraft:nether_star` from mendelevium, titanium, lutetium and dysprosium).
-- Compactor: one element or compound into one dust item (for example 16 `chemlib:tin` into 1 `chemlib:tin_dust`).
+- Compactor: one input item (with a count) into one result item; 262 recipes, dusts and vanilla items alike (for example 16 `chemlib:tin` into 1 `chemlib:tin_dust`; 1 `chemlib:cellulose` into 1 `minecraft:acacia_log`).
 - Atomizer: a fluid into an element item. Liquifier: an item into a fluid.
 - Fission controller (multiblock): one element into two items (117 recipes, each 1 input and 2 outputs of 1).
 - Fusion controller (multiblock): two elements into one element (3,481 recipes).
@@ -115,15 +115,15 @@ Options the installed mods already ship that overlap: none. No Alchemistry-relat
 
 Item tag overlap (data: `refs/comparisons/magic-systems/alchemistry-tags.tsv`, Measured by reading the `forge` and `c` item tags of the 188 installed jars against the ChemLib tags):
 
-- 50 rows, 38 tags. By installed mod: Mekanism 22 (tin, lead, osmium and uranium ingots, nuggets, storage blocks and dusts, plus copper, gold, iron, lithium, sulfur, tungsten dusts), Superb Warfare 9 (iron powder, tungsten powder, lead, silver and tungsten ingots, lead and silver blocks), Create 6 (zinc ingot and nugget, copper, iron and gold sheets), Ice and Fire CE 4 (silver ingot, nugget and block), Create Crafts & Additions 1 (zinc sheet), Ad Astra 1 (iron plate), Spartan Shields 7 (empty tag files, no item).
+- 50 rows, 38 tags, 42 of them with items. By installed mod: Mekanism 22 (21 with items: 9 dusts (copper, gold, iron, lead, lithium, osmium, sulfur, tin, uranium), 4 ingots, 4 nuggets and 4 storage blocks for lead, osmium, tin and uranium; 1 empty sawdust tag), Superb Warfare 9 (iron and tungsten powder, lead, silver and tungsten ingots, a copper plate, lead, silver and tungsten blocks), Create 6 (zinc ingot, nugget and block; copper, iron and gold sheets), Ice and Fire CE 4 (silver ingot in two namespaces, nugget and block), Create Crafts & Additions 1 (zinc sheet), Ad Astra 1 (iron plate), Spartan Shields 7 (empty tag files, no item).
 - Effect: a recipe that reads one of these tags accepts the other mod's item too (tag semantics). This applies to Mekanism and Create recipes that read those tags. Inference, not run.
 - Element duplicates: ChemLib gives each of tin, lead, osmium, uranium, zinc, silver, tungsten, aluminum, nickel and platinum an ingot, and Mekanism, Create and Superb Warfare give some of the same elements their own ingots. Two items of one element share a tag. Ores: no duplicate (ChemLib has no ore). Iron, gold and copper ingots are vanilla (ChemLib has dusts and plates for them, no ingots).
 
 Dissolver tag inputs (Measured by reading the dissolver recipes):
 
-- 728 recipes take a tag, and under `forge:conditional` they load only when their tag is not empty. 365 tags are filled (ChemLib or an installed jar). 363 stay off until a mod fills the tag.
-- 69 tags are filled by an installed mod other than ChemLib: Mekanism 32, Superb Warfare 12, Deeper and Darker 8, Create 8, Create Crafts & Additions 5, Botania 4, Ice and Fire CE 4, The Twilight Forest 3, Vanilla Backport 3, The Aether 2, Mowzie's Mobs 1, Ad Astra 1, AE2 1.
-- Ore tags filled by installed mods (15 of 114 ore tags): Mekanism (tin, lead, osmium, uranium ore), Superb Warfare (galena, silver, scheelite), Create (zinc), Deeper and Darker (coal, copper, diamond, gold, iron, redstone, on sculk and gloomslate). Their ore blocks are accepted by the dissolver. Yields (Measured): tin ore 32 tin elements, coal ore 8 graphite and 8 sulfur.
+- 728 tag-input recipes (728 distinct tags): 691 under `forge:conditional`, which load only when their tag is not empty, and 37 plain. 365 tags are filled (ChemLib or an installed jar); 363 stay off until a mod fills the tag.
+- 69 tags have an installed filler other than ChemLib. Per mod (a tag can have several): Mekanism 32, Superb Warfare 12, Deeper and Darker 8, Create 8, Create Crafts & Additions 5, Botania 4, Ice and Fire CE 4, The Twilight Forest 3, Vanilla Backport 3, The Aether 2, Mowzie's Mobs 1, Ad Astra 1, AE2 1.
+- Ore tags filled by installed mods (15 of 114 ore tags, 15 distinct): Deeper and Darker 8 (coal, copper, diamond, emerald, gold, iron, lapis, redstone; on sculk and gloomslate ores), Mekanism 4 (tin, lead, osmium, uranium ores), Superb Warfare 3 (galena for lead, silver, scheelite for tungsten), Create 1 (zinc ore); lead is filled by both Mekanism and Superb Warfare. The dissolver accepts those ore blocks. Yields (Measured): tin ore 32 tin elements, coal ore 8 graphite and 8 sulfur.
 
 Almost Unified (installed 0.11.0): the pack's settings unify 47 materials on the tag patterns `ingots`, `nuggets`, `dusts`, `plates` and `storage_blocks` among others, with `modPriorities` `minecraft, kubejs, crafttweaker, create, thermal, immersiveengineering, mekanism` (`refs/settings.md:337`, Measured from the source of 1.20.1). ChemLib is not in that list. How Almost Unified chooses between ChemLib and another mod's item, and what it does to the dissolver's tag recipes: not checked (its jar was not read).
 
@@ -131,7 +131,7 @@ Recipe balance (the review claim "cheap duplication of ingots" from the brief):
 
 - Not found: CurseForge shows no comments (WebFetch of the comments page); the GitHub issue page 1 has no such issue; a web search found no report of such an exploit.
 - Checked (Measured by reading the recipe JSON): a graph of single-input recipes (dissolver with fixed outputs, combiner with one input type, compactor, smelting and blasting, shaped and shapeless crafting), 1,387 edges, searched for cycles through any ingot of up to 6 steps: 0 cycles with a gain. The tin chain balances: 1 ingot dissolves into 16 elements, 16 elements compact into 1 dust, and 1 dust smelts or blasts into 1 ingot (1:1). Nine nuggets give 9 elements, which is less than an ingot's 16.
-- Not covered: 525 multi-input recipes (combiner with several inputs, fusion with two), 183 dissolver recipes with probability groups, 343 dissolver recipes whose tags only other mods fill, and the fission recipes in a loop (each fission turns one item into two, 117 recipes; a fixed energy cost per operation).
+- Not covered: the 525 multi-input combiner recipes, all 3,481 fusion recipes (two inputs, not in the graph), 183 dissolver recipes with probability groups, 343 dissolver recipes whose tag is not a ChemLib tag (filled by other mods, or by nothing), and the fission recipes (117, each one item into two items; no loop through them was searched).
 
 Tick cost (Measured by reading the code; not profiled):
 
@@ -191,7 +191,7 @@ Func ✓ · Future ~ (1.20.1 has no release or commit since 2023-09-26; the auth
 - The README was not read (the 1.20.1 raw README returns 404; the repository page shows no README text).
 - Source and jar: behaviour is read from the 1.20.1 source (the latest commit, dated like the jar). The jar was not compared byte by byte: 18 data files in the source differ in bytes from the jar, and the jar holds 7,425 generated recipe files that the source does not contain. Recipe facts come from the jar; behaviour facts come from the source.
 - No game run. Not measured: machine behaviour and energy flow, the JEI pages, the Patchouli book, Mekanism pipes, the FE supply in this pack (and whether Mekanism's FE integration is switched on by default), Almost Unified's choice between ChemLib and other items, tick costs.
-- Loop search: multi-input recipes, probability-group dissolver recipes, dissolver recipes filled by other mods, and fission were not included (section 7).
+- Loop search: the multi-input combiner recipes, all fusion recipes, the probability-group dissolver recipes, the dissolver recipes whose tag is not a ChemLib tag, and fission were not included (section 7).
 - ChemLib and AlchemyLib: their source was read only at the 1.20.1 branch for the tick and item facts; their issue trackers and other branches were not read beyond dates. Their 1.20.1 hashes are not checked against a platform hash (section 6).
 - Modonomicon and the power mod named in the CurseForge text: not installed; only the jar's lack of a reference was checked.
 - Scripts (work folder, not in the repository): `alchemistry/scripts/analyze.py`, `recipes3.py`, `gain_loops.py`, `refs_check.py`, and the Mixin scripts from `refs/comparisons/magic-systems/scripts/`.
