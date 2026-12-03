@@ -34,8 +34,9 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 - [Update](#update)
   - [Update on your PC](#update-on-your-pc)
   - [Update on your server](#update-on-your-server)
-- [Contributing](#contributing)
-- [Benchmark](#benchmark)
+- [Links](#links)
+  - [Contributing](#contributing)
+  - [Benchmark](#benchmark)
 
 </details>
 
@@ -187,7 +188,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 
    `-g` turns off the GUI. `-s server` skips client-only mods.
 
-7. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
+7. Start the server with `run.sh`, which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
 
 ## Update
 
@@ -212,10 +213,12 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 3. [Run the command of step 6 of Install on your server again in the server directory.](#install-on-your-server)
 4. Start the server.
 
-## Contributing
+## Links
+
+### Contributing
 
 [See CONTRIBUTING.md.](CONTRIBUTING.md)
 
-## Benchmark
+### Benchmark
 
 [See benchmark.md.](docs/benchmark.md)
