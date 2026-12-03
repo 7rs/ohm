@@ -484,6 +484,8 @@ The checks are the ones CLAUDE.md asks for before a mod is added (Mod Addition, 
 
 Five `mod-researcher` runs started on 2026-11-26 (melee-combat, tacz-addons, ally-power, boss-content, enchantment-tooltips) stopped at the usage limit before any `comparison.md` was written. `ally-power/`, `boss-content/` and `enchantment-tooltips/` hold their scripts and raw data; `melee-combat/` and `tacz-addons/` left no files. The user added the mods on their word (see `.claude/refs/notes.md`, "Added 2026-11-26: content, companions and TaCZ add-ons"). Rerun a topic only if its result is wanted: nothing here is a result.
 
+`warden-enhancement/` (2026-12-03) was stopped by the user's decision after its first round: the user dropped Sculk Horde and the Warden topic, and no mod was added. It holds three scripts (`scripts/dl_installed.py`, `mixin_scan.py`, `mixin_overlap.py`) and no `comparison.md`: nothing here is a result. The web findings of that day (Sculk Horde does not touch the Warden; Warden Reborn and YourWarden are the Forge 1.20.1 Warden mods found) were never checked in a jar.
+
 ## Keeping this index current
 
 - When a comparison is added, add its row, section and folder to this file in the same change, and its row in Candidates and checks: the candidates with their outcome, and a mark for each check taken from what the file says it did and did not do (its `Not checked` or `Coverage` section, the Mixin scan line, the platforms it counted downloads on).
