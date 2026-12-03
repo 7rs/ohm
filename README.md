@@ -54,7 +54,6 @@ Every tier runs at stable 60 FPS with the default settings.
 
 | | Minimum | Normal | High |
 | --- | --- | --- | --- |
-| Shader pack | None | Mellow or Complementary Reimagined | BSL or Solas |
 | Processor | Intel Core i5-8400 / AMD Ryzen 5 2600 | Intel Core i5-10400 / AMD Ryzen 5 3600 | Intel Core i5-12400 / AMD Ryzen 5 5600 |
 | Memory | 12 GB (6 GB for the game) | 16 GB (8 GB for the game) | 32 GB (12 GB for the game) |
 | Graphics | NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560 (4 GB VRAM) | NVIDIA GeForce GTX 1660 / AMD Radeon RX 5500 XT (6 GB VRAM) | NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600 (8 GB VRAM) |
