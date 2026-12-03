@@ -6,19 +6,19 @@ The enemies are strong, clever and many. There is a lot to learn. However, run t
 
 ### 🚀 Blazing Fast
 
-OHM includes mods that optimize rendering and processing. It also:
+OHM includes mods that optimize rendering and processing, plus:
 
-- Lowers the resolution and upscales with FSR
-- Shortens the vanilla render distance and extends it with LoD
-- Tunes the default video and shader settings
+- Lower render resolution with FSR upscaling
+- Shorter vanilla render distance, extended with LoD
+- Tuned default video and shader settings
 
 ### 🎮 Ultimate Gameplay Experience
 
-Mods that add a minimap, a recipe viewer, modern vehicles and industry enhance the gameplay. Above all, it eliminates inconveniences. Of course, plenty of rewarding tasks remain.
+A minimap, a recipe viewer, modern vehicles and industry mods enhance the gameplay. Above all, the pack removes inconveniences. Of course, plenty of rewarding tasks remain.
 
 ### ✨ Lightweight But Realistic
 
-Shader packs with realistic effects such as shadows and reflections, and resource packs with animations and new textures, are included. The aim is achievable graphics, not graphics that need high-end hardware like the latest AAA games.
+Shader packs with realistic effects such as shadows and reflections, and resource packs with animations and new textures, are included. The goal is realistic graphics that don't need high-end hardware like the latest AAA games.
 
 ---
 
