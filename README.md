@@ -4,17 +4,21 @@
 
 The enemies are strong, clever and many. There is a lot to learn. However, run through the forest like a beast, cast spells, command maids who can do anything, dogs of many talents and dragons, spark an industrial revolution, build cars, ships and aircraft, forge guns, arm yourself and ── **Rule this world.**
 
-### 🚀 Ultra Fast
+### 🚀 Blazing Fast
 
-The whole game runs faster, from loading to rendering to world generation, and far terrain is drawn well past your render distance. Not measured yet: see [Benchmark](#benchmark).
+OHM includes mods that speed up rendering and processing, from loading to world generation. On top of that:
 
-### 🧰 Convenient
+- It renders at a lower resolution and upscales the image with FSR.
+- The vanilla render distance is shortened, and far terrain is drawn as level-of-detail (LoD) chunks beyond it.
+- Video and shader settings are preset for performance from the first launch.
 
-Recipes, maps, tooltips and fast travel are built in, so you spend your time playing instead of looking things up. Video options, key bindings and resource packs are preset on the first launch, and Japanese text is bundled.
+### 🎮 Ultimate Gameplay Experience
 
-### ✨ Beautiful
+A minimap, recipe lookup, fast travel, vehicles, ships, aircraft and industrial mods broaden how you play. Above all, the pack removes everyday inconveniences: tooltips tell you what you are looking at, and key bindings and Japanese text are ready from the first launch. None of this makes the game easy. There is still plenty of rewarding work to do.
 
-Several shader packs are ready to pick (none is selected at first launch, and all of them keep far terrain drawing), and resource packs and animation upgrades change how mobs look and how you move.
+### ✨ Lightweight But Realistic
+
+Shader packs for realistic effects such as shadows and reflections, from light to heavy, and resource packs with animations and new textures are included. The resource packs are enabled from the first launch. No shader pack is selected, so pick one in Video Settings. OHM aims for graphics that are realistic yet feasible, not ones that need a high-end PC like the latest AAA games.
 
 ---
 
