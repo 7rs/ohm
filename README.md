@@ -46,8 +46,6 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 5. Reload the page and click the newest **Build modpack** run in the list.
 6. Wait until the run finishes, then download `ohm-<commit>-modrinth.mrpack` under **Artifacts** at the bottom of the page.
 
-The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
-
 <details>
 <summary>From a clone</summary>
 
