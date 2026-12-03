@@ -18,7 +18,7 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
 ---
 
-The [Mod List](docs/modlist.md) has every mod, resource pack and shader pack by category, with links to each one's pages, official site and wikis.
+[List of mods and more details are here.](docs/modlist.md)
 
 <details>
 <summary>Table of contents</summary>
@@ -45,6 +45,9 @@ Get the `.mrpack` from GitHub Actions or build it from a clone of this repositor
 Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
 ### From a clone
+
+<details>
+<summary>Build the .mrpack from a clone</summary>
 
 Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz.infra.link/installation/).
 
@@ -102,9 +105,11 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
    packwiz modrinth export
    ```
 
+</details>
+
 ### Install on your PC
 
-1. Install [Prism Launcher](https://prismlauncher.org/download/).
+1. [Install Prism Launcher.](https://prismlauncher.org/download/)
 
    <details>
    <summary>Install with a package manager</summary>
@@ -120,7 +125,7 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 
    </details>
 
-2. Get the `.mrpack` ([Installation](#installation)).
+2. [Get the `.mrpack` (Installation).](#installation)
 3. In Prism Launcher, click **Add Instance**, choose **Import**, select the `.mrpack` file under **Local file** and click **OK**.
 4. Prism Launcher creates an instance with Minecraft 1.20.1 and Forge 47.4.28 and downloads the mods. Launch the instance.
 
@@ -149,7 +154,7 @@ Use an empty server directory.
    java -jar forge-1.20.1-47.4.28-installer.jar --installServer
    ```
 
-3. Download `packwiz-installer-bootstrap.jar` from the [latest release](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest) into the same directory.
+3. [Download `packwiz-installer-bootstrap.jar` from the latest release into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest)
 4. Install the server-side mods and configs:
 
    ```sh
@@ -165,19 +170,19 @@ Use an empty server directory.
 ### Update on your PC
 
 1. Back up your worlds.
-2. Get the new `.mrpack` ([Installation](#installation)).
+2. [Get the new `.mrpack` (Installation).](#installation)
 3. In Prism Launcher, right-click the instance, choose **Edit**, open the **Modrinth** page, click **Update From File**, select the new `.mrpack` file and confirm.
 
 ### Update on your server
 
 1. Stop the server and back up the world.
-2. Run the command of step 4 of [Install on your server](#install-on-your-server) again in the server directory.
+2. [Run the command of step 4 of Install on your server again in the server directory.](#install-on-your-server)
 3. Start the server.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+[See CONTRIBUTING.md.](CONTRIBUTING.md)
 
 ## Benchmark
 
-See [benchmark.md](docs/benchmark.md) and [benchmark-mods.md](docs/benchmark-mods.md).
+[See benchmark.md.](docs/benchmark.md)

@@ -2,6 +2,8 @@
 
 How to profile and benchmark the pack. This file holds procedures only. No result is recorded here: nothing was measured on the pack yet ([.claude/refs/issues.md](../.claude/refs/issues.md), General).
 
+Testing one mod at a time, testing mods that overlap and the scene each optimization mod needs are in [benchmark-mods.md](benchmark-mods.md).
+
 Commands and options were checked against the tools' documentation or source on 2026-11-25. Anything marked `(unverified)` was not. Nothing below was run on the ohm pack.
 
 ## Rules
