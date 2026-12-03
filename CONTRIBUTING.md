@@ -6,11 +6,12 @@ How to change this repository: branches, pull requests and merging. For building
 
 | Branch | Role | Direct push | Deletion |
 | --- | --- | --- | --- |
-| `main` | Released state. Every merge creates a tag and a release ([Releasing](#releasing)). | Not allowed (enforced) | Not allowed (enforced) |
+| `main` | Integration of `dev`: the tested state, not yet published. A merge creates no tag and no release ([Merging into main](#merging-into-main)). | Not allowed (enforced) | Not allowed (enforced) |
+| `release` | Published state. It takes pull requests from `main` only, and every merge creates a tag and a release ([Releasing](#releasing)). | Not allowed (enforced) | Not allowed (enforced) |
 | `dev` | Integration of finished topics. | Allowed technically; by convention only for [documentation](#documentation) and [syncing with `main`](#syncing-dev-with-main) | Not allowed (enforced) |
 | `<prefix>/<name>` | One category of change. Short-lived. | Allowed | Deleted after merge |
 
-Force pushes to `main` and `dev` are blocked.
+Force pushes to `main`, `release` and `dev` are blocked.
 
 ### Topic branches
 
@@ -27,9 +28,9 @@ One branch per category (prefix), not one per topic.
 - The pull request title and body describe everything the branch holds. The branch name may be narrower than that (for example `mod/parcool-skills-unlocked` that also carries other mods and settings): it is a label, not the scope.
 - `mod/` holds adds, updates, removals and settings together: the settings that a mod needs stay in the same branch as the mod. `ci/` stays by itself.
 - `feat/` covers all of them. When the work is expected to touch several categories (for example the pack and CI), use one `feat/` branch for it instead of one branch per category.
-- Branch from `dev`, never from `main`. This holds for any tool that creates the branch for you (for example a Claude Code cloud session): check the base before the first commit.
+- Branch from `dev`, never from `main` or `release`. This holds for any tool that creates the branch for you (for example a Claude Code cloud session): check the base before the first commit.
 - Do not reuse the branch of a pull request that was merged or closed, not even in the same session: cut a new one from `dev`.
-- Only `main`, `dev`, `mod/<name>`, `ci/<name>` and `feat/<name>` may exist on the remote. Creating any other branch is not allowed. This holds for names a tool generates, such as `ccr-*` and `claude/*` from a Claude Code cloud session, and an instruction of a tool to use such a name does not override it. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a stray one stays on the remote.
+- Only `main`, `dev`, `release`, `mod/<name>`, `ci/<name>` and `feat/<name>` may exist on the remote. Creating any other branch is not allowed. This holds for names a tool generates, such as `ccr-*` and `claude/*` from a Claude Code cloud session, and an instruction of a tool to use such a name does not override it. If a tool starts on such a branch for a topic, rename it with `git branch -m` before the first commit and push: the session cannot delete a pushed branch, so a stray one stays on the remote.
 - A branch with any other name that reaches the remote is deleted at once (`git push origin --delete <name>`, or the branch list on GitHub), and nothing is merged from it. The ruleset `branch-names` ([`.github/rulesets/branch-names.json`](.github/rulesets/branch-names.json)) blocks the creation on GitHub; the pre-commit hook warns about the current branch.
 - `ci/` carries CI changes and nothing else.
 
@@ -45,20 +46,30 @@ Checks on a pull request into `dev` are a convention: GitHub does not block the 
 
 A change to `mods/`, `resourcepacks/`, `shaderpacks/`, `config/` or `defaultconfigs/` under `modpacks/ohm/` changes the hash in `modpacks/ohm/pack.toml`. Two open pull requests that both change the pack (a `mod/` branch and a `feat/` branch that touches `modpacks/`) therefore conflict there once the first is merged: merge `origin/dev` into the other branch, take `dev`'s `pack.toml` and run `packwiz refresh` in `modpacks/ohm/`.
 
-## Releasing
+## Merging into main
 
 1. Open a pull request from `dev` into `main`.
 2. The checks below are enforced: the pull request, a passing `build (modrinth)` and `build (curseforge)`.
 3. Merge with a merge commit. Do not squash or rebase: `dev` would diverge from `main`.
+4. `dev` is kept: it is protected from deletion, which also stops the automatic deletion of head branches.
+5. Sync `dev` with `main` ([Syncing dev with main](#syncing-dev-with-main)).
+
+This creates no tag and no release.
+
+## Releasing
+
+Only when a release is wanted.
+
+1. Open a pull request from `main` into `release`.
+2. The same checks are enforced: the pull request, a passing `build (modrinth)` and `build (curseforge)`.
+3. Merge with a merge commit. Do not squash or rebase. Nothing is merged back into `main`: `release` is ahead of `main` only by its merge commits.
 4. The `release` job of the [Build modpack](.github/workflows/build-mrpack.yml) workflow creates the tag and the release ([Tags and releases](#tags-and-releases)).
-5. `dev` is kept: it is protected from deletion, which also stops the automatic deletion of head branches.
-6. Sync `dev` with `main` ([Syncing dev with main](#syncing-dev-with-main)).
 
 ## Tags and releases
 
-Every merge into `main` creates a tag and a GitHub release. Nobody tags by hand.
+Every merge into `release` creates a tag and a GitHub release. Nobody tags by hand.
 
-- The tag is `<version>_<n>`. `<version>` is the `version` in [`modpacks/ohm/pack.toml`](modpacks/ohm/pack.toml) at the merge commit. `<n>` counts the releases of that version from 1: the highest number among the tags `<version>_*`, plus 1. A new `version` starts again at 1.
+- The tag is `<version>_<n>`. `<version>` is the `version` in [`modpacks/ohm/pack.toml`](modpacks/ohm/pack.toml) at the merge commit on `release`. `<n>` counts the releases of that version from 1: the highest number among the tags `<version>_*`, plus 1. A new `version` starts again at 1.
 
   | `version` | Tags in order |
   | --- | --- |
@@ -66,13 +77,13 @@ Every merge into `main` creates a tag and a GitHub release. Nobody tags by hand.
   | `0.2.0` | `0.2.0_1`, ... |
 
 - Change `version` in a topic branch, together with the change that needs it. It may hold letters, digits, `.`, `+` and `-`, not `_`: the `build` job fails a pull request with another value.
-- The release carries `ohm-<tag>-modrinth.mrpack` and `ohm-<tag>-curseforge.zip`, the artifacts that the `build` job made for the merge commit, and generated notes.
-- A commit that already has a tag of its version gets no second release. If the `release` job failed, run the workflow on `main` again (**Actions → Build modpack → Run workflow**, branch `main`): it releases only a commit without a tag.
+- The release carries `ohm-<tag>-modrinth.mrpack` and `ohm-<tag>-curseforge.zip`, the artifacts that the `build` job made for the merge commit on `release`, and generated notes.
+- A commit that already has a tag of its version gets no second release. If the `release` job failed, run the workflow on `release` again (**Actions → Build modpack → Run workflow**, branch `release`): it releases only a commit without a tag.
 - The README installs by tag: players download the `.mrpack` of a release, and a server clones the repository at a tag (`git clone --branch <tag>`).
 
 ## Syncing dev with main
 
-The merge commit of a release lands on `main` only, so `dev` is behind after every release. Sync it before cutting the next topic branch:
+The merge commit of a merge into `main` lands on `main` only, so `dev` is behind after it. Sync it before cutting the next topic branch:
 
 ```sh
 git fetch origin
@@ -81,7 +92,7 @@ git merge --ff-only origin/main
 git push origin dev
 ```
 
-If `dev` has moved since the release, the fast-forward fails: run `git merge origin/main` instead, which makes a merge commit. Never rebase `dev` or force push it.
+If `dev` has moved since that merge, the fast-forward fails: run `git merge origin/main` instead, which makes a merge commit. Never rebase `dev` or force push it.
 
 This and [documentation](#documentation) are the only direct pushes to `dev`. A sync adds no new content.
 
@@ -107,7 +118,7 @@ It is one POSIX `sh` file, and Git runs hooks through `sh` on every OS (Git for 
 
 | Staged change | Warning |
 | --- | --- |
-| Any commit | The current branch is not `main`, `dev`, `mod/*`, `ci/*` or `feat/*` |
+| Any commit | The current branch is not `main`, `dev`, `release`, `mod/*`, `ci/*` or `feat/*` |
 | A metafile added or removed | `.claude/refs/list.md` or `docs/modlist.md` not staged, a slug missing from or left in them |
 | A shader pack metafile | `side` is not `"client"` |
 | `modpacks/ohm/` | `modpacks/ohm/index.toml` or `modpacks/ohm/pack.toml` is not what `packwiz refresh` gives |
@@ -121,6 +132,7 @@ GitHub enforces these. Do not change them without a reason. Rulesets are kept in
 | Setting | Value |
 | --- | --- |
 | Ruleset `main` | Require a pull request (0 approvals, merge commit only), require `build (modrinth)` and `build (curseforge)`, restrict deletions, block force pushes |
+| Ruleset `release` | The same as `main` |
 | Ruleset `dev` | Restrict deletions, block force pushes |
-| Ruleset `branch-names` | Restrict creations of every branch except `main`, `dev`, `mod/*`, `ci/*` and `feat/*` (no bypass) |
+| Ruleset `branch-names` | Restrict creations of every branch except `main`, `dev`, `release`, `mod/*`, `ci/*` and `feat/*` (no bypass) |
 | **Settings → General → Pull Requests → Automatically delete head branches** | On |
