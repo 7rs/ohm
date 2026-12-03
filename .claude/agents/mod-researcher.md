@@ -3,7 +3,7 @@ name: mod-researcher
 description: Research and compare candidate mods, resource packs or shader packs for ohm before they are added, and return a recommendation. Use when the user asks to add, replace or evaluate a mod, or asks whether one is worth adding, after records-checker said research is needed. Run one per topic, in parallel for unrelated topics, and put the records brief in the prompt. With 3 candidates or fewer it does the whole job; with more it stops after listing them so that the caller can run one mod-profiler per candidate, and it is run again with "synth" to compare the profiles. It never adds, removes or updates anything.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write
 model: haiku
-effort: xhigh
+effort: high
 ---
 
 # Mod Researching

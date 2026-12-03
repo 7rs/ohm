@@ -3,7 +3,7 @@ name: mod-profiler
 description: Profile one candidate (a mod, resource pack, shader pack, or "no mod") for an ohm comparison and write its profile file. Use only when mod-researcher stopped for fan-out: run one per candidate, in the same turn, in the background, and put the work directory, the topic and the records brief in the prompt. It reports facts of that one candidate and never compares candidates, adds, removes or updates anything.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write
 model: haiku
-effort: xhigh
+effort: medium
 ---
 
 # Mod Profiling
