@@ -2,26 +2,8 @@ name: Build modpack
 
 on:
   push:
-    branches: [main]
-    paths:
-      - pack.toml
-      - index.toml
-      - mods/**
-      - config/**
-      - resourcepacks/**
-      - shaderpacks/**
-      - .packwizignore
-      - .github/workflows/build-mrpack.yml
+    branches: [release]
   pull_request:
-    paths:
-      - pack.toml
-      - index.toml
-      - mods/**
-      - config/**
-      - resourcepacks/**
-      - shaderpacks/**
-      - .packwizignore
-      - .github/workflows/build-mrpack.yml
   workflow_dispatch:
 
 permissions:
@@ -29,7 +11,7 @@ permissions:
 
 concurrency:
   group: build-modpack-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/release' }}
 
 env:
   PACKWIZ_VERSION: v0.0.0-20261014010756-170b22d78595
@@ -39,6 +21,9 @@ jobs:
     name: build (${{ matrix.platform }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modpacks/ohm
     strategy:
       fail-fast: false
       matrix:
@@ -56,30 +41,24 @@ jobs:
           cache: false
 
       - name: Install packwiz
-        run: go install github.com/packwiz/packwiz@${PACKWIZ_VERSION}
+        run: |
+          go install github.com/packwiz/packwiz@${PACKWIZ_VERSION}
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Verify index is up to date
         run: |
-          "$(go env GOPATH)/bin/packwiz" refresh
+          packwiz refresh
           git diff --exit-code -- pack.toml index.toml
 
-      - name: Add manual-download files to the packwiz cache
-        if: matrix.platform == 'modrinth'
-        env:
-          MANUAL_MODS: immersive-vehicles-craftspeed
+      - name: Verify pack version can be a tag
         run: |
-          import_dir="${XDG_CACHE_HOME:-$HOME/.cache}/packwiz/cache/import"
-          mkdir -p "$import_dir"
-          for slug in $MANUAL_MODS; do
-            meta="mods/${slug}.pw.toml"
-            name=$(sed -n 's/^filename = "\(.*\)"$/\1/p' "$meta")
-            file_id=$(sed -n 's/^file-id = \([0-9]*\)$/\1/p' "$meta")
-            hash_format=$(sed -n 's/^hash-format = "\(.*\)"$/\1/p' "$meta")
-            hash=$(sed -n 's/^hash = "\(.*\)"$/\1/p' "$meta")
-            encoded=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$name")
-            curl -fsSL --retry 3 -o "$import_dir/$name" "https://edge.forgecdn.net/files/$((file_id / 1000))/$((file_id % 1000))/$encoded"
-            echo "$hash  $import_dir/$name" | "${hash_format}sum" -c -
-          done
+          version=$(sed -n 's/^version *= *"\(.*\)"$/\1/p' pack.toml | head -n 1)
+          case "$version" in
+            ''|*[!0-9A-Za-z.+-]*)
+              echo "::error::pack.toml version '$version' is empty or has a character other than letters, digits, '.', '+' and '-' ('_' separates the number in the tag)"
+              exit 1
+              ;;
+          esac
 
       - name: Export
         id: export
@@ -87,9 +66,9 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
           EXT: ${{ matrix.ext }}
         run: |
-          mkdir -p dist
-          file="dist/ohm-${GITHUB_SHA::7}-${PLATFORM}.${EXT}"
-          "$(go env GOPATH)/bin/packwiz" "$PLATFORM" export --output "$file"
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          file="$GITHUB_WORKSPACE/dist/ohm-${GITHUB_SHA::7}-${PLATFORM}.${EXT}"
+          packwiz "$PLATFORM" export --output "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
@@ -98,3 +77,63 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    name: release
+    needs: build
+    if: github.ref == 'refs/heads/release' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ohm-*
+          path: dist
+          merge-multiple: true
+
+      - name: Name the tag
+        id: tag
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"$/\1/p' modpacks/ohm/pack.toml | head -n 1)
+          existing=$(git tag --points-at "$GITHUB_SHA" --list "${version}_*" | head -n 1)
+          if [ -n "$existing" ]; then
+            echo "::notice::$GITHUB_SHA is already released as $existing"
+            exit 0
+          fi
+          last=0
+          for t in $(git tag --list "${version}_*"); do
+            n=${t#"${version}_"}
+            case "$n" in
+              ''|*[!0-9]*) continue ;;
+            esac
+            if [ "$n" -gt "$last" ]; then
+              last=$n
+            fi
+          done
+          echo "tag=${version}_$((last + 1))" >> "$GITHUB_OUTPUT"
+
+      - name: Create the tag and the release
+        if: steps.tag.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          mkdir release
+          for f in $(find dist -type f -name 'ohm-*'); do
+            mv "$f" "release/ohm-${TAG}-${f##*-}"
+          done
+          ls -l release
+          if [ "$(find release -type f | wc -l)" -ne 2 ]; then
+            echo "::error::expected 2 files (modrinth and curseforge) in release/"
+            exit 1
+          fi
+          gh release create "$TAG" release/* --target "$GITHUB_SHA" --title "$TAG" --generate-notes

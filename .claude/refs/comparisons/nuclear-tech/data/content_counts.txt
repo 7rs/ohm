@@ -1,0 +1,49 @@
+# content counts (count_ns.ps1, extracted jars in scratch; counts of files, not registrations)
+== 0.2.1 main
+blockstates=974 item_models=3409 textures=4705 sounds=118
+data top: advancements=553 damage_type=55 forge=25 loot_tables=991 painting_variant=1 recipes=1026 structures=25 tags=24 worldgen=127
+worldgen: biome=3 configured_feature=29 placed_feature=28 processor_list=3 structure=20 structure_set=20 template_pool=24
+forge biome_modifier=25 dimension dir exists=False dimension_type exists=False
+en_us keys=3891 item.=1965 block.=959 fluid.=178 entity.=5 biome.=0 dimension=0
+== 0.3.0-beta.2 main
+blockstates=1365 item_models=5493 textures=6603 sounds=601
+data top: advancements=2746 curios=1 damage_type=65 forge=13 jukebox_song=7 loot_tables=1349 ntm_radiation=17 painting_variant=1 recipes=7294 structure=3 structures=101 tags=358 worldgen=331
+worldgen: biome=4 configured_carver=4 configured_feature=68 placed_feature=68 processor_list=4 structure=60 structure_set=56 template_pool=67
+forge biome_modifier=13 dimension dir exists=False dimension_type exists=False
+en_us keys=8229 item.=3714 block.=1508 fluid.=189 entity.=81 biome.=1 dimension=0
+== space_m 0.1.0-beta.2
+blockstates=382 item_models=2092 textures=1021 sounds=44
+data top: advancements=1 damage_type=3 dimension=11 dimension_type=11 forge=1 jukebox_song=3 loot_modifiers=1 loot_tables=364 recipes=3615 structures=2 tags=8 worldgen=892
+worldgen: biome=31 configured_feature=419 placed_feature=419 structure=11 structure_set=11 world_preset=1
+forge biome_modifier=1 dimension dir exists=True dimension_type exists=True
+en_us keys=962 item.=300 block.=401 fluid.=60 entity.=17 biome.=31 dimension=0
+== masala 1.0.33 port
+blockstates=1020 item_models=3206 textures=5983 sounds=503
+data top: damage_type=2 forge=11 loot_tables=996 machine_recipes=15 recipes=585 tags=203 worldgen=205
+worldgen: biome=3 configured_feature=61 placed_feature=61 structure=40 structure_set=40
+forge biome_modifier=11 dimension dir exists=False dimension_type exists=False
+en_us keys=3723 item.=2341 block.=1102 fluid.=50 entity.=7 biome.=3 dimension=1
+== muddy 2.0.0-alpha
+blockstates=114 item_models=271 textures=298 sounds=13
+data top: advancements=49 damage_type=54 forge=3 loot_tables=115 recipes=144 tags=6 worldgen=34
+worldgen: configured_feature=17 placed_feature=17
+forge biome_modifier=3 dimension dir exists=False dimension_type exists=False
+en_us keys=405 item.=165 block.=113 fluid.=0 entity.=0 biome.=0 dimension=0
+== high-edition 0.4.10-beta
+blockstates=48 item_models=744 textures=3474 sounds=461
+data top: advancements=2 damage_type=43 forge=4 loot_tables=69 recipes=10 tags=3 worldgen=8
+worldgen: configured_feature=4 placed_feature=4
+forge biome_modifier=4 dimension dir exists=False dimension_type exists=False
+en_us keys=960 item.=660 block.=63 fluid.=27 entity.=0 biome.=0 dimension=0
+== nuclear science 0.9.4
+blockstates=51 item_models=91 textures=240 sounds=14
+data top: damage_type=1 loot_tables=49 machines=1 recipes=94
+worldgen: -
+forge biome_modifier=0 dimension dir exists=False dimension_type exists=False
+en_us keys=371 item.=40 block.=50 fluid.=4 entity.=0 biome.=0 dimension=0
+== radiach 1.04.0
+blockstates=13 item_models=51 textures=59 sounds=17
+data top: advancements=4 damage_type=1 loot_tables=11 recipes=34 tags=1
+worldgen: -
+forge biome_modifier=0 dimension dir exists=False dimension_type exists=False
+en_us keys=133 item.=87 block.=27 fluid.=0 entity.=0 biome.=0 dimension=0

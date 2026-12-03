@@ -1,0 +1,27 @@
+id,name,platform_slug,source,forge_1_20_1_version,downloads_modrinth,downloads_curseforge_all_versions,last_forge_1_20_1_release,side_modrinth,jar_read,required_deps,status,note,evidence
+tb,Traveler's Backpack,modrinth:travelersbackpack,modrinth,1.20.1-9.1.59,22286458,58632917,2026-11-29,required/required,yes,none,researched,Curios back slot; sleeping bag; tanks; abilities on by default,Measured and Measured by reading
+sb,Sophisticated Backpacks,modrinth:sophisticated-backpacks,modrinth,1.20.1-3.26.22.2264,21543925,259948893,2026-11-22,required/required,yes,sophisticated-core >=1.5.39,researched,about 45 upgrades; 6 tiers,Measured and Measured by reading
+sc,Sophisticated Core,modrinth:sophisticated-core,modrinth,1.20.1-1.5.42.2509,21098773,n/a,2026-11-29,required/required,yes,none,researched,required by sb; sort and transfer keys,Measured and Measured by reading
+nomod,No mod,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,none,baseline,vanilla plus shulker boxes plus AE2 and Mekanism portable items (not read),inference
+backpacked,Backpacked (MrCrayfish),curseforge:backpacked,curseforge,backpacked-forge-1.20.1-3.0.9,n/a (no modrinth project under that slug),36189886,2026-04-03,not read,no,not read (Framework probable),not read,CurseForge only; page says 3.0.0 released 2026-01-21,Claimed
+l2backpack,L2 Backpack,modrinth:l2backpack,modrinth,2.6.0,146711,n/a,2026-05-24,required/required,yes (mixins and keys),l2library >=2.5.0 (2.5.7 installed),metadata and scan,remote sharing backpacks; mixin into Sophisticated Backpacks' BackpackOpenMessage,Measured
+packedup,Packed Up (Backpacks),modrinth:packed-up-backpacks,modrinth,1.1.2,425850,n/a,2026-11-01,required/required,yes (mixins and keys),supermartijn642s-core-lib (not installed) and supermartijn642s-config-lib (installed),metadata and scan,key O to open the bag,Measured
+reliable,Reliable Backpacks,modrinth:reliable-backpacks,modrinth,1.8.3,51940,n/a,2026-06-17,unknown/unknown,yes (mixins),none (cloth-config optional),metadata and scan,fork of Backpacks for Dummies; no keybinds or menus by design (Claimed),Measured
+yyz,yyz's Backpack,modrinth:yyzs-backpack,modrinth,0.0.11-reborn (beta),355187,n/a,2026-10-26,required/required,yes (mixins and keys),none,metadata and scan,135 mixin rows; keys B open and unbound sort and ] config,Measured
+modular,Modular Backpacks,modrinth:modular-backpacks,modrinth,0.1.10,22779,n/a,2026-07-31,required/required,yes (mixins and keys),none,metadata and scan,0.1.x; keys B V C X G,Measured
+nyf,Nyf's Wearable Backpacks,modrinth:nyfs-wearable-backpacks,modrinth,1.1.1,61628,n/a,2025-04-26,required/required,yes (mixins and keys),none,metadata and scan,key B,Measured
+mobu,More Backpack Upgrades,modrinth:more-backpack-upgrades,modrinth,1.0.2,1556420,n/a,2025-12-21,required/required,yes (mixins),Sophisticated Backpacks and Refined Storage (not installed),excluded,add-on for Refined Storage; out of scope,Measured
+beans,Beans Backpacks (Legacy),modrinth:beans-backpacks,modrinth,2.0.2,522540,n/a,2024-06-26,required/required,no,not read,metadata only,legacy,Measured
+useful,Useful Backpacks,modrinth:useful-backpacks,modrinth,2.0.1.124,178428,n/a,2024-07-22,required/required,no,not read,metadata only,,Measured
+kelka,Kelka's Backpacks,modrinth:backpacks,modrinth,1.8,103053,n/a,2025-06-16,required/optional,no,not read,metadata only,,Measured
+boh,Bag Of Holding,modrinth:bag-of-holding,modrinth,v8.0.2,163776,n/a,2024-03-04,required/required,no,not read,metadata only,,Measured
+upgradable,Upgradable Backpack,modrinth:upgradable-backpack,modrinth,v10,125375,n/a,2023-09-22,optional/required,no,not read,metadata only,,Measured
+saturn,Saturn's Backpacks,modrinth:saturn-backpacks,modrinth,0.0.1,31625,n/a,2023-09-24,required/required,no,not read,metadata only,,Measured
+semis,Semi's Backpacks,modrinth:semis-backpacks,modrinth,1.0.3,26336,n/a,2025-02-20,unsupported/required,no,not read,metadata only,,Measured
+rpg,RPG Backpacks,modrinth:rpg-backpacks,modrinth,5.0.3,10123,n/a,2025-07-12,required/required,no,not read,metadata only,,Measured
+arda,Arda's Backpack,modrinth:ardas-backpack,modrinth,1.0.0,1763,n/a,2026-01-12,required/required,no,not read,metadata only,,Measured
+enderpouch,Ender Pouch,modrinth:ender-pouch,modrinth,1.0.0,2397,n/a,2025-05-23,required/required,no,not read,metadata only,portable ender chest access,Measured
+advshulker,Advanced Shulkerboxes,modrinth:advanced-shulkerboxes,modrinth,1.0.1,146193,n/a,2023-08-02,unsupported/required,no,not read,metadata only,portable shulker boxes,Measured
+sleepbags,Sleeping Bags,modrinth:sleeping-bags,modrinth,1.0.9,56938,n/a,2024-10-08,required/required,no,not read,metadata only,sleeping bag only,Measured
+copygirl,copygirl's Wearable Backpacks,curseforge:wearable-backpacks,curseforge,none (1.12.2 only),n/a,15811327,2019-10-02,n/a,no,n/a,excluded,no 1.20.1 build in CFWidget,Measured
+ironbp,Iron Backpacks,curseforge:iron-backpacks,curseforge,none (1.12.2 only),n/a,59672946,2018-05-22,n/a,no,n/a,excluded,no 1.20.1 build in CFWidget,Measured

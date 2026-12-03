@@ -1,0 +1,13 @@
+name = "Audio Improvements"
+filename = "Audio Improvements v2.0.1 (Forge 1.20.1).jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/UPd4RNCU/versions/nmQU9tZ0/Audio%20Improvements%20v2.0.1%20%28Forge%201.20.1%29.jar"
+hash-format = "sha512"
+hash = "60ad345bdcadbfe6decd41ec5ad809260ba56b3aaa1eb969a5286bc38da1c2c0d833bc5db888f0965a57f54eb4674075b9954d60bde3cca988812de6a944afc4"
+
+[update]
+[update.modrinth]
+mod-id = "UPd4RNCU"
+version = "nmQU9tZ0"

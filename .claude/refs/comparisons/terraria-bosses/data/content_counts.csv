@@ -1,0 +1,13 @@
+jar,version,size_mb,entity_lang_keys,item_lang_keys,block_lang_keys,structure_json,structure_nbt,biome_json,dimension_json,recipes,advancements,mixin_hooks,evidence
+terramity (Modrinth),0.9.8,25.8,45,569,207,17,47,1,0,681,22,0,"lang keys without a third dot segment; counted in the extracted jar"
+confluence (Modrinth),forge-1.2.13,55.2,611,2074,1261,30,110,46,0,3076,1150,233,"world_preset secret seeds; coremod JS"
+terra-entity (Modrinth),1.2.3,8.7,239,230,0,0,0,1,0,48,24,38,"submodule of Confluence"
+mariums-soulslike-weaponry (Modrinth),1.4.10,52.2,64,145,26,6,8,0,0,268,172,50,
+armageddon (CurseForge),3.3.0d,11.4,43,469,74,0,0,0,0,373,57,0,"no worldgen json in the jar"
+legendary-monsters (Modrinth),2.2.4,42.9,37,237,52,13,71,0,0,,,4,"from difficulty-mods content_counts.csv"
+meet-your-fight (Modrinth),1.6.2,22.6,5,36,5,0,0,0,0,,,0,
+bosses-of-mass-destruction-forge (Modrinth),1.1.2,1.7,9,9,12,,,,,,,6,
+installed: L_Ender's Cataclysm,3.31,70.5,97,155,132,14,188,0,0,,,,"difficulty-mods content_counts.csv"
+installed: Mowzie's Mobs,1.8.2,34.4,19,49,8,4,111,0,0,,,,
+installed: The Aether,1.5.2,37.9,38,165,122,4,34,4,1,,,,
+installed: The Twilight Forest,4.3.2508,22.3,81,202,443,16,65,21,1,,,,

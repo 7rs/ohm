@@ -1,0 +1,156 @@
+#813 [open] created 2026-09-08 updated 2026-09-08 comments=0 | [Bug]: Regression in 1.15.21: minecraft:fluid/water tag becomes empty, breaking Mekanism recipes
+### Bug Description
+
+After updating Ad Astra from 1.15.20 to 1.15.21, the vanilla fluid tag minecraft:water (registry minecraft:fluid) ends up empty on world load. This breaks any recipe/logic from other mods that depends on that tag — confirmed with Mekanism, which fails to build its reaction/substrate/water_hydrogen recipe and shows a
+#838 [open] created 2026-11-07 updated 2026-11-07 comments=0 | [Bug]: Crash when ad-astra gas tank distributes oxygen into stacked mekanism fluid tanks
+### Bug Description
+
+When my spacesuit reaches 100% oxygen, using the Ad Astra gas tank with two Mekanism fluid tanks stacked in one inventory slot, the game crashes. Without the stacked tanks, the suit fills normally.
+
+### How to Reproduce?
+
+1. Place two Mekanism fluid tanks together in one inventory slot so they’re stacked.
+2. Use the Ad Astr
+#818 [open] created 2026-09-13 updated 2026-09-13 comments=0 | [Bug]: Issue with shaders
+### Bug Description
+
+When using shaders i can still see the sky and clouds when im on the moon, this happens with a bunch of shaders so it isn’t an issue with a certain shader. This issue does not go away when i turn off clouds in the shader settings as there is still a sky.
+
+Sodium 0.8.13
+Iris 1.8.14
+
+<img width="2559" height="1361" alt="Image" src="https://github.com/user-attachments/assets/f8e1b333-2056
+#559 [open] created 2024-05-24 updated 2024-05-31 comments=1 | [Bug]: Issue with shaders in orbit
+### Bug Description
+
+Noticed this bug when using Iris/Oculus shaders when in Orbit. Everything below the horizon just fades in to gray and you can't see the planet below.
+
+![image](https://github.com/terrarium-earth/Ad-Astra/assets/1045179/706bd0df-48fd-4d42-b21e-af1d27176955)
+
+
+### How to Reproduce?
+
+1. Install [Embeddium](https://modrinth.com/mod/embeddium)
+2. Install https://modrinth.com/mod/
+#543 [open] created 2024-04-24 updated 2026-02-02 comments=4 | [Bug]: Armor Rendering w/Shaders
+### Bug Description
+
+When wearing any armor set from this mod, and shaders are enabled, looking far away from the player (like the sky) will render a small version of the player with armor only, near the crosshair in the center of the screen, which mimics your movements. I've reported similar issues recently, is this linked to GeckoLib Armors? I'm not sure...
+
+![armor](https://github.com/terrarium-e
+#592 [open] created 2024-07-16 updated 2024-07-16 comments=0 | [Bug]:  Major FPS drops when equipping the Space Suit.
+### Bug Description
+
+It seems like whenever I equip the space suit my FPS drops from 145 to 45. I seem to have found that the main issue is the shader pack:  ComplementaryReimagined_r5.1.1.  it seems like the chestpiece armor glows very brightly. Im reporting it here just incase ther is some conflict between the modpack and the shaderpack.
+
+for further information I am playing 
+#619 [closed] created 2024-09-13 updated 2024-09-14 comments=0 | [Bug]: Immersive aircraft gravity issue
+### Bug Description
+
+When placing any aircraft, it crashes the game and gives an error report. Looks like a null 'gravity' issue. 
+
+### How to Reproduce?
+
+---- Minecraft Crash Report ----
+// Embeddium instance tainted by mods: [entity_texture_features, oculus]
+// Please do not reach out for Embeddium support without removing these mods first.
+// -------
+// I bet Cylons wouldn't have this 
+#627 [open] created 2024-09-27 updated 2024-10-23 comments=10 | [Bug]: Using Create with Ad Astra, crushing regular ore variants yields Venus or other planetary stones
+### Bug Description
+
+For example, if I were to crush Coal Ore,  just regular Stone Coal Ore in a pair of Crushing Wheels, I'd get the coal, but instead of Cobblestone I'd get Venus Cobblestone
+
+### How to Reproduce?
+
+Set up Create's Crushing Wheels, crush some ore, see what stone type comes out with the ore
+
+### Expected Behavior
+
+#692 [open] created 2025-03-01 updated 2025-03-03 comments=2 | [Bug]: Create new major 1.20.1 Update crashes with this mod
+### Bug Description
+
+The brand new create update 6.0.0 no longer works with this mod. This mod needs to update to support the new versions
+
+### How to Reproduce?
+
+1. Update to new create version in my custom modpack
+2. It crashes
+
+### Expected Behavior
+
+A quick fix so people can enjoy the new update of create
+
+### Version
+
+ad_astra-forge-1.20.1-1.15.19
+
+### Mod Loader Versio
+#723 [open] created 2025-06-05 updated 2025-09-09 comments=13 | [Bug]: Ad Astra and Mekanism Broken Tag
+### Bug Description
+
+[mekanism] broken tags in mekanism recipes detected, please check server logs for details. You will be missing some recipes and machines may not accept expected inputs.
+
+Mekanism issues github said this is an ad astra compat issue, can you fix it?
+
+### How to Reproduce?
+
+_No response_
+
+### Expected Behavior
+
+_No response_
+
+### Version
+
+1.15.20
+
+### Mod Loader Version
+
+1.20
+#719 [open] created 2025-06-01 updated 2025-06-01 comments=0 | [Bug]: Mekanism and Ad Astra broken recipe
+### Bug Description
+
+[mekanism.common.Mekanism/]: Incomplete recipe detected: mekanism:crushing/venus_sandstone_to_venus_sand
+[01Jun2025 14:24:29.113] [Server thread/ERROR] [mekanism.common.Mekanism/]: Empty item ingredient: {"tag":"forge:sandstone/venus_sandstone"}
+
+
+### How to Reproduce?
+
+Mekanism 10.4.16.80 (1.20.1)
+ad astra 1.15.20
+
+apparently gives a warning message about broken tag/rec
+#724 [open] created 2025-06-05 updated 2025-06-05 comments=1 | [Bug]: When I update the ad_astra,and the game crashed when I entered the world | ad_astra:coal_generator Ticking block entity
+### Bug Description
+
+`Ticking block entity`
+`java.lang.IndexOutOfBoundsException: Index 1 out of bounds for length 1`
+`at earth.terrarium.adastra.common.blockentities.machines.CoalGeneratorBlockEntity.tickSideInteractions(CoalGeneratorBlockEntity.java:106) ~[ad_astra-forge-1.20.1-1.15.20.jar%23167!/:?] {re:cl
+#500 [open] created 2024-02-27 updated 2024-02-27 comments=0 | [Bug]: Create's elevators in Ad Astra space stations dislocate or disappear
+### Bug Description
+
+It appears on ad astra 1.12.7 with create 0.5.1.c
+Making a create elevator on space stations and rebooting the server cause it to dislocate and appear at y=0
+This is in Earth Orbit
+Also sometimes that elevator completely disappear.
+I believe this issue can relate a bit to the big doors issue at #349
+
+### How to Reproduce?
+
+Go to earth
+#687 [open] created 2025-02-17 updated 2025-02-17 comments=0 | [Bug]:Can't access the galaxy selection screen after the rocket reaches its maximum altitude, and the game's y-axis value keeps increasing.
+### Bug Description
+
+![Image](https://github.com/user-attachments/assets/32b9aa7e-c3e5-4920-9fdd-33b750b2cdf2)
+Can't access the galaxy selection screen after the rocket reaches its maximum altitude, and the game's y-axis value keeps increasing.
+
+### How to Reproduce?
+
+1.launch
+
+### Expected Behav
+#769 [open] created 2026-02-15 updated 2026-02-15 comments=0 | [Bug]: Unable To Compress Steel Or Create Steel From Mod
+### Bug Description
+
+I am using the prominence mod pack on its latest version and have run into a problem. When I try to create steel with the blast furnace provided by the mod it registers the steel as an item from another mod called the Tech Reborn mod. Even when going into creative and finding the steel specific to the Ad Astra mod it for some reason wont compress in the com

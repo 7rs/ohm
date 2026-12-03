@@ -1,0 +1,6 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+modelfix-1.15-og4A1nN8.jar		net.mehvahdjukaar.modelfix.mixins.ItemModelMixin	net.minecraft.client.renderer.block.model.ItemModelGenerator	CLASS				
+modelfix-1.15-og4A1nN8.jar		net.mehvahdjukaar.modelfix.mixins.ItemModelMixin	net.minecraft.client.renderer.block.model.ItemModelGenerator	Inject	createSideElements	RETURN		increaseSide
+modelfix-1.15-og4A1nN8.jar		net.mehvahdjukaar.modelfix.mixins.ItemModelMixin	net.minecraft.client.renderer.block.model.ItemModelGenerator	Overwrite	m_111665_			m_111665_
+modelfix-1.15-og4A1nN8.jar		net.mehvahdjukaar.modelfix.mixins.TextureAtlasSpriteMixin	net.minecraft.client.renderer.texture.TextureAtlasSprite	CLASS				
+modelfix-1.15-og4A1nN8.jar		net.mehvahdjukaar.modelfix.mixins.TextureAtlasSpriteMixin	net.minecraft.client.renderer.texture.TextureAtlasSprite	Inject	uvShrinkRatio	RETURN		cancelShrink

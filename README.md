@@ -1,128 +1,214 @@
-# ohm
+# OHM: Optimized Hardcore Modpack
 
-Packwiz modpack for Minecraft Java Edition 1.20.1 and Forge 47.4.28.
+*── In the sky, Deep underground, In a twilight forest, Among the stars, A new world awaits you.*
 
-- [Mod List](docs/modlist.md)
-- [Contributing](CONTRIBUTING.md)
+The enemies are strong, clever and many. There is a lot to learn. However, run through the forest like a beast, cast spells, command maids who can do anything, dogs of many talents and dragons, spark an industrial revolution, build cars, ships and aircraft, forge guns, arm yourself and ── **Rule this world.**
+
+### 🚀 Ultra Fast
+
+The whole game runs faster, from loading to rendering to world generation, and far terrain is drawn well past your render distance. Not measured yet: see [Benchmark](#benchmark).
+
+### 🧰 Convenient
+
+Recipes, maps, tooltips and fast travel are built in, so you spend your time playing instead of looking things up. Video options, key bindings and resource packs are preset on the first launch, and Japanese text is bundled.
+
+### ✨ Beautiful
+
+Several shader packs are ready to pick (none is selected at first launch, and all of them keep far terrain drawing), and resource packs and animation upgrades change how mobs look and how you move.
+
+---
+
+[List of mods and more details are here.](docs/modlist.md)
+
+<details>
+<summary>Table of contents</summary>
+
 - [Installation](#installation)
-  - [Build modpack](#build-modpack)
+  - [Get modpack file](#get-modpack-file)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
 - [Update](#update)
-  - [Update modpack](#update-modpack)
   - [Update on your PC](#update-on-your-pc)
   - [Update on your server](#update-on-your-server)
+- [Contributing](#contributing)
+- [Benchmark](#benchmark)
+
+</details>
 
 ## Installation
 
-### Build modpack
+### Get modpack file
 
-The pack is distributed as an `.mrpack`. Get it from GitHub Actions or build it from a clone of this repository.
+1. [Open the latest release.](https://github.com/7rs/ohm/releases/latest)
+2. Download `ohm-<tag>-modrinth.mrpack` (for example `ohm-0.1.0_1-modrinth.mrpack`) under **Assets**.
 
-#### From GitHub Actions
+<details>
+<summary>From a clone</summary>
 
-Download the `.mrpack` artifact of a run of the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml). Artifacts are kept for 14 days and need a GitHub login.
+1. Install [Git](https://git-scm.com/install/).
 
-#### From a clone
+   <details>
+   <summary>Install Git with a package manager</summary>
 
-Requires [Git](https://git-scm.com/) and [packwiz](https://packwiz.infra.link/installation/).
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id Git.Git --source winget` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey | `choco install git` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Xcode Command Line Tools | `xcode-select --install` |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
 
-Install packwiz with Go 1.19 or newer:
+   </details>
 
-```sh
-go install github.com/packwiz/packwiz@latest
-```
+2. Install [Go](https://go.dev/doc/install) 1.23 or newer.
 
-Or download a prebuilt binary from the [packwiz GitHub Actions](https://github.com/packwiz/packwiz/actions) and add it to your `PATH`.
+   <details>
+   <summary>Install Go with a package manager</summary>
 
-Clone the repository and export:
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id GoLang.Go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install golang` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install go` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install go` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Snap | `sudo snap install --classic go` |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install golang-go` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install golang` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S go` |
 
-```sh
-git clone https://github.com/7rs/ohm.git
-cd ohm
-packwiz modrinth export --output ohm.mrpack
-```
+   </details>
 
-`*.mrpack` is ignored by Git, so the file can stay in the repository directory.
+3. Install packwiz:
 
-Some CurseForge mods cannot be downloaded through the CurseForge API. In that case packwiz exits with `Found N manual downloads`, lists each file with its CurseForge page, and leaves an empty `.mrpack`. Download each listed file in a browser, put it in the `import` folder that packwiz prints (`~/.cache/packwiz/cache/import` on Linux), and run the export again.
+   ```sh
+   go install github.com/packwiz/packwiz@latest
+   ```
+
+4. Clone the repository at a release and export:
+
+   ```sh
+   git clone --branch <tag> https://github.com/7rs/ohm.git
+   cd ohm/modpacks/ohm
+   packwiz modrinth export
+   ```
+
+   [Use the name of a release for `<tag>`, for example `0.1.0_1`.](https://github.com/7rs/ohm/releases)
+
+</details>
 
 ### Install on your PC
 
-1. Install [Prism Launcher](https://prismlauncher.org/download/).
-2. Get the `.mrpack` ([Build modpack](#build-modpack)).
+1. [Install Prism Launcher.](https://prismlauncher.org/download/)
+
+   <details>
+   <summary>Install with a package manager</summary>
+
+   | Platform | Command |
+   | --- | --- |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact PrismLauncher.PrismLauncher` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install --cask prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install PrismLauncher` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
+
+   </details>
+
+2. [Get the `.mrpack` (Installation).](#installation)
 3. In Prism Launcher, click **Add Instance**, choose **Import**, select the `.mrpack` file under **Local file** and click **OK**.
-4. Prism Launcher creates an instance with Minecraft 1.20.1 and Forge 47.4.28 and downloads the mods. Launch the instance.
-
-Notes:
-
-- Minecraft 1.20.1 requires Java 17.
-- Memory and JVM arguments are not part of the pack. Set them in the instance settings, under **Java**.
-- Default Options applies the first-launch client defaults (video options, enabled resource packs, client mod settings). It writes a file only when it does not exist yet.
+4. Launch the instance.
 
 ### Install on your server
 
-The server needs Java 17. Use an empty server directory.
+1. Install Java 17.
 
-1. Install Forge:
+   <details>
+   <summary>Install Java 17 with a package manager</summary>
+
+   | Platform | Command |
+   | --- | --- |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install openjdk-17-jre-headless` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S jre17-openjdk-headless` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install java-17-openjdk-headless` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add openjdk17-jre-headless` |
+
+   </details>
+
+2. Install [Git](https://git-scm.com/install/).
+
+   <details>
+   <summary>Install Git with a package manager</summary>
+
+   | Platform | Command |
+   | --- | --- |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
+
+   </details>
+
+3. Install Forge:
 
    ```sh
    curl -LO https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar
    java -jar forge-1.20.1-47.4.28-installer.jar --installServer
    ```
 
-2. Download `packwiz-installer-bootstrap.jar` from the [latest release](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest) into the same directory.
-3. Install the server-side mods and configs:
+4. [Download `packwiz-installer-bootstrap.jar` from the latest release into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest)
+5. Clone the repository at a release into the same directory:
 
    ```sh
-   java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/7rs/ohm/main/pack.toml
+   git clone --branch <tag> https://github.com/7rs/ohm.git
+   ```
+
+   [Use the name of a release for `<tag>`, for example `0.1.0_1`.](https://github.com/7rs/ohm/releases)
+
+6. Install the server-side mods and configs from the clone:
+
+   ```sh
+   java -jar packwiz-installer-bootstrap.jar -g -s server ohm/modpacks/ohm/pack.toml
    ```
 
    `-g` turns off the GUI. `-s server` skips client-only mods.
 
-4. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
-
-Notes:
-
-- Files under `defaultconfigs/` apply to new worlds only. A world that already has its own `serverconfig/<modid>-server.toml` keeps it.
+7. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
 
 ## Update
-
-### Update modpack
-
-For maintainers. Work in a clone with [packwiz](https://packwiz.infra.link/installation/) installed.
-
-1. Read `refs/issues.md` and `refs/notes.md`. Some mods depend on exact versions of other mods.
-2. Update the mods:
-
-   ```sh
-   packwiz update --all
-   ```
-
-   To update one file, use `packwiz update <slug>`. The slug is the file name under `mods/`, `resourcepacks/` or `shaderpacks/`, without `.pw.toml`.
-
-3. A file with `pin = true` is skipped by `packwiz update`.
-4. If a resource pack's file name changed, update the `resourcePacks` key in `config/defaultoptions/options.txt`.
-5. Refresh the index:
-
-   ```sh
-   packwiz refresh
-   ```
-
-   Commit on an `update/` branch and open a pull request into `dev` ([Contributing](CONTRIBUTING.md)). The [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml) checks that `index.toml` is up to date and builds the pack.
 
 ### Update on your PC
 
 1. Back up your worlds.
-2. Get the new `.mrpack` ([Build modpack](#build-modpack)).
-3. Import it into Prism Launcher as a new instance, the same way as in [Install on your PC](#install-on-your-pc).
-4. Open the old instance's folder (right-click the instance, then **Folder**) and copy `saves` from its Minecraft folder to the new instance.
-5. Delete the old instance when the new one works.
+2. [Get the new `.mrpack` (Installation).](#installation)
+3. In Prism Launcher, right-click the instance, choose **Edit**, open the **Modrinth** page, click **Update From File**, select the new `.mrpack` file and confirm.
 
 ### Update on your server
 
 1. Stop the server and back up the world.
-2. Run the command of step 3 of [Install on your server](#install-on-your-server) again in the server directory.
-3. Start the server.
+2. Check out the new release in the clone:
 
-Files shipped under `config/` are overwritten on every update. Change them in this repository, not on the server.
+   ```sh
+   git -C ohm fetch --tags
+   git -C ohm checkout <tag>
+   ```
+
+   [Use the name of the new release for `<tag>`.](https://github.com/7rs/ohm/releases)
+
+3. [Run the command of step 6 of Install on your server again in the server directory.](#install-on-your-server)
+4. Start the server.
+
+## Contributing
+
+[See CONTRIBUTING.md.](CONTRIBUTING.md)
+
+## Benchmark
+
+[See benchmark.md.](docs/benchmark.md)

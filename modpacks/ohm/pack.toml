@@ -1,0 +1,13 @@
+name = "ohm"
+author = "Cbrnex"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "06a3945d8df37fbfaf996cb0bbcc692e66b256f937678567939f5dfcbab649ad"
+
+[versions]
+forge = "47.4.28"
+minecraft = "1.20.1"

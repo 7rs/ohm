@@ -1,0 +1,13 @@
+name = "Smooth Gui"
+filename = "smoothgui-forge-2.1.0+mc1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/j6yrZogB/versions/FMHpxYvV/smoothgui-forge-2.1.0%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "c46674109e74aa261d8fe27ad9301ba5459197ef35895548a3ef129f6635bb256a883731833856c66cc51e70b4c7fc8a93c594df82b0e78ab58241ca3c3a6316"
+
+[update]
+[update.modrinth]
+mod-id = "j6yrZogB"
+version = "FMHpxYvV"

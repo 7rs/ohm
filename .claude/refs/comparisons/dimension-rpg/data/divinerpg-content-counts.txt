@@ -1,0 +1,28 @@
+DivineRPG 1.10.7.5 / 1.10.7.6 (Modrinth jars, extracted and read 2026-12-01; counts are files or lang keys inside the jar)
+dimensions (data/divinerpg/dimension): 8 = apalachia, arcana, eden, iceika, mortum, skythern, vethea, wildwood (all generator minecraft:noise, vanilla chunk generator)
+dimension effects: divinerpg:twilight_sky (apalachia, eden, mortum, skythern, wildwood), divinerpg:iceika_sky, divinerpg:vethea_sky, minecraft:nether (arcana); each custom sky class overrides renderSky and draws with BufferBuilder and vanilla ShaderInstance
+biome json (worldgen/biome): 32 (iceika 21, vethea 4, arcana 2, one each for the five single-biome dimensions)
+structure json: 33, structure_set 22, template_pool 72, structure NBT templates 280
+configured_feature 114, placed_feature 115, noise_settings 8
+recipes 1004 files, advancements 980 files, loot_tables 881 files
+lang keys en_us: item.divinerpg 921, block.divinerpg 689, entity.divinerpg 209, effect.divinerpg 74
+spawn egg item models: 186
+forge:entity_types/bosses tag: 23 entries
+entity classes under divinerpg/entities: 291 files (incl. goals and inner classes)
+forge biome modifiers (data/divinerpg/forge/biome_modifier): 25 files (add_spawns / add_features on #is_overworld, nether, end and tag biomes; tag_overworld_ores adds arlemite, rupee, realmite to every overworld biome)
+global loot modifiers: 4 (abandoned mineshaft, jungle temple, spawn bonus chest, underwater ruin big)
+Mixin: 0 (no mixin json, no org/spongepowered reference); access transformer file present
+key bindings: 0 (no KeyMapping class reference in any class)
+config: divinerpg-client.toml (welcomeMessage, hideArcanaBar, arcanaX, arcanaY), divinerpg-common.toml (maxArcana, allureMaxMobs, and in 1.10.7.5 saferVetheanInventory, in 1.10.7.6 experimentalInventory)
+jar size: 28,016,649 bytes (1.10.7.5), 28,016,681 bytes (1.10.7.6)
+
+Installed for scale (same method, played-instance jars):
+The Aether 1.5.2: 1 dimension, 4 biomes, 10 structure json, 34 NBT, 371 recipes, 342 advancements, 39.7 MB
+The Twilight Forest 4.3.2508: 1 dimension, 21 biomes, 16 structure json, 65 NBT, 444 recipes, 321 advancements, 23.3 MB
+Deeper and Darker 1.3.3: 1 dimension, 4 biomes, 1 structure json, 63 NBT, 376 recipes, 253 advancements, 17.8 MB
+
+Other candidates read the same way (Modrinth jars, Forge 1.20.1):
+The Undergarden 0.8.14: 1 dimension, 16 biomes, 2 structure json, 48 NBT, 1 Mixin config
+Blue Skies 1.3.31: 2 dimensions (everbright, everdawn), 23 biomes, 14 structure json, 569 NBT, 1 Mixin config, requires structure_gel [2.13.0,]
+Advent of Ascension 3.7.1: 6 dimensions plus a precasia_backup file (barathos, deeplands, lborean, lelyetia, nowhere, precasia), 19 biomes, 25 structure json, 322 NBT, 1 Mixin config, requires geckolib [4.3,)
+Eternal Tales 1.7.20.16: 9 dimensions (comets, gardens_of_eden, kingdom_of_amber, lands_of_karvat, purgatorium, rayana, ultimate_world, unahzaal_multiverse, volcanech), 51 biomes, 35 structure json, 715 NBT, no Mixin config, no required library

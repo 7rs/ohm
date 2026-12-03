@@ -1,0 +1,11 @@
+candidate rows: 15; installed rows: 5066; jars: 191
+hard conflicts: 0; same method with a different call (Redirect/ModifyConstant): 0; shared hooks (counted per installed jar only): 7
+--- hard conflicts
+none
+--- same method, different call (not hard)
+none
+--- per installed jar (hard, shared)
+aether-1.20.1-1.5.2-neoforge.jar	0	4
+ad_astra-forge-1.20.1-1.15.20.jar	0	1
+hbm_m-0.3.0-beta.2+1.20.1-forge.jar	0	1
+witherreincarnated-1.20.1-1.0.5.jar	0	1
