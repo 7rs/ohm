@@ -57,10 +57,10 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | Platform | Command |
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id Git.Git --source winget` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey | `choco install git` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install git` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install git` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install git` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Chocolatey](https://chocolatey.org/install) | `choco install git` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Scoop](https://scoop.sh/) (community) | `scoop install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) [Homebrew](https://brew.sh/) | `brew install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) [MacPorts](https://www.macports.org/install.php) | `sudo port install git` |
    | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Xcode Command Line Tools | `xcode-select --install` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
    | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
@@ -78,11 +78,11 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | Platform | Command |
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id GoLang.Go` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install go` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install golang` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install go` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install go` |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Snap | `sudo snap install --classic go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Scoop](https://scoop.sh/) (community) | `scoop install go` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Chocolatey](https://chocolatey.org/install) (community) | `choco install golang` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) [Homebrew](https://brew.sh/) | `brew install go` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) [MacPorts](https://www.macports.org/install.php) | `sudo port install go` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [Snap](https://snapcraft.io/docs/installing-snapd) | `sudo snap install --classic go` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install golang-go` |
    | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install golang` |
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S go` |
@@ -117,10 +117,10 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | Platform | Command |
    | --- | --- |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact PrismLauncher.PrismLauncher` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
-   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install prismlauncher` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install --cask prismlauncher` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install PrismLauncher` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Scoop](https://scoop.sh/) (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
+   | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) [Chocolatey](https://chocolatey.org/install) (community) | `choco install prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) [Homebrew](https://brew.sh/) | `brew install --cask prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) [MacPorts](https://www.macports.org/install.php) | `sudo port install PrismLauncher` |
    | ![Linux](https://cdn.simpleicons.org/linux?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
 
    </details>
@@ -142,10 +142,9 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S jre17-openjdk-headless` |
    | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install java-17-openjdk-headless` |
    | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add openjdk17-jre-headless` |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install openjdk@17`, then add `$(brew --prefix openjdk@17)/bin` to `PATH` |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [SDKMAN!](https://sdkman.io/) | - |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [mise](https://mise.jdx.dev/) | - |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [asdf](https://asdf-vm.com/) | - |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [Homebrew](https://brew.sh/) | `brew install openjdk@17`, then add `$(brew --prefix openjdk@17)/bin` to `PATH` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [SDKMAN!](https://sdkman.io/) | `sdk install java <17.x.y-tem>` (the identifier is in `sdk list java`) |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [mise](https://mise.jdx.dev/) | `mise use --global java@temurin-17` |
 
    </details>
 
@@ -161,7 +160,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
    | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
    | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
-   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install git` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [Homebrew](https://brew.sh/) | `brew install git` |
 
    </details>
 
