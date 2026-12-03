@@ -198,11 +198,11 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 ### Memory on your PC
 
 1. In Prism Launcher, right-click the instance, choose **Edit** and open **Settings** > **Java**.
-2. Check **Memory** and set **Maximum memory allocation**, for example `8192` MiB.
+2. Check **Memory** and set **Maximum memory allocation** to 6144 to 12288 MiB (6 to 12 GB).
 
 ### Memory on your server
 
-Open `user_jvm_args.txt` in the server directory, uncomment the `-Xmx` line and set the maximum memory, for example:
+Open `user_jvm_args.txt` in the server directory, uncomment the `-Xmx` line and set the maximum memory to 6 to 12 GB, for example:
 
 ```
 -Xmx8G
