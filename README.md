@@ -27,6 +27,9 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 <details>
 <summary>Table of contents</summary>
 
+- [System Requirements](#system-requirements)
+  - [PC](#pc)
+  - [Server](#server)
 - [Installation](#installation)
   - [Get modpack file](#get-modpack-file)
   - [Install on your PC](#install-on-your-pc)
@@ -42,6 +45,32 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
   - [Benchmark](#benchmark)
 
 </details>
+
+## System Requirements
+
+### PC
+
+Every tier runs at stable 60 FPS with the default settings.
+
+| | Minimum | Normal | High |
+| --- | --- | --- | --- |
+| Shader pack | None | Mellow or Complementary Reimagined | BSL or Solas |
+| Processor | Intel Core i5-8400 / AMD Ryzen 5 2600 | Intel Core i5-10400 / AMD Ryzen 5 3600 | Intel Core i5-12400 / AMD Ryzen 5 5600 |
+| Memory | 12 GB (6 GB for the game) | 16 GB (8 GB for the game) | 32 GB (12 GB for the game) |
+| Graphics | NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560 (4 GB VRAM) | NVIDIA GeForce GTX 1660 / AMD Radeon RX 5500 XT (6 GB VRAM) | NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600 (8 GB VRAM) |
+| Storage | 10 GB free, SSD | 10 GB free, SSD | 10 GB free, SSD |
+| Software | Prism Launcher, Java 17, OpenGL 3.3 | Prism Launcher, Java 17, OpenGL 4.3 | Prism Launcher, Java 17, OpenGL 4.3 |
+
+### Server
+
+The server runs at stable 20 TPS with the default settings.
+
+| | Requirement |
+| --- | --- |
+| Processor | 4 cores, Intel Core i5-10400 / AMD Ryzen 5 3600 or better |
+| Memory | 8 GB (6 GB for the server) |
+| Storage | 10 GB free, SSD |
+| Software | 64-bit Linux, Java 17, Git |
 
 ## Installation
 
