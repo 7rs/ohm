@@ -25,7 +25,6 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
 - [Installation](#installation)
   - [From GitHub Actions](#from-github-actions)
-  - [From a clone](#from-a-clone)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
 - [Update](#update)
@@ -44,10 +43,8 @@ Get the `.mrpack` from GitHub Actions or build it from a clone of this repositor
 
 Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
-### From a clone
-
 <details>
-<summary>Build the .mrpack from a clone</summary>
+<summary>From a clone</summary>
 
 Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz.infra.link/installation/).
 
@@ -127,7 +124,7 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 
 2. [Get the `.mrpack` (Installation).](#installation)
 3. In Prism Launcher, click **Add Instance**, choose **Import**, select the `.mrpack` file under **Local file** and click **OK**.
-4. Prism Launcher creates an instance with Minecraft 1.20.1 and Forge 47.4.28 and downloads the mods. Launch the instance.
+4. Launch the instance.
 
 ### Install on your server
 
