@@ -6,19 +6,19 @@ The enemies are strong, clever and many. There is a lot to learn. However, run t
 
 ### 🚀 Blazing Fast
 
-OHM includes mods that speed up rendering and processing, from loading to world generation. On top of that:
+OHM includes mods that optimize rendering and processing. It also:
 
-- It renders at a lower resolution and upscales the image with FSR.
-- The vanilla render distance is shortened, and far terrain is drawn as level-of-detail (LoD) chunks beyond it.
-- Video and shader settings are preset for performance from the first launch.
+- Lowers the resolution and upscales with FSR
+- Shortens the vanilla render distance and extends it with LoD
+- Tunes the default video and shader settings
 
 ### 🎮 Ultimate Gameplay Experience
 
-A minimap, recipe lookup, fast travel, vehicles, ships, aircraft and industrial mods broaden how you play. Above all, the pack removes everyday inconveniences: tooltips tell you what you are looking at, and key bindings and Japanese text are ready from the first launch. None of this makes the game easy. There is still plenty of rewarding work to do.
+Mods that add a minimap, a recipe viewer, modern vehicles and industry enhance the gameplay. Above all, it eliminates inconveniences. Of course, plenty of rewarding tasks remain.
 
 ### ✨ Lightweight But Realistic
 
-Shader packs for realistic effects such as shadows and reflections, from light to heavy, and resource packs with animations and new textures are included. The resource packs are enabled from the first launch. No shader pack is selected, so pick one in Video Settings. OHM aims for graphics that are realistic yet feasible, not ones that need a high-end PC like the latest AAA games.
+Shader packs with realistic effects such as shadows and reflections, and resource packs with animations and new textures, are included. The aim is achievable graphics, not graphics that need high-end hardware like the latest AAA games.
 
 ---
 
