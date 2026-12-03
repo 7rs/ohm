@@ -99,6 +99,7 @@ jobs:
           pattern: ohm-*
           path: dist
           merge-multiple: true
+          skip-decompress: true
 
       - name: Name the tag
         id: tag
