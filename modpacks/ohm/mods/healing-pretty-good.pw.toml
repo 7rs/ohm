@@ -1,0 +1,13 @@
+name = "Healing Pretty Good"
+filename = "healpgood-1.5.3-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XHAKyrZL/versions/5hpG2eFK/healpgood-1.5.3-all.jar"
+hash-format = "sha512"
+hash = "ad7ef4633f4445e50eeedd296ce1366c4586bd38c3bfdffd2b31b9793ee93d7403fcccdcddf756f5040ee04f2665af4a993ff81a819518a61f0c1bd88c29a995"
+
+[update]
+[update.modrinth]
+mod-id = "XHAKyrZL"
+version = "5hpG2eFK"

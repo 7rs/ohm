@@ -1,0 +1,7 @@
+candidate rows: 0; installed rows: 4997; jars: 190
+hard conflicts: 0; same method with a different call (Redirect/ModifyConstant): 0; shared hooks (counted per installed jar only): 0
+--- hard conflicts
+none
+--- same method, different call (not hard)
+none
+--- per installed jar (hard, shared)

@@ -1,0 +1,70 @@
+| file | in_vanilla | vanilla_events |
+| --- | --- | --- |
+| mob/drowned/convert1 | true | entity.zombie.converted_to_drowned |
+| mob/drowned/convert2 | true | entity.zombie.converted_to_drowned |
+| mob/drowned/convert3 | true | entity.zombie.converted_to_drowned |
+| mob/drowned/death1 | true | entity.drowned.death |
+| mob/drowned/death2 | true | entity.drowned.death |
+| mob/drowned/hurt1 | true | entity.drowned.hurt |
+| mob/drowned/hurt2 | true | entity.drowned.hurt |
+| mob/drowned/hurt3 | true | entity.drowned.hurt |
+| mob/drowned/idle1 | true | entity.drowned.ambient |
+| mob/drowned/idle2 | true | entity.drowned.ambient |
+| mob/drowned/idle3 | true | entity.drowned.ambient |
+| mob/drowned/idle4 | true | entity.drowned.ambient |
+| mob/drowned/idle5 | true | entity.drowned.ambient |
+| mob/drowned/water/death1 | true | entity.drowned.death_water |
+| mob/drowned/water/death2 | true | entity.drowned.death_water |
+| mob/drowned/water/hurt1 | true | entity.drowned.hurt_water |
+| mob/drowned/water/hurt2 | true | entity.drowned.hurt_water |
+| mob/drowned/water/hurt3 | true | entity.drowned.hurt_water |
+| mob/drowned/water/idle1 | true | entity.drowned.ambient_water |
+| mob/drowned/water/idle2 | true | entity.drowned.ambient_water |
+| mob/drowned/water/idle3 | true | entity.drowned.ambient_water |
+| mob/drowned/water/idle4 | true | entity.drowned.ambient_water |
+| mob/endermen/death | true | entity.enderman.death |
+| mob/endermen/hit1 | true | entity.enderman.hurt |
+| mob/endermen/hit2 | true | entity.enderman.hurt |
+| mob/endermen/hit3 | true | entity.enderman.hurt |
+| mob/endermen/hit4 | true | entity.enderman.hurt |
+| mob/endermen/idle1 | true | entity.enderman.ambient |
+| mob/endermen/idle2 | true | entity.enderman.ambient |
+| mob/endermen/idle3 | true | entity.enderman.ambient |
+| mob/endermen/idle4 | true | entity.enderman.ambient |
+| mob/endermen/idle5 | true | entity.enderman.ambient |
+| mob/endermen/scream1 | true | entity.enderman.scream |
+| mob/endermen/scream2 | true | entity.enderman.scream |
+| mob/endermen/scream3 | true | entity.enderman.scream |
+| mob/endermen/scream4 | true | entity.enderman.scream |
+| mob/endermen/stare | true | entity.enderman.stare |
+| mob/husk/death1 | true | entity.husk.death |
+| mob/husk/death2 | true | entity.husk.death |
+| mob/husk/hurt1 | true | entity.husk.hurt |
+| mob/husk/hurt2 | true | entity.husk.hurt |
+| mob/husk/idle1 | true | entity.husk.ambient |
+| mob/husk/idle2 | true | entity.husk.ambient |
+| mob/husk/idle3 | true | entity.husk.ambient |
+| mob/husk/step1 | true | entity.husk.step |
+| mob/husk/step2 | true | entity.husk.step |
+| mob/husk/step3 | true | entity.husk.step |
+| mob/husk/step4 | true | entity.husk.step |
+| mob/husk/step5 | true | entity.husk.step |
+| mob/zombie/death | true | entity.zombie.death |
+| mob/zombie/hurt1 | true | entity.zombie.hurt |
+| mob/zombie/hurt2 | true | entity.zombie.hurt |
+| mob/zombie/metal1 | true | entity.zombie.attack_iron_door |
+| mob/zombie/metal2 | true | entity.zombie.attack_iron_door |
+| mob/zombie/metal3 | true | entity.zombie.attack_iron_door |
+| mob/zombie/say1 | true | entity.zombie.ambient |
+| mob/zombie/say2 | true | entity.zombie.ambient |
+| mob/zombie/say3 | true | entity.zombie.ambient |
+| mob/zombie/step1 | true | entity.zombie.step, entity.zombie_villager.step |
+| mob/zombie/step2 | true | entity.zombie.step, entity.zombie_villager.step |
+| mob/zombie/step3 | true | entity.zombie.step, entity.zombie_villager.step |
+| mob/zombie/step4 | true | entity.zombie.step, entity.zombie_villager.step |
+| mob/zombie/step5 | true | entity.zombie.step, entity.zombie_villager.step |
+| mob/zombie/wood1 | true | entity.zombie.attack_wooden_door |
+| mob/zombie/wood2 | true | entity.zombie.attack_wooden_door |
+| mob/zombie/wood3 | true | entity.zombie.attack_wooden_door |
+| mob/zombie/wood4 | true | entity.zombie.attack_wooden_door |
+| mob/zombie/woodbreak | true | entity.wither.break_block, entity.zombie.break_wooden_door |

@@ -1,0 +1,48 @@
+=== ExtraSounds vs Sounds: same target class (method overlap marked *)
+ChatComponent | ES Inject:addMessage,Inject:scrollChat | Sounds Inject:render,Inject:addMessage
+LocalPlayer | ES Inject:startUsingItem,Inject:stopUsingItem,Inject:drop,Inject:removeEffectNoUpdate | Sounds Inject:dropSelectedItem
+Minecraft | ES Inject:handleKeybinds,Inject:setScreen | Sounds Inject:setScreen
+SoundOptionsScreen | ES Inject:init | Sounds Inject:init
+CreativeModeInventoryScreen | ES Inject:slotClicked,Inject:mouseReleased | Sounds Inject:search,Inject:onMouseClick,ModifyExpressionValue:onMouseClick
+AbstractContainerScreen | ES Inject:mouseDragged | Sounds Inject:mouseDragged
+CreativeModeInventoryScreen$ItemPickerMenu | ES Inject:scrollTo | Sounds Inject:setCursorStack,Inject:scrollItems
+ChatScreen | ES Inject:init,Inject:moveInHistory | Sounds Inject:keyPressed
+=== Sounds/ExtraSounds/AmbientSounds vs installed (same target AND same method), aggregated
+extrasounds: 22
+extrasounds Inject MultiPlayerGameMode.performUseItemOn <> punchy-moves-1.0.9b-forge Inject
+extrasounds Inject Minecraft.handleKeybinds <> punchy-3.2b-forge-1.20.1 Inject
+extrasounds Inject Minecraft.handleKeybinds <> rrls-4.0.6.1+mc1.20.1-for WrapOperation
+extrasounds Inject Minecraft.handleKeybinds <> Steam_Rails-1.7.3+forge-m Inject
+extrasounds Inject Minecraft.handleKeybinds <> superbwarfare-0.8.9.2-mc1 Inject
+extrasounds Inject Minecraft.setScreen <> punchy-3.2b-forge-1.20.1 Inject
+extrasounds Inject Minecraft.setScreen <> seamless-loading-screen-2 ModifyVariable
+extrasounds Inject Minecraft.setScreen <> seamless-loading-screen-2 Inject
+extrasounds Inject Minecraft.setScreen <> smallships-2.0.2-forge-1. Inject
+extrasounds Inject SoundOptionsScreen.init <> VanillaBackport-forge-1.2 Inject
+extrasounds Inject MouseHandler.onScroll <> smallships-2.0.2-forge-1. Inject
+extrasounds Inject KeyboardHandler.keyPress <> chloride-FORGE-mc1.20.1-v Inject
+extrasounds Inject KeyboardHandler.keyPress <> DebugKeybind-5.0.0 ModifyArg
+extrasounds Inject KeyboardHandler.keyPress <> DebugKeybind-5.0.0 Inject
+extrasounds Inject KeyboardHandler.keyPress <> punchy-moves-1.0.9b-forge Inject
+extrasounds Inject KeyboardHandler.keyPress <> smallships-2.0.2-forge-1. Inject
+extrasounds Inject MouseHandler.onPress <> punchy-moves-1.0.9b-forge Inject
+extrasounds Inject MouseHandler.onPress <> smallships-2.0.2-forge-1. Inject
+extrasounds Inject CreativeModeInventoryScreen.slotClicked <> punchy-3.2b-forge-1.20.1 Inject
+extrasounds Inject CreativeModeInventoryScreen.slotClicked <> punchy-moves-1.0.9b-forge Inject
+extrasounds Inject CreativeModeInventoryScreen.mouseReleased <> punchy-3.2b-forge-1.20.1 Inject
+extrasounds Inject AbstractContainerScreen.mouseDragged <> punchy-3.2b-forge-1.20.1 Inject
+sounds: 10
+sounds Inject SoundOptionsScreen.init <> VanillaBackport-forge-1.2 Inject
+sounds Inject TitleScreen.init <> IceAndFireCE-1.3.2-1.20.1 Inject
+sounds Inject TitleScreen.init <> Ixeris-4.6.11+1.20.1-forg Inject
+sounds Inject TitleScreen.init <> oculus-mc1.20.1-1.8.0 Inject
+sounds Inject AnvilScreen.keyPressed <> l2complements-2.6.1 Inject
+sounds Inject AbstractContainerScreen.mouseDragged <> punchy-3.2b-forge-1.20.1 Inject
+sounds Inject Minecraft.setScreen <> punchy-3.2b-forge-1.20.1 Inject
+sounds Inject Minecraft.setScreen <> seamless-loading-screen-2 ModifyVariable
+sounds Inject Minecraft.setScreen <> seamless-loading-screen-2 Inject
+sounds Inject Minecraft.setScreen <> smallships-2.0.2-forge-1. Inject
+ambientsounds: 0
+
+=== SPR SoundEvent.getRange / Entity.playSound / LocalPlayer.playSound / ClientLevel.tick installed hits
+

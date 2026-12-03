@@ -1,0 +1,38 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.EntityRenderDistMixin	net.minecraft.world.entity.Entity	CLASS				
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.EntityRenderDistMixin	net.minecraft.world.entity.Entity	Redirect	shouldRender	INVOKE	Lnet/minecraft/world/entity/Entity;shouldRenderAtSqrDistance(D)Z	adaptRenderDist
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.LevelRendererMixin	net.minecraft.client.renderer.LevelRenderer	CLASS				
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.LevelRendererMixin	net.minecraft.client.renderer.LevelRenderer	Redirect	renderChunkLayer	INVOKE	Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher$RenderChunk;getCompiledChunk()Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher$CompiledChunk;	on
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.LevelRendererMixin	net.minecraft.client.renderer.LevelRenderer	Redirect	renderChunkLayer	INVOKE	Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher$CompiledChunk;isEmpty(Lnet/minecraft/client/renderer/RenderType;)Z	on
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.SodiumGameOptionPagesMixin	me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages	CLASS				
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.SodiumGameOptionPagesMixin	me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages	Redirect	general	INVOKE	Lme/jellysquid/mods/sodium/client/gui/options/OptionGroup$Builder;add(Lme/jellysquid/mods/sodium/client/gui/options/Option;)Lme/jellysquid/mods/sodium/client/gui/options/OptionGroup$Builder;	initCompat
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.Sodiummixin	me.jellysquid.mods.sodium.client.render.chunk.occlusion.OcclusionCuller	CLASS				
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.Sodiummixin	me.jellysquid.mods.sodium.client.render.chunk.occlusion.OcclusionCuller	Inject	isWithinRenderDistance	HEAD		betterfps$renderdistance
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.VideoSettingsScreenMixin	net.minecraft.client.gui.screens.VideoSettingsScreen	CLASS				
+betterfpsdist-1.20.1-6.0.jar		com.betterfpsdist.mixin.VideoSettingsScreenMixin	net.minecraft.client.gui.screens.VideoSettingsScreen	Inject	init	INVOKE	Lnet/minecraft/client/gui/components/OptionsList;addSmall([Lnet/minecraft/client/OptionInstance;)V	on
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientBoundLevelChunkWIthLightPacketMixin	net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket	CLASS				
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientBoundLevelChunkWIthLightPacketMixin	net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket	Inject	handle(Lnet/minecraft/network/protocol/game/ClientGamePacketListener;)V	HEAD		save
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientOptionsMixin	net.minecraft.client.Options	CLASS				
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientOptionsMixin	net.minecraft.client.Options	Inject	load	HEAD		onInit
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientPlayNetHandlerMixin	net.minecraft.client.multiplayer.ClientPacketListener	CLASS				
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientPlayNetHandlerMixin	net.minecraft.client.multiplayer.ClientPacketListener	Redirect	handleSetChunkCacheRadius	INVOKE	Lnet/minecraft/network/protocol/game/ClientboundSetChunkCacheRadiusPacket;getRadius()I	onViewDistChange
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientPlayNetHandlerMixin	net.minecraft.client.multiplayer.ClientPacketListener	Redirect	handleLogin	INVOKE	Lnet/minecraft/network/protocol/game/ClientboundLoginPacket;chunkRadius()I	onJoinGame
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientPlayNetHandlerMixin	net.minecraft.client.multiplayer.ClientPacketListener	Inject	handleForgetLevelChunk	HEAD		onChunkUnload
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientPlayNetHandlerMixin	net.minecraft.client.multiplayer.ClientPacketListener	Inject	updateLevelChunk	HEAD		onChunkUpdate
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientTickHooks	net.minecraft.client.Minecraft	CLASS				
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientTickHooks	net.minecraft.client.Minecraft	Inject	tick	RETURN		onTick
+farsight-1.20.1-5.8.jar		com.farsight.mixin.ClientTickHooks	net.minecraft.client.Minecraft	Inject	updateLevelInEngines	HEAD		unOnload
+farsight-1.20.1-5.8.jar		com.farsight.mixin.SodiumGameOptionPagesMixin	me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages	CLASS				
+farsight-1.20.1-5.8.jar		com.farsight.mixin.SodiumGameOptionPagesMixin	me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages	ModifyConstant	lambda$general$0	CONSTANT	{'type': 'Lorg/spongepowered/asm/mixin/injection/Constant;', 'v': {'intValue': None}}	initCompat
+farsight-1.20.1-5.8.jar		com.farsight.mixin.SodiumGameOptionPagesMixin	me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages	ModifyConstant	lambda$general$3	CONSTANT	{'type': 'Lorg/spongepowered/asm/mixin/injection/Constant;', 'v': {'intValue': None}}	initCompat2
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ChunkLoadDebug	net.minecraft.server.level.ServerChunkCache	CLASS				
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ChunkLoadDebug	net.minecraft.server.level.ServerChunkCache	Inject	getChunkFutureMainThread	INVOKE	Lnet/minecraft/server/level/ServerLevel;getProfiler()Lnet/minecraft/util/profiling/ProfilerFiller;	cupboard$logChunkLoading
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.CommandExceptionLoggingMixin	net.minecraft.commands.Commands	CLASS				
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.CommandExceptionLoggingMixin	net.minecraft.commands.Commands	Redirect	performCommand	INVOKE	Lorg/slf4j/Logger;isDebugEnabled()Z	cupboard$logCommandError
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.EntityLoadMixin	net.minecraft.world.entity.Entity	CLASS				
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.EntityLoadMixin	net.minecraft.world.entity.Entity	Inject	load	INVOKE	Lnet/minecraft/world/entity/Entity;setYBodyRot(F)V	avoidLoadCrash
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.EntityLoadMixin	net.minecraft.world.entity.Entity	Inject	load	INVOKE	Lnet/minecraft/CrashReport;forThrowable(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;	skipLoadingErroringEntity
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ServerAddEntityMixin	net.minecraft.server.level.ServerLevel	CLASS				
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ServerAddEntityMixin	net.minecraft.server.level.ServerLevel	Inject	addEntity	HEAD		OnaddEntity
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ThreadingDetectorMixin	net.minecraft.util.ThreadingDetector	CLASS				
+cupboard-1.20.1-4.2.jar		com.cupboard.mixin.ThreadingDetectorMixin	net.minecraft.util.ThreadingDetector	Redirect	makeThreadingException	INVOKE	Ljava/util/stream/Stream;of([Ljava/lang/Object;)Ljava/util/stream/Stream;	cupboard$writeAllThreads

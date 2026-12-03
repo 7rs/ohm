@@ -1,0 +1,22 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.ChunkRenderingDataPreparerMixin	net.minecraft.client.renderer.LevelRenderer	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.ChunkRenderingDataPreparerMixin	net.minecraft.client.renderer.LevelRenderer	Redirect	initializeQueueForFullUpdate|getRelativeFrom|closeToBorder	FIELD	Lnet/minecraft/client/renderer/LevelRenderer;lastViewDistance:I	dynamicrender$visibleDistance
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.GameOptionsMixin	net.minecraft.client.Options	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.GameOptionsMixin	net.minecraft.client.Options	Inject	getEffectiveRenderDistance	RETURN		dynamicrender$limit
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.MinecraftTickMixin	net.minecraft.client.Minecraft	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.MinecraftTickMixin	net.minecraft.client.Minecraft	Inject	tick	TAIL		dynamicrender$onTick
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.OptionInstanceMixin	net.minecraft.client.OptionInstance	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.OptionInstanceMixin	net.minecraft.client.OptionInstance	Inject	set	HEAD		dynamicrender$keepPlayerOption
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.PlayerListMixin	net.minecraft.server.players.PlayerList	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.PlayerListMixin	net.minecraft.server.players.PlayerList	Inject	setViewDistance	HEAD		dynamicrender$keepViewDistance
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	me.jellysquid.mods.sodium.client.render.SodiumWorldRenderer	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer	Inject	setupTerrain|updateChunks	HEAD		dynamicrender$absorb
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	me.jellysquid.mods.sodium.client.render.SodiumWorldRenderer	Inject	setupTerrain|updateChunks	HEAD		dynamicrender$absorb
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.SodiumWorldRendererMixin	org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer	Inject	setupTerrain|updateChunks	HEAD		dynamicrender$absorb
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.VideoOptionsScreenMixin	net.minecraft.client.gui.screens.VideoSettingsScreen	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.VideoOptionsScreenMixin	net.minecraft.client.gui.screens.VideoSettingsScreen	Inject	init	INVOKE	Lnet/minecraft/client/gui/components/OptionsList;addSmall([Lnet/minecraft/client/OptionInstance;)V	dynamicrender$addOptions
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.WorldRendererMixin	net.minecraft.client.renderer.LevelRenderer	CLASS				
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.WorldRendererMixin	net.minecraft.client.renderer.LevelRenderer	Redirect	allChanged()V	INVOKE	Lnet/minecraft/client/Options;getEffectiveRenderDistance()I	dynamicrender$gridDistance
+drd-mc1.20.1-forge-1.0.4.jar		dev.bahanos.dynamicrender.mixin.WorldRendererMixin	net.minecraft.client.renderer.LevelRenderer	Redirect	setupRender	INVOKE	Lnet/minecraft/client/Options;getEffectiveRenderDistance()I	dynamicrender$reloadCheck

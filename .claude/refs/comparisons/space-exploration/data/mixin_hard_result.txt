@@ -1,0 +1,17 @@
+# mixin_hard.js: candidates vs 182 installed jars (instance ohm-1.0.0, all 182 metafile file names match)
+## cand
+both-redirect-type same method: 0
+overwrite on hooked method: 0
+## cand_cs21
+both-redirect-type same method: 0
+overwrite on hooked method: 0
+## cand_cosmic
+both-redirect-type same method: 4
+CosmicHorizons-0.1.0.0 Redirect net/minecraft/client/gui/screens/TitleScreen render Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V <-> rrls-4.0.6.1+mc1.20.1-forge ModifyConstant 
+CosmicHorizons-0.1.0.0 Redirect net/minecraft/client/renderer/entity/ItemEntityRenderer render Lnet/minecraft/world/entity/item/ItemEntity;getSpin(F)F <-> flerovium-forge-1.20.1-1.2.19-all Redirect Lnet/minecraft/client/renderer/entity/ItemEntityRenderer;getRenderAmount(Lnet/minecraft/world/item/ItemStack;)I
+CosmicHorizons-0.1.0.0 Redirect net/minecraft/client/renderer/entity/ItemEntityRenderer render Lnet/minecraft/world/entity/item/ItemEntity;getSpin(F)F <-> flerovium-forge-1.20.1-1.2.19-all Redirect Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+CosmicHorizons-0.1.0.0 ModifyConstant net/minecraft/client/Camera setup  <-> ShoulderSurfing-Forge-1.20.1-5.3.1 Redirect Lnet/minecraft/client/Camera;move(DDD)V
+overwrite on hooked method: 3
+CosmicHorizons-0.1.0.0 Inject net/minecraft/client/particle/ParticleEngine render AsyncParticles-20.1.4.4+1.20.1 Overwrite
+CosmicHorizons-0.1.0.0 Inject net/minecraft/client/particle/ParticleEngine render AsyncParticles-20.1.4.4+1.20.1 Overwrite
+CosmicHorizons-0.1.0.0 ModifyVariable net/minecraft/client/particle/ParticleEngine render AsyncParticles-20.1.4.4+1.20.1 Overwrite

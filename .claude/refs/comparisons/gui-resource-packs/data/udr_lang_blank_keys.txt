@@ -1,0 +1,5 @@
+Unique Dark Refined 1.9 (1.20.1), assets/minecraft/lang/en_us.json (130 files, one per language; ja_jp has the same blanks and Japanese dispenser/dropper)
+Blank (empty string): container.chest, container.chestDouble, container.crafting, container.enchant, container.furnace, container.inventory, container.repair, container.shulkerBox, entity.minecraft.horse, entity.minecraft.donkey, entity.minecraft.mule, entity.minecraft.llama, entity.minecraft.trader_llama, entity.minecraft.camel
+Set: container.dispenser = Dispenser, container.dropper = Dropper
+Unique Dark 2.10 (1.20.1): 60 keys, 44 blank (adds container.barrel, beacon, blast_furnace, brewing, cartography_table, crafter, enderchest, grindstone_title, hopper, lectern, loom, smoker, stonecutter, upgrade, block.minecraft.beacon.primary/secondary, entity.minecraft.hopper_minecart, chest_minecart and the chest boats) plus coloured options.on/off, difficulty, graphics, narrator labels
+Japanese Language Pack (AzukiV57.zip, on top) has none of these keys in assets/minecraft/lang/ja_jp.json (checked), so it does not undo the blanks
