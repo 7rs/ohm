@@ -39,12 +39,8 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
 ### Get modpack file
 
-1. [Open the Build modpack workflow.](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml)
-2. Click **Run workflow** (above the list of runs, on the right).
-3. Set **Use workflow from** to `dev`.
-4. Click the green **Run workflow** button.
-5. Reload the page and click the newest **Build modpack** run in the list.
-6. Wait until the run finishes, then download `ohm-<commit>-modrinth.mrpack` under **Artifacts** at the bottom of the page.
+1. [Open the latest release.](https://github.com/7rs/ohm/releases/latest)
+2. Download `ohm-<tag>-modrinth.mrpack` (for example `ohm-0.1.0_1-modrinth.mrpack`) under **Assets**.
 
 <details>
 <summary>From a clone</summary>
@@ -95,13 +91,15 @@ Several shader packs are ready to pick (none is selected at first launch, and al
    go install github.com/packwiz/packwiz@latest
    ```
 
-4. Clone the repository and export:
+4. Clone the repository at a release and export:
 
    ```sh
-   git clone https://github.com/7rs/ohm.git
+   git clone --branch <tag> https://github.com/7rs/ohm.git
    cd ohm/modpacks/ohm
    packwiz modrinth export
    ```
+
+   [Use the name of a release for `<tag>`, for example `0.1.0_1`.](https://github.com/7rs/ohm/releases)
 
 </details>
 
@@ -143,23 +141,46 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
    </details>
 
-2. Install Forge:
+2. Install [Git](https://git-scm.com/install/).
+
+   <details>
+   <summary>Install Git with a package manager</summary>
+
+   | Platform | Command |
+   | --- | --- |
+   | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
+   | ![Fedora](https://cdn.simpleicons.org/fedora?size=16) DNF | `sudo dnf install git` |
+   | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
+   | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
+   | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
+
+   </details>
+
+3. Install Forge:
 
    ```sh
    curl -LO https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar
    java -jar forge-1.20.1-47.4.28-installer.jar --installServer
    ```
 
-3. [Download `packwiz-installer-bootstrap.jar` from the latest release into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest)
-4. Install the server-side mods and configs:
+4. [Download `packwiz-installer-bootstrap.jar` from the latest release into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest)
+5. Clone the repository at a release into the same directory:
 
    ```sh
-   java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/7rs/ohm/main/modpacks/ohm/pack.toml
+   git clone --branch <tag> https://github.com/7rs/ohm.git
+   ```
+
+   [Use the name of a release for `<tag>`, for example `0.1.0_1`.](https://github.com/7rs/ohm/releases)
+
+6. Install the server-side mods and configs from the clone:
+
+   ```sh
+   java -jar packwiz-installer-bootstrap.jar -g -s server ohm/modpacks/ohm/pack.toml
    ```
 
    `-g` turns off the GUI. `-s server` skips client-only mods.
 
-5. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
+7. Start the server with `run.sh` (`run.bat` on Windows), which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
 
 ## Update
 
@@ -172,8 +193,17 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 ### Update on your server
 
 1. Stop the server and back up the world.
-2. [Run the command of step 4 of Install on your server again in the server directory.](#install-on-your-server)
-3. Start the server.
+2. Check out the new release in the clone:
+
+   ```sh
+   git -C ohm fetch --tags
+   git -C ohm checkout <tag>
+   ```
+
+   [Use the name of the new release for `<tag>`.](https://github.com/7rs/ohm/releases)
+
+3. [Run the command of step 6 of Install on your server again in the server directory.](#install-on-your-server)
+4. Start the server.
 
 ## Contributing
 
