@@ -49,7 +49,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 <details>
 <summary>From a clone</summary>
 
-1. Install [Git](https://git-scm.com/install/).
+1. [Install Git.](https://git-scm.com/install/)
 
    <details>
    <summary>Install Git with a package manager</summary>
@@ -59,7 +59,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id Git.Git --source winget` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey | `choco install git` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install git` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install git` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install git` |
    | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install git` |
    | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Xcode Command Line Tools | `xcode-select --install` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install git` |
@@ -70,7 +70,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 
    </details>
 
-2. Install [Go](https://go.dev/doc/install) 1.23 or newer.
+2. [Install Go 1.23 or newer.](https://go.dev/doc/install)
 
    <details>
    <summary>Install Go with a package manager</summary>
@@ -80,7 +80,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact --id GoLang.Go` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop install go` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install golang` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install go` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install go` |
    | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install go` |
    | ![Linux](https://cdn.simpleicons.org/linux?size=16) Snap | `sudo snap install --classic go` |
    | ![Debian](https://cdn.simpleicons.org/debian?size=16) ![Ubuntu](https://cdn.simpleicons.org/ubuntu?size=16) APT | `sudo apt install golang-go` |
@@ -119,7 +119,7 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) WinGet | `winget install --exact PrismLauncher.PrismLauncher` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Scoop (community) | `scoop bucket add games`, then `scoop install prismlauncher` |
    | ![Windows](https://api.iconify.design/logos/microsoft-windows-icon.svg?height=16) Chocolatey (community) | `choco install prismlauncher` |
-   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) Homebrew | `brew install --cask prismlauncher` |
+   | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install --cask prismlauncher` |
    | ![macOS](https://cdn.simpleicons.org/apple/000000/white?size=16) MacPorts | `sudo port install PrismLauncher` |
    | ![Linux](https://cdn.simpleicons.org/linux?size=16) Flathub | `flatpak install flathub org.prismlauncher.PrismLauncher` (needs [Flathub](https://flathub.org/setup) enabled) |
 
@@ -131,10 +131,10 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 
 ### Install on your server
 
-1. Install Java 17.
+1. [Install Java 17.](https://adoptium.net/temurin/releases/?version=17)
 
    <details>
-   <summary>Install Java 17 with a package manager</summary>
+   <summary>Install Java 17 with a package manager or a version manager</summary>
 
    | Platform | Command |
    | --- | --- |
@@ -142,10 +142,14 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S jre17-openjdk-headless` |
    | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install java-17-openjdk-headless` |
    | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add openjdk17-jre-headless` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install openjdk@17`, then add `$(brew --prefix openjdk@17)/bin` to `PATH` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [SDKMAN!](https://sdkman.io/) | - |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [mise](https://mise.jdx.dev/) | - |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) [asdf](https://asdf-vm.com/) | - |
 
    </details>
 
-2. Install [Git](https://git-scm.com/install/).
+2. [Install Git.](https://git-scm.com/install/)
 
    <details>
    <summary>Install Git with a package manager</summary>
@@ -157,17 +161,17 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
    | ![Arch Linux](https://cdn.simpleicons.org/archlinux?size=16) Pacman | `sudo pacman -S git` |
    | ![openSUSE](https://cdn.simpleicons.org/opensuse?size=16) Zypper | `sudo zypper install git` |
    | ![Alpine Linux](https://cdn.simpleicons.org/alpinelinux?size=16) apk (as root) | `apk add git` |
+   | ![Linux](https://cdn.simpleicons.org/linux?size=16) Homebrew | `brew install git` |
 
    </details>
 
-3. Install Forge:
+3. [Download `forge-1.20.1-47.4.28-installer.jar` into your server directory.](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar) Then install Forge:
 
    ```sh
-   curl -LO https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar
    java -jar forge-1.20.1-47.4.28-installer.jar --installServer
    ```
 
-4. [Download `packwiz-installer-bootstrap.jar` from the latest release into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest)
+4. [Download `packwiz-installer-bootstrap.jar` from the releases page into the same directory.](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
 5. Clone the repository at a release into the same directory:
 
    ```sh
