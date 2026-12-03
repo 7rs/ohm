@@ -39,7 +39,14 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
 ### Get modpack file
 
-Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
+1. [Open the Build modpack workflow.](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml)
+2. Click **Run workflow** (above the list of runs, on the right).
+3. Set **Use workflow from** to `dev`.
+4. Click the green **Run workflow** button.
+5. Reload the page and click the newest **Build modpack** run in the list.
+6. Wait until the run finishes, then download `ohm-<commit>-modrinth.mrpack` under **Artifacts** at the bottom of the page.
+
+The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
 <details>
 <summary>From a clone</summary>
