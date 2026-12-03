@@ -31,6 +31,9 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
   - [Get modpack file](#get-modpack-file)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
+- [Configuration](#configuration)
+  - [Memory on your PC](#memory-on-your-pc)
+  - [Memory on your server](#memory-on-your-server)
 - [Update](#update)
   - [Update on your PC](#update-on-your-pc)
   - [Update on your server](#update-on-your-server)
@@ -188,7 +191,22 @@ Shader packs with realistic effects such as shadows and reflections, and resourc
 
    `-g` turns off the GUI. `-s server` skips client-only mods.
 
-7. Start the server with `run.sh`, which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. Set memory in `user_jvm_args.txt`.
+7. Start the server with `run.sh`, which the Forge installer created. The first start stops after it writes `eula.txt`: set `eula=true` and start again. [Set the memory (Configuration).](#memory-on-your-server)
+
+## Configuration
+
+### Memory on your PC
+
+1. In Prism Launcher, right-click the instance, choose **Edit** and open **Settings** > **Java**.
+2. Check **Memory** and set **Maximum memory allocation**, for example `8192` MiB.
+
+### Memory on your server
+
+Open `user_jvm_args.txt` in the server directory, uncomment the `-Xmx` line and set the maximum memory, for example:
+
+```
+-Xmx8G
+```
 
 ## Update
 
