@@ -8,6 +8,7 @@
       "exclude": [
         "refs/heads/main",
         "refs/heads/dev",
+        "refs/heads/release",
         "refs/heads/mod/*",
         "refs/heads/ci/*",
         "refs/heads/feat/*"
