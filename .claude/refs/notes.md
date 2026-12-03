@@ -141,7 +141,7 @@ Chosen by the user after the first batch (evidence: `.claude/refs/comparisons/co
 
 The user proposed 19 content mods (`.claude/refs/comparisons/content-additions/`). Update this list when the user decides.
 
-- Wither Storm: do not add. Open reports with Oculus, Embeddium and Distant Horizons on 1.20.1 Forge.
+- Wither Storm (Cracker's Wither Storm Mod 4.2.1): not added; decision pending (user). Open reports on this stack, in the mod's own tracker `nonamecrackers2/crackers-wither-storm-mod`: #2505 (the storm vanishes with Distant Horizons; no fix) and #2293 (distant render layers break with Oculus; no maintainer reply). The user asked to add it on 2026-12-03 and accepts that the rendering is untried; `.claude/refs/comparisons/crackers-wither-storm/` recommends hold and a scratch-instance test first (Distant Horizons 3.3.3, Oculus 1.8.0, Embeddium 0.3.31, each shader pack, `distantRenderer` on and off). The jar is clean: Forge 1.20.1, no GeckoLib, side both, no key binding, 0 hard Mixin conflicts against 196 jars. If added: keep `shouldChunkLoadWhenNoPlayers` and `autoSpawnWitherStorm` false, decide the world-damage keys, put a client value in `config/`, and mind the resource pack order (Mod Resources at the top).
 - Ice and Fire: if added, prefer Ice and Fire Community Edition (`iceandfire-ce`, not save-compatible with the original). The original has only a beta and an open Distant Horizons crash. It needs Uranus (and Architectury) and Jupiter instead of Citadel.
 - Ars Nouveau: not chosen (Iron's Spells and Botania were).
 - Vanilla Backport and Superb Warfare were decided later the same day: see "Second batch" above.

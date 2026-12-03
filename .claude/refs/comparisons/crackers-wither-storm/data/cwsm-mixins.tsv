@@ -1,0 +1,169 @@
+jar	nested	mixin_class	target_class	kind	method_patterns	at_values	at_targets	java_method
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBlockModelRenderer	net.minecraft.client.renderer.block.ModelBlockRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBlockModelRenderer	net.minecraft.client.renderer.block.ModelBlockRenderer	Invoker	callCalculateShape			callCalculateShape
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	Accessor	getActivityRequirements			getActivityRequirements
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	Accessor	getActivityMemoriesToEraseWhenStopped			getActivityMemoriesToEraseWhenStopped
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	Accessor	getMemories			getMemories
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	Accessor	getSensors			getSensors
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinBrain	net.minecraft.world.entity.ai.Brain	Accessor	getCoreActivities			getCoreActivities
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCreeper	net.minecraft.world.entity.monster.Creeper	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCreeper	net.minecraft.world.entity.monster.Creeper	Accessor	setExplosionRadius			setExplosionRadius
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCreeper	net.minecraft.world.entity.monster.Creeper	Accessor	setMaxSwell			setMaxSwell
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getOrigin			getOrigin
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getDimensions			getDimensions
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getGrow			getGrow
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getMirror			getMirror
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getTexCoord			getTexCoord
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinCubeDefinition	net.minecraft.client.model.geom.builders.CubeDefinition	Accessor	getTexScale			getTexScale
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinEntityModelSet	net.minecraft.client.model.geom.EntityModelSet	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinEntityModelSet	net.minecraft.client.model.geom.EntityModelSet	Accessor	getRoots			getRoots
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinGameRenderer	net.minecraft.client.renderer.GameRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinGameRenderer	net.minecraft.client.renderer.GameRenderer	Invoker	callGetFov			callGetFov
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinJigsawPlacement	net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinJigsawPlacement	net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement	Invoker	addPieces			invokeAddPieces
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinLayerDefinition	net.minecraft.client.model.geom.builders.LayerDefinition	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinLayerDefinition	net.minecraft.client.model.geom.builders.LayerDefinition	Accessor	getMesh			getMesh
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinLightTexture	net.minecraft.client.renderer.LightTexture	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinLightTexture	net.minecraft.client.renderer.LightTexture	Accessor	getLightTexture			getLightTexture
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinModelPart	net.minecraft.client.model.geom.ModelPart	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinModelPart	net.minecraft.client.model.geom.ModelPart	Accessor	getChildren			getChildren
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinModelPart	net.minecraft.client.model.geom.ModelPart	Accessor	getCubes			getCubes
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinOverlayTexture	net.minecraft.client.renderer.texture.OverlayTexture	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinOverlayTexture	net.minecraft.client.renderer.texture.OverlayTexture	Accessor	getTexture			getTexture
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPartDefinition	net.minecraft.client.model.geom.builders.PartDefinition	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPartDefinition	net.minecraft.client.model.geom.builders.PartDefinition	Accessor	getCubes			getCubes
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPartDefinition	net.minecraft.client.model.geom.builders.PartDefinition	Accessor	getPartPose			getPartPose
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPhantom	net.minecraft.world.entity.monster.Phantom	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPhantom	net.minecraft.world.entity.monster.Phantom	Accessor	getMoveTargetPoint			getMoveTargetPoint
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPhantom	net.minecraft.world.entity.monster.Phantom	Accessor	setMoveTargetPoint			setMoveTargetPoint
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPhantom	net.minecraft.world.entity.monster.Phantom	Accessor	getAnchorPoint			getAnchorPoint
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPhantom	net.minecraft.world.entity.monster.Phantom	Accessor	setAnchorPoint			setAnchorPoint
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPostChain	net.minecraft.client.renderer.PostChain	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinPostChain	net.minecraft.client.renderer.PostChain	Accessor	getPasses			getPasses
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinShulkerBullet	net.minecraft.world.entity.projectile.ShulkerBullet	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinShulkerBullet	net.minecraft.world.entity.projectile.ShulkerBullet	Accessor	setFinalTarget			setFinalTarget
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinShulkerBullet	net.minecraft.world.entity.projectile.ShulkerBullet	Accessor	setCurrentMoveDirection			setCurrentMoveDirection
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinShulkerBullet	net.minecraft.world.entity.projectile.ShulkerBullet	Invoker	callSelectNextMoveDirection			callSelectNextMoveDirection
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinStructurePiecesBuilder	net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinStructurePiecesBuilder	net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder	Accessor	getPieces			getPieces
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinSynchedEntityData	net.minecraft.network.syncher.SynchedEntityData	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinSynchedEntityData	net.minecraft.network.syncher.SynchedEntityData	Accessor	getItemsById			getItemsById
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinSynchedEntityData	net.minecraft.network.syncher.SynchedEntityData	Accessor	getLock			getLock
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinZombieVillager	net.minecraft.world.entity.monster.ZombieVillager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinZombieVillager	net.minecraft.world.entity.monster.ZombieVillager	Accessor	getGossips			getGossips
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.IMixinZombieVillager	net.minecraft.world.entity.monster.ZombieVillager	Accessor	getTradeOffers			getTradeOffers
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinAbstractSkeleton	net.minecraft.world.entity.monster.AbstractSkeleton	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinAbstractSkeleton	net.minecraft.world.entity.monster.AbstractSkeleton	Inject	performRangedAttack	INVOKE	Lnet/minecraft/world/entity/LivingEntity;getX()D	performRangedAttackInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinAreaEffectCloud	net.minecraft.world.entity.AreaEffectCloud	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinAreaEffectCloud	net.minecraft.world.entity.AreaEffectCloud	Accessor	effects			witherstormmod$getEffects
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBee	net.minecraft.world.entity.animal.Bee	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBee	net.minecraft.world.entity.animal.Bee	Inject	isFlowerValid	HEAD		witherstormmod$checkIfFlowerValidForSickenedBee_isFlowerValid
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBeePollinateGoal	net.minecraft.world.entity.animal.Bee$BeePollinateGoal	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBeePollinateGoal	net.minecraft.world.entity.animal.Bee$BeePollinateGoal	Inject	findNearbyFlower	HEAD		witherstormmod$findSickenedBeeTaintableBlock_findNearbyFlower
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBellBlock	net.minecraft.world.level.block.BellBlock	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBellBlock	net.minecraft.world.level.block.BellBlock	Inject	onHit	INVOKE	Lnet/minecraft/world/entity/player/Player;awardStat(Lnet/minecraft/resources/ResourceLocation;)V	onHitInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBufferBuilder	com.mojang.blaze3d.vertex.BufferBuilder	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBufferBuilder	com.mojang.blaze3d.vertex.BufferBuilder	Accessor	buffer			witherstormmod$getBuffer
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinBufferBuilder	com.mojang.blaze3d.vertex.BufferBuilder	Accessor	buffer			witherstormmod$setBuffer
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	Redirect	getSkyColor	NEW	(DDD)Lnet/minecraft/world/phys/Vec3;	redirectGetSkyColor
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	Inject	getSkyDarken	RETURN		redirectGetSkyDarken
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	Redirect	getCloudColor	NEW	(DDD)Lnet/minecraft/world/phys/Vec3;	redirectGetCloudColor
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	Inject	shouldTickDeath	HEAD		shouldTickDeathHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinClientLevel	net.minecraft.client.multiplayer.ClientLevel	Accessor	getMinecraft			getMinecraft
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinCrossbowItem	net.minecraft.world.item.CrossbowItem	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinCrossbowItem	net.minecraft.world.item.CrossbowItem	Inject	getSupportedHeldProjectiles	HEAD		getSupportedHeldProjectilesHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinCrossbowItem	net.minecraft.world.item.CrossbowItem	Inject	shootProjectile	HEAD		shootProjectile
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinCubeMap	net.minecraft.client.renderer.CubeMap	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinCubeMap	net.minecraft.client.renderer.CubeMap	Accessor	getImages			getImages
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinDistanceManager	net.minecraft.server.level.DistanceManager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinDistanceManager	net.minecraft.server.level.DistanceManager	Accessor	getTickets			getTickets
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinDragonFireball	net.minecraft.world.entity.projectile.DragonFireball	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinDragonFireball	net.minecraft.world.entity.projectile.DragonFireball	Inject	onHit	INVOKE	Lnet/minecraft/world/entity/AreaEffectCloud;addEffect(Lnet/minecraft/world/effect/MobEffectInstance;)V	witherstormmod$addMobEffects_onHit
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinDragonFireball	net.minecraft.world.entity.projectile.DragonFireball	Inject	getTrailParticle	HEAD		witherstormmod$useCustomTrailParticle_getTrailParticle
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinEntityRenderDispatcher	net.minecraft.client.renderer.entity.EntityRenderDispatcher	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinEntityRenderDispatcher	net.minecraft.client.renderer.entity.EntityRenderDispatcher	Inject	renderHitbox	TAIL		witherstormmod$renderAdditionalHitboxes_renderHitbox
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinFallingBlock	net.minecraft.world.level.block.FallingBlock	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinFallingBlock	net.minecraft.world.level.block.FallingBlock	Invoker	callFalling			callFalling
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinFishingHook	net.minecraft.world.entity.projectile.FishingHook	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinFishingHook	net.minecraft.world.entity.projectile.FishingHook	Redirect	pullEntity	NEW	(DDD)Lnet/minecraft/world/phys/Vec3;	getPullEntityDelta
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGameRenderer	net.minecraft.client.renderer.GameRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGameRenderer	net.minecraft.client.renderer.GameRenderer	Inject	renderLevel	TAIL		renderLevelTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGameRenderer	net.minecraft.client.renderer.GameRenderer	Inject	bobView	TAIL		bobViewTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGameRenderer	net.minecraft.client.renderer.GameRenderer	Inject	close	TAIL		witherstormmod$shutdownRenderBufferer_close
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGui	net.minecraft.client.gui.Gui	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGui	net.minecraft.client.gui.Gui	ModifyArg	renderSpyglassOverlay	INVOKE	Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIFFIIII)V	renderSpyglassOverlayInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGui	net.minecraft.client.gui.Gui	Inject	renderSpyglassOverlay	TAIL		renderSpyglassOverlayTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinGui	net.minecraft.client.gui.Gui	Inject	tick()V	TAIL		tickTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinItemEntity	net.minecraft.world.entity.item.ItemEntity	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinItemEntity	net.minecraft.world.entity.item.ItemEntity	Redirect	tick	INVOKE	Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V	tick_makeItemFloatInVoid
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinItemInHandRenderer	net.minecraft.client.renderer.ItemInHandRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinItemInHandRenderer	net.minecraft.client.renderer.ItemInHandRenderer	Inject	renderArmWithItem	INVOKE	Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	renderArmWithItemInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLevelRenderer	net.minecraft.client.renderer.LevelRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLevelRenderer	net.minecraft.client.renderer.LevelRenderer	Inject	allChanged	TAIL		allChangedTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	<init>	TAIL		constructorTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	dropAllDeathLoot	INVOKE	Lnet/minecraft/world/entity/LivingEntity;dropExperience()V	witherstormmod$preventDrops_dropAllDeathLoot
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	checkTotemDeathProtection	INVOKE	Lnet/minecraft/world/entity/LivingEntity;setHealth(F)V	witherstormmod$setHasDeathProtection_checkTotemDeathProtection
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	checkTotemDeathProtection	TAIL		witherstormmod$evolveWitherStormIfDying_checkTotemDeathProtection
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	removeAllEffects	RETURN		witherstormmod$resetHasDeathProtection_removeAllEffects
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntity	net.minecraft.world.entity.LivingEntity	Inject	canAttack	HEAD		witherstormmod$preventCertainMobsFromAttackingSickenedMobs_canAttack
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntityAccessor	net.minecraft.world.entity.LivingEntity	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntityAccessor	net.minecraft.world.entity.LivingEntity	Accessor	lastHurtByPlayer			witherstormmod$getLastHurtByPlayer
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntityRenderer	net.minecraft.client.renderer.entity.LivingEntityRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinLivingEntityRenderer	net.minecraft.client.renderer.entity.LivingEntityRenderer	Inject	isEntityUpsideDown	HEAD		isEntityUpsideDownHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMob	net.minecraft.world.entity.Mob	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMob	net.minecraft.world.entity.Mob	Inject	checkAndHandleImportantInteractions	HEAD		checkAndHandleImportantInteractionsHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMob	net.minecraft.world.entity.Mob	Inject	isSunBurnTick	HEAD		isSunBurnTickHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMobEffect	net.minecraft.world.effect.MobEffect	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMobEffect	net.minecraft.world.effect.MobEffect	Redirect	applyInstantenousEffect	INVOKE	Lnet/minecraft/world/entity/LivingEntity;heal(F)V	redirectHeal
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMobEffect	net.minecraft.world.effect.MobEffect	Redirect	applyInstantenousEffect	INVOKE	Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z	redirectHurt
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMusicManager	net.minecraft.client.sounds.MusicManager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinMusicManager	net.minecraft.client.sounds.MusicManager	Inject	tick	HEAD		witherstormmod$stopCurrentMusicIfBossMusicPlaying_tick
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPanoramaRenderer	net.minecraft.client.renderer.PanoramaRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPanoramaRenderer	net.minecraft.client.renderer.PanoramaRenderer	ModifyConstant	render	CONSTANT	{'type': 'Lorg/spongepowered/asm/mixin/injection/Constant;', 'v': {'floatValue': None}}	modifyXOffset
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPigRenderer	net.minecraft.client.renderer.entity.PigRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPigRenderer	net.minecraft.client.renderer.entity.PigRenderer	Inject	getTextureLocation(Lnet/minecraft/world/entity/animal/Pig;)Lnet/minecraft/resources/ResourceLocation;	HEAD		getTextureLocationHead
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPlayer	net.minecraft.world.entity.player.Player	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPlayer	net.minecraft.world.entity.player.Player	Inject	wantsToStopRiding	HEAD		wantsToStopRiding
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPlayer	net.minecraft.world.entity.player.Player	Redirect	isScoping	INVOKE	Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z	redirectIsIsScoping
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPlayerItemInHandLayer	net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPlayerItemInHandLayer	net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer	Redirect	renderArmWithItem	INVOKE	Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z	redirectIsRenderArmWithItem
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPointedDripstoneBlock	net.minecraft.world.level.block.PointedDripstoneBlock	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPointedDripstoneBlock	net.minecraft.world.level.block.PointedDripstoneBlock	Invoker	callIsStalagmite			callIsStalagmite
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPointedDripstoneBlock	net.minecraft.world.level.block.PointedDripstoneBlock	Invoker	callSpawnFallingStalactite			callSpawnFallingStalactite
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPrimedTnt	net.minecraft.world.entity.item.PrimedTnt	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinPrimedTnt	net.minecraft.world.entity.item.PrimedTnt	ModifyVariable	tick	STORE		tickModifyFuse
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinRenderSystemAccessor	com.mojang.blaze3d.systems.RenderSystem	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinRenderSystemAccessor	com.mojang.blaze3d.systems.RenderSystem	Accessor	shaderLightDirections			witherstormmod$getShaderLightDirections
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinServerChunkCache	net.minecraft.server.level.ServerChunkCache	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinServerChunkCache	net.minecraft.server.level.ServerChunkCache	Accessor	getDistanceManager			getDistanceManager
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSnowball	net.minecraft.world.entity.projectile.Snowball	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSnowball	net.minecraft.world.entity.projectile.Snowball	Inject	onHitEntity	HEAD		onHitEntity
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSoundEngineAccessor	net.minecraft.client.sounds.SoundEngine	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSoundEngineAccessor	net.minecraft.client.sounds.SoundEngine	Accessor	queuedTickableSounds			witherstormmod$getQueuedTickableSounds
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSoundManagerAccessor	net.minecraft.client.sounds.SoundManager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSoundManagerAccessor	net.minecraft.client.sounds.SoundManager	Accessor	soundEngine			witherstormmod$getSoundEngine
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSplashManager	net.minecraft.client.resources.SplashManager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSplashManager	net.minecraft.client.resources.SplashManager	Inject	apply	TAIL		witherstormmod$addCustomSplashes$apply
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSwellGoal	net.minecraft.world.entity.ai.goal.SwellGoal	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSwellGoal	net.minecraft.world.entity.ai.goal.SwellGoal	Inject	canUse	INVOKE	Lnet/minecraft/world/entity/monster/Creeper;getTarget()Lnet/minecraft/world/entity/LivingEntity;	canUseInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinSwellGoal	net.minecraft.world.entity.ai.goal.SwellGoal	Inject	tick	HEAD		tickInvoke
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTextureAtlas	net.minecraft.client.renderer.texture.TextureAtlas	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTextureAtlas	net.minecraft.client.renderer.texture.TextureAtlas	Inject	upload	TAIL		uploadTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTitleScreen	net.minecraft.client.gui.screens.TitleScreen	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTitleScreen	net.minecraft.client.gui.screens.TitleScreen	Redirect	render	INVOKE	Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V	render_overridePanorama
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTrackedEntity	net.minecraft.server.level.ChunkMap$TrackedEntity	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinTrackedEntity	net.minecraft.server.level.ChunkMap$TrackedEntity	Inject	broadcast	TAIL		witherstormmod$copyVanillaAndSendToDistantRenderer_broadcast
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinVillager	net.minecraft.world.entity.npc.Villager	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar		nonamecrackers2.witherstormmod.mixin.MixinVillager	net.minecraft.world.entity.npc.Villager	Inject	registerBrainGoals	TAIL		registerBrainGoalsTail
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinBlockEntityType	net.minecraft.world.level.block.entity.BlockEntityType	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinBlockEntityType	net.minecraft.world.level.block.entity.BlockEntityType	Accessor	validBlocks			crackerslib$getValidBlocks
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinBlockEntityType	net.minecraft.world.level.block.entity.BlockEntityType	Accessor	validBlocks			crackerslib$setValidBlocks
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinGameRendererAccessor	net.minecraft.client.renderer.GameRenderer	CLASS				
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinGameRendererAccessor	net.minecraft.client.renderer.GameRenderer	Invoker	getFov			crackerslib$getFov
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinGameRendererAccessor	net.minecraft.client.renderer.GameRenderer	Accessor	zoom			crackerslib$getZoom
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinGameRendererAccessor	net.minecraft.client.renderer.GameRenderer	Accessor	zoomX			crackerslib$getZoomX
+cwsm/witherstormmod-1.20.1-4.2.1-all.jar	!crackerslib-forge-1.20.1-0.4.1.jar	nonamecrackers2.crackerslib.mixin.MixinGameRendererAccessor	net.minecraft.client.renderer.GameRenderer	Accessor	zoomY			crackerslib$getZoomY
