@@ -6,7 +6,7 @@ How to change this repository: branches, pull requests and merging. For building
 
 | Branch | Role | Direct push | Deletion |
 | --- | --- | --- | --- |
-| `main` | Released state. Servers install from `main/modpacks/ohm/pack.toml`. | Not allowed (enforced) | Not allowed (enforced) |
+| `main` | Released state. Every merge creates a tag and a release ([Releasing](#releasing)). | Not allowed (enforced) | Not allowed (enforced) |
 | `dev` | Integration of finished topics. | Allowed technically; by convention only for [documentation](#documentation) and [syncing with `main`](#syncing-dev-with-main) | Not allowed (enforced) |
 | `<prefix>/<name>` | One category of change. Short-lived. | Allowed | Deleted after merge |
 
@@ -50,8 +50,25 @@ A change to `mods/`, `resourcepacks/`, `shaderpacks/`, `config/` or `defaultconf
 1. Open a pull request from `dev` into `main`.
 2. The checks below are enforced: the pull request, a passing `build (modrinth)` and `build (curseforge)`.
 3. Merge with a merge commit. Do not squash or rebase: `dev` would diverge from `main`.
-4. `dev` is kept: it is protected from deletion, which also stops the automatic deletion of head branches.
-5. Sync `dev` with `main` ([Syncing dev with main](#syncing-dev-with-main)).
+4. The `release` job of the [Build modpack](.github/workflows/build-mrpack.yml) workflow creates the tag and the release ([Tags and releases](#tags-and-releases)).
+5. `dev` is kept: it is protected from deletion, which also stops the automatic deletion of head branches.
+6. Sync `dev` with `main` ([Syncing dev with main](#syncing-dev-with-main)).
+
+## Tags and releases
+
+Every merge into `main` creates a tag and a GitHub release. Nobody tags by hand.
+
+- The tag is `<version>_<n>`. `<version>` is the `version` in [`modpacks/ohm/pack.toml`](modpacks/ohm/pack.toml) at the merge commit. `<n>` counts the releases of that version from 1: the highest number among the tags `<version>_*`, plus 1. A new `version` starts again at 1.
+
+  | `version` | Tags in order |
+  | --- | --- |
+  | `0.1.0` | `0.1.0_1`, `0.1.0_2`, ... |
+  | `0.2.0` | `0.2.0_1`, ... |
+
+- Change `version` in a topic branch, together with the change that needs it. It may hold letters, digits, `.`, `+` and `-`, not `_`: the `build` job fails a pull request with another value.
+- The release carries `ohm-<tag>-modrinth.mrpack` and `ohm-<tag>-curseforge.zip`, the artifacts that the `build` job made for the merge commit, and generated notes.
+- A commit that already has a tag of its version gets no second release. If the `release` job failed, run the workflow on `main` again (**Actions → Build modpack → Run workflow**, branch `main`): it releases only a commit without a tag.
+- The README installs by tag: players download the `.mrpack` of a release, and a server clones the repository at a tag (`git clone --branch <tag>`).
 
 ## Syncing dev with main
 
