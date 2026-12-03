@@ -24,7 +24,7 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 <summary>Table of contents</summary>
 
 - [Installation](#installation)
-  - [From GitHub Actions](#from-github-actions)
+  - [Get modpack file](#get-modpack-file)
   - [Install on your PC](#install-on-your-pc)
   - [Install on your server](#install-on-your-server)
 - [Update](#update)
@@ -37,16 +37,12 @@ Several shader packs are ready to pick (none is selected at first launch, and al
 
 ## Installation
 
-Get the `.mrpack` from GitHub Actions or build it from a clone of this repository.
-
-### From GitHub Actions
+### Get modpack file
 
 Open the [Build modpack workflow](https://github.com/7rs/ohm/actions/workflows/build-mrpack.yml), pick a run, and download the `ohm-<commit>-modrinth.mrpack` artifact (job `build (modrinth)`). The `ohm-<commit>-curseforge.zip` artifact is the CurseForge format and is not used in this guide.
 
 <details>
 <summary>From a clone</summary>
-
-Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz.infra.link/installation/).
 
 1. Install [Git](https://git-scm.com/install/).
 
@@ -127,8 +123,6 @@ Requires Git, Go 1.23 or newer (it builds packwiz) and [packwiz](https://packwiz
 4. Launch the instance.
 
 ### Install on your server
-
-Use an empty server directory.
 
 1. Install Java 17.
 
