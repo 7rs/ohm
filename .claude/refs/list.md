@@ -19,19 +19,19 @@ Installed mods by category. The human-facing version with links and badges is th
 
 | Name | Slug | Source | Repository |
 | --- | --- | --- | --- |
+| IceAndFire Community Edition | iceandfire-ce | curseforge | github.com/IAFEnvoy/IceAndFire-CE |
+| L_Ender's Cataclysm | l_enders-cataclysm | modrinth | github.com/lender544/new1.20.1 |
 | Deeper and Darker | deeperdarker | modrinth | github.com/KyaniteMods/DeeperAndDarker |
+| Terramity | terramity | modrinth | - |
+| Mowzie's Mobs | mowzies-mobs | modrinth | github.com/BobMowzie/MowziesMobs |
 | End Remastered | endrem | modrinth | github.com/Jack-Bagel/End-Remastered |
+| Wither: Reincarnated | wither-reincarnated | modrinth | - |
 | True Ending - Ender Dragon Overhaul | true-ending | modrinth | - |
-| Zombie Awareness | zombie-awareness | modrinth | github.com/Corosauce/ZombieAwareness |
+| Enhanced Celestials 2: Default Lunar Events | enhanced-celestials-2-default-lunar-events | modrinth | - |
 | Clanging Howl | clanging-howl | curseforge | github.com/Polarice3/ClangingHowl |
 | L2 Hostility | l2hostility | modrinth | github.com/Minecraft-LightLand/L2Hostility |
 | Improved Mobs | improved-mobs | modrinth | github.com/Flemmli97/ImprovedMobs |
-| L_Ender's Cataclysm | l_enders-cataclysm | modrinth | github.com/lender544/new1.20.1 |
-| Mowzie's Mobs | mowzies-mobs | modrinth | github.com/BobMowzie/MowziesMobs |
-| IceAndFire Community Edition | iceandfire-ce | curseforge | github.com/IAFEnvoy/IceAndFire-CE |
-| Wither: Reincarnated | wither-reincarnated | modrinth | - |
-| Terramity | terramity | modrinth | - |
-| Enhanced Celestials 2: Default Lunar Events | enhanced-celestials-2-default-lunar-events | modrinth | - |
+| Zombie Awareness | zombie-awareness | modrinth | github.com/Corosauce/ZombieAwareness |
 
 ## Concepts/Mechanics
 
@@ -40,34 +40,34 @@ Installed mods by category. The human-facing version with links and badges is th
 | Create | create | modrinth | github.com/Creators-of-Create/Create |
 | Mekanism | mekanism | modrinth | github.com/mekanism/Mekanism |
 | Applied Energistics 2 | ae2 | modrinth | github.com/AppliedEnergistics/Applied-Energistics-2 |
+| Immersive Vehicles | immersive-vehicles | modrinth | github.com/DonBruce64/MinecraftTransportSimulator |
+| Immersive Aircraft | immersive-aircraft | modrinth | github.com/Luke100000/ImmersiveAircraft |
+| Small Ships | small-ships | modrinth | github.com/talhanation/smallships |
+| [TaCZ] Timeless and Classics Zero | timeless-and-classics-zero | modrinth | github.com/MCModderAnchor/TACZ |
+| Superb Warfare | superb-warfare | modrinth | github.com/Mercurows/SuperbWarfare |
+| Better Combat | better-combat | modrinth | github.com/ZsoltMolnarrr/BetterCombat |
+| ParCool! | parcool | modrinth | github.com/alRex-U/ParCool |
+| PlayerRevive | playerrevive | modrinth | github.com/CreativeMD/PlayerRevive |
 | Botania | botania | modrinth | github.com/VazkiiMods/Botania |
 | Iron's Spells 'n Spellbooks | irons-spells-n-spellbooks | modrinth | github.com/iron431/Irons-Spells-n-Spellbooks |
 | Occultism | occultism | modrinth | github.com/klikli-dev/occultism |
 | Goety - The Dark Arts | goety | modrinth | github.com/Polarice3/Goety-2 |
-| [TaCZ] Timeless and Classics Zero | timeless-and-classics-zero | modrinth | github.com/MCModderAnchor/TACZ |
-| Superb Warfare | superb-warfare | modrinth | github.com/Mercurows/SuperbWarfare |
-| Immersive Vehicles | immersive-vehicles | modrinth | github.com/DonBruce64/MinecraftTransportSimulator |
-| Immersive Aircraft | immersive-aircraft | modrinth | github.com/Luke100000/ImmersiveAircraft |
-| Small Ships | small-ships | modrinth | github.com/talhanation/smallships |
-| ParCool! | parcool | modrinth | github.com/alRex-U/ParCool |
 | Touhou Little Maid | touhou-little-maid | modrinth | github.com/TartaricAcid/TouhouLittleMaid |
-| Better Combat | better-combat | modrinth | github.com/ZsoltMolnarrr/BetterCombat |
-| PlayerRevive | playerrevive | modrinth | github.com/CreativeMD/PlayerRevive |
 
 ## Item/Mob
 
 | Name | Slug | Source | Repository |
 | --- | --- | --- | --- |
-| Guard Villagers | guard-villagers | modrinth | github.com/seymourimadeit/guardvillagers |
-| Waystones | waystones | modrinth | github.com/TwelveIterations/Waystones |
 | Simply Swords | simply-swords | modrinth | github.com/Sweenus/SimplySwords |
-| Doggy Talents Next | doggy-talents-next | modrinth | github.com/DashieDev/DoggyTalentsNext |
 | Spartan Shields | spartan-shields | modrinth | github.com/ObliviousSpartan/SpartanShields |
+| Medical Remedies | medical-remedies | modrinth | github.com/MarbledHubb-Studios/Medical-Remedies |
+| Healing Pretty Good | healing-pretty-good | modrinth | github.com/Deadlydiamond98/HealingPrettyGood |
+| Heart Crystals | heart-crystals | modrinth | github.com/n643064/HeartCrystals |
 | Sophisticated Backpacks | sophisticated-backpacks | modrinth | github.com/P3pp3rF1y/SophisticatedBackpacks |
 | Storage Drawers | storagedrawers | modrinth | github.com/jaquadro/StorageDrawers |
-| Medical Remedies | medical-remedies | modrinth | github.com/MarbledHubb-Studios/Medical-Remedies |
-| Heart Crystals | heart-crystals | modrinth | github.com/n643064/HeartCrystals |
-| Healing Pretty Good | healing-pretty-good | modrinth | github.com/Deadlydiamond98/HealingPrettyGood |
+| Waystones | waystones | modrinth | github.com/TwelveIterations/Waystones |
+| Doggy Talents Next | doggy-talents-next | modrinth | github.com/DashieDev/DoggyTalentsNext |
+| Guard Villagers | guard-villagers | modrinth | github.com/seymourimadeit/guardvillagers |
 
 ## Addon/Plugin
 
@@ -76,16 +76,16 @@ Installed mods by category. The human-facing version with links and badges is th
 | Create Crafts & Additions | createaddition | modrinth | github.com/mrh0/createaddition |
 | Create: Steam 'n' Rails | create-steam-n-rails | modrinth | github.com/Layers-of-Railways/Railway |
 | Mekanism Generators | mekanism-generators | modrinth | github.com/mekanism/Mekanism |
-| [TACZ] LesRaisins Tactical Equipements | lr-tactical | modrinth | github.com/LesRaisins-Studios/LesRaisins-Tactical-Equipements |
-| Knifes pack from cs2 | knifes-pack-from-cs2 | modrinth | - |
-| [TACZ] DeltaForce Melee Pack | deltaforce-melee-pack | modrinth | - |
-| Touhou Little Maid: Spell | touhou-little-maid-spell | modrinth | github.com/yimeng261/Touhou-Little-Maid-Spell |
-| Simple Enemy | simple-enemy | modrinth | github.com/NekoYuni/Simple-Enemy-Mod-Public |
-| [TaCZ/SBW] Combined Arms | tacz-combined-arms | modrinth | github.com/NeoAlive/tacz-simple-enemies-vehicular-warfare |
-| TACZ-Sound Attracts Zombies | tacz-sound-attracts-zombies | modrinth | - |
 | Immersive Vehicles - Official Content Pack [OCP] | immersive-vehicles-official-content-pack | modrinth | github.com/DonBruce64/MTSOfficialPack |
 | GT CRAFT [IV/MTS] | gt-craft-ivmts | modrinth | - |
 | Man of Many Planes | man-of-many-planes | modrinth | github.com/Luke100000/Man-of-Many-Planes |
+| [TACZ] LesRaisins Tactical Equipements | lr-tactical | modrinth | github.com/LesRaisins-Studios/LesRaisins-Tactical-Equipements |
+| Knifes pack from cs2 | knifes-pack-from-cs2 | modrinth | - |
+| [TACZ] DeltaForce Melee Pack | deltaforce-melee-pack | modrinth | - |
+| TACZ-Sound Attracts Zombies | tacz-sound-attracts-zombies | modrinth | - |
+| Simple Enemy | simple-enemy | modrinth | github.com/NekoYuni/Simple-Enemy-Mod-Public |
+| [TaCZ/SBW] Combined Arms | tacz-combined-arms | modrinth | github.com/NeoAlive/tacz-simple-enemies-vehicular-warfare |
+| Touhou Little Maid: Spell | touhou-little-maid-spell | modrinth | github.com/yimeng261/Touhou-Little-Maid-Spell |
 | Maid Useful Task | maid-useful-task | modrinth | github.com/zxy19/maid_useful_task |
 
 ## Change
