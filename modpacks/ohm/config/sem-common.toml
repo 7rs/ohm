@@ -1,2 +1,5 @@
 [ai_difficulty]
 	difficulty = "ADVANCED"
+
+[tactical_ai_phase_4]
+	enableSemTickProfiler = false

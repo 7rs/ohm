@@ -302,7 +302,7 @@ Nothing is shipped. The defaults of `quick-pack.json` are `removeLoadingOverlayF
 
 ### Entity Model Features, Entity Texture Features, EntityModelShaderFix
 
-Added 2026-11-23. Nothing is shipped. The defaults were read from the jars and already switch the main features on:
+Added 2026-11-23. Nothing was shipped until 2026-12-06; since then one EMF key is a first-launch default (see "CPU tuning of 2026-12-06"). The defaults were read from the jars and already switch the main features on:
 
 - ETF: `enableCustomTextures`, `enableEmissiveTextures` and `enableBlinking` are `true`.
 - EMF: `allowedCEM` is `ALL` (custom models on). `animationLODDistance` is 20 blocks, `animationFrameSkipDuringIrisShadowPass` is `true`.
@@ -339,6 +339,7 @@ File: `config/bedrockoid-config.toml` (enforced: it changes world generation). A
 | Key | Value | Reason |
 | --- | --- | --- |
 | `flags.bedrockoid.fallenTrees` | `false` | Vanilla Backport also generates fallen trees (`fallen_trees` in its own config, left on). Bedrockoid's `FallenTreeBiomeModifier` reads this flag, so the biome modifier does nothing and only Vanilla Backport's fallen trees appear. Chosen by the user (2026-11-24). |
+| `flags.bedrockoid.snowSpawnsUnderTrees` | `false` | With `true` (the default) Bedrockoid's level tick walks every ticking chunk a second time while it rains, to lay snow under trees. Chosen by the user for CPU (2026-12-06). No snow layer forms under trees. |
 
 ### Almost Unified, Almost Unify Everything, Vanilla Backport, TACZ-Sound Attracts Zombies, Superb Warfare
 
@@ -498,6 +499,28 @@ Chosen by the user on 2026-12-06 after the audit of the gameplay mods (`.claude/
 - The Curios file does not exist until Curios writes it; the pack's file is in place at import, and Forge fills the other keys of the spec.
 - "[TaCZ/SBW] PlayerRevive gun mod compitability" (added 2026-12-06): one key is shipped (table above). Its config is `config/playerrevive_compat-common.toml` (COMMON, section `[general]`): `canShootWhenDowned` `false` (a downed player cannot fire; `true` would undo the mod), `killDownedPlayerWithoutOnlineTeammates` `true` (a downed player who is in a vanilla team dies at once when no other member of that team is online; a maid does not count; a player in no team is never killed by it) and `stateSyncIntervalTicks` (how often the server re-sends the downed state). The comparison recommended `killDownedPlayerWithoutOnlineTeammates = false`, because here a maid revives a lone player, and the user chose it (2026-12-06). Combined Arms 0.1.8 has `pmcReviveForceSingleplayer` (default `true`, per-world server config), which makes PlayerRevive's bleed active for every player, so `bleedInSingleplayer = true` changes nothing while Combined Arms runs at its defaults; it stays shipped.
 - L2 Hostility: Dementor (legendary, `min_level` 150) also stops guns: non-magic damage d becomes log base `dementorDamageReductionBase` of d (default `2.0`; below the base it is d divided by the base). It stays on (the user asked what can be set, 2026-12-06): `allow_dementor`, `dementorDamageReductionBase`, `dementorDamageFactor` (`[traits]`), `allowLegendary`. Its level, weight and per-entity blacklist are data.
+
+### CPU tuning of 2026-12-06: L2 Hostility, Simple Enemy, Ice and Fire CE, Bedrockoid, Entity Model Features, Superb Warfare, TaCZ, Combined Arms
+
+Chosen by the user on 2026-12-06 from the read of the jars in `.claude/refs/issues.md` ("CPU cost read from the jars"). Nothing was measured or run. Keys and defaults were read from the jars.
+
+| File | Key | Value | Reason |
+| --- | --- | --- | --- |
+| `config/l2_configs/l2hostility-common.toml` | `[performance]` `auraEffectApplicationInterval` | `10` | Default 5 (range 1 to 1000). A mob with an aura trait scans the living entities around it at this interval; the effect it applies lasts 40 ticks, so it stays continuous. |
+| `config/sem-common.toml` | `[tactical_ai_phase_4]` `enableSemTickProfiler` | `false` | Default `true`. The profiler ran on every server tick and only the `/sem` test scenarios read it. |
+| `config/iceandfire/iaf-common.json` | `dragon.animalsFear` | `false` | Default `true`. It gave 18 animal types an avoid goal that lists every living entity in a box of 61 by 7 by 61 blocks. Animals no longer flee from dragons. `villagersFear` stays `true`. |
+| `config/bedrockoid-config.toml` | `flags.bedrockoid.snowSpawnsUnderTrees` | `false` | See Bedrockoid. |
+| `config/defaultoptions/extra/config/entity_model_features.json` | `retainDetailOnLowFps` | `false` | Default `true`. With `true`, below 59 FPS EMF skips fewer animation frames of distant mobs (the factor is multiplied by FPS / 60), which is when the skipping is needed most. |
+| `config/defaultoptions/extra/config/superbwarfare-client.toml` | `[display]` `enable_fire_flash_light` | `false` | Default `true`. Each shot asked the light engine to recheck block positions in front of the muzzle. The muzzle flash no longer lights the surroundings. |
+| `config/defaultoptions/extra/config/tacz-client.toml` | `[render]` `BulletHoleParticleLife` | `60` | Default 400 ticks. Bullet holes disappear after 3 seconds. |
+| `config/defaultoptions/extra/config/tacz-client.toml` | `[render]` `HitExtraParticleEnable` | `false` | Default `true`. The extra hit particles of a gun's display config are not spawned; the basic block-hit particles stay. |
+| `config/defaultoptions/extra/config/tacz_sewv-client.toml` | `[compat]` `semArmorLod` | `true` | Default `false`. The Bedrock armor models of Simple Enemy units beyond `semArmorLodDistance` (64 blocks, default) are not drawn. |
+
+- The first four files are enforced (`config/`): they change the server side or gameplay. The last four are client settings a player may change, so they are first-launch defaults: an instance that already has these files keeps them (delete the file or set the option in the game to get the value).
+- Ice and Fire CE writes `./config/iceandfire/iaf-common.json` through Jupiter 2.3.7. The file is a JSON object of groups (`dragon` is the id of `IafCommonConfig$DragonConfig`) that hold the entries by their key (`animalsFear`). Jupiter's decoder walks the entries of the file and sets the ones it knows (`AbstractConfigContainer$GroupsCodec.decode`, `ConfigGroup$EntriesCodec`), so a file with one key loads and the other keys keep their defaults (read from the jar and the library's source; not run).
+- EMF reads `<config dir>/entity_model_features.json` with Gson into an `EMFConfig` built by its constructor, so missing keys keep their defaults (`TConfigHandler.loadFromFile`).
+- TaCZ, Superb Warfare and Combined Arms register their CLIENT configs without a file name (`tacz-client.toml`, `superbwarfare-client.toml`, `tacz_sewv-client.toml`); Forge fills the missing keys with defaults.
+- Not shipped, still open with the user (2026-12-06): Zombie Awareness `tickRateAILoop`, Combined Arms `crew_ai.pathSearchesPerTick`, `crew_ai.groundFarLodBlocks` and `unit_lod.unitLodNearBlocks` / `unitLodFarBlocks`, Superb Warfare `projectile.max_projectile_chunks_loaded_each_tick`, Touhou Little Maid `MaidBackupIntervalSeconds` and `MaidGunLongDistance`, EMF `animationLODDistance`.
 
 ## Launcher
 

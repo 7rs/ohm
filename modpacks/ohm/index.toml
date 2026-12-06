@@ -6,7 +6,7 @@ hash = "4654987db8813e309f717d11af53efaa90fba4a225322ede1f1f930c4112aebe"
 
 [[files]]
 file = "config/bedrockoid-config.toml"
-hash = "f7491e0f61b0a687aacaa8ae7df0221083e21b274463db11d7f5b426463b59b0"
+hash = "f0ad743b6499aee3ea13e09e4ef8a9f2bb1f8b460cccf69b8b3358332f3303cc"
 
 [[files]]
 file = "config/chloride-client.toml"
@@ -37,6 +37,10 @@ file = "config/defaultoptions/extra/config/embeddium-options.json"
 hash = "9c73905c44dcc42f2e12e045f13ca9c10dc883f93f0bca532c8972c4fa7936ba"
 
 [[files]]
+file = "config/defaultoptions/extra/config/entity_model_features.json"
+hash = "fc05d93aa618b88227428e29c43b8fb2421ac31dac316af420bbcf573bb6dd71"
+
+[[files]]
 file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
 hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
 
@@ -55,6 +59,18 @@ hash = "8c5645106049dc59d78900ceb07e4f4dd615d1c956f482e4341c1500da0d6aeb"
 [[files]]
 file = "config/defaultoptions/extra/config/smoothgui.json"
 hash = "bdeaf9c1f13689efec4c46cbe7da4884a7aa528edfdf7fda5c780cd9d45bf594"
+
+[[files]]
+file = "config/defaultoptions/extra/config/superbwarfare-client.toml"
+hash = "b1e511dfa38c7cf09ae582c5db3af8602f41d8e092f2062bd33d260c2d419393"
+
+[[files]]
+file = "config/defaultoptions/extra/config/tacz-client.toml"
+hash = "9e60afac60bf1d74ae36d37d96e88beb9978912938f75fa698295be6463d5f6e"
+
+[[files]]
+file = "config/defaultoptions/extra/config/tacz_sewv-client.toml"
+hash = "b5109d01f0981e9bd4c17cbc635cac2da20e20a7500510187c0f0a6f9d97228d"
 
 [[files]]
 file = "config/defaultoptions/extra/config/travelerstitles-forge-1_20.toml"
@@ -97,12 +113,16 @@ file = "config/guardvillagers-common.toml"
 hash = "a230decc330579ea9ef04713e748faa57ad662e6aaf9d793c6a4cee6ecba53a4"
 
 [[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "1b302e7cb5ab6876b36b560cfed05380574ff6115eb3d773be09a03c65eb6a97"
+
+[[files]]
 file = "config/improvedmobs/common.toml"
 hash = "5d44bce88836a2edea1594941b03834564cccd32a58287f39083371f04dab219"
 
 [[files]]
 file = "config/l2_configs/l2hostility-common.toml"
-hash = "e00227734ca67571cf147949a838002dfb5d13ba19d1406de9dafe1a196f4988"
+hash = "e2f54cb054e4fbc2933912d35e85ae02a8a97d8662119caf027150b1f66d965c"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -126,7 +146,7 @@ hash = "b4a04322033b70e13d71a33c3aefacd84fbb2fed7d8aec3a51e0c8172f451442"
 
 [[files]]
 file = "config/sem-common.toml"
-hash = "445192516f4876f7cbeff6d868579a44eba8a3393c21fc098d1af11410db6539"
+hash = "29c52c589287a5ee694f6335518a63cd6626fd3cc63a4f530ccf640ed0e4aac4"
 
 [[files]]
 file = "config/tacz-common.toml"
@@ -979,11 +999,6 @@ metafile = true
 [[files]]
 file = "mods/spartan-shields.pw.toml"
 hash = "031ac3ccf10d474da8a854c8fe2490e81d4f514505c638e334ac06939bd13635"
-metafile = true
-
-[[files]]
-file = "mods/spawn-animations.pw.toml"
-hash = "8bd74dbc38697092f1beafe030c4965a1af0c1e1311e3a22068f27c8f469b634"
 metafile = true
 
 [[files]]

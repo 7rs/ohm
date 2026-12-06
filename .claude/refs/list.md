@@ -152,7 +152,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Punchy! | punchy-fpa | modrinth | - |
 | Punchy! Moves | punchymoves | modrinth | - |
 | Shoulder Surfing Reloaded | shoulder-surfing-reloaded | modrinth | github.com/Exopandora/ShoulderSurfing |
-| Spawn Animations | spawn-animations | modrinth | github.com/Tschipcraft/spawnanimations |
 | 3D Skin Layers | 3dskinlayers | modrinth | github.com/tr7zw/3d-skin-layers |
 
 ## Fix/Patch

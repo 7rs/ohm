@@ -1,0 +1,3 @@
+[render]
+	BulletHoleParticleLife = 60
+	HitExtraParticleEnable = false

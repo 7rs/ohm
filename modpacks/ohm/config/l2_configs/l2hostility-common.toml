@@ -1,2 +1,4 @@
 ["Trait toggle"]
 	allow_adaptive = false
+[performance]
+	auraEffectApplicationInterval = 10
