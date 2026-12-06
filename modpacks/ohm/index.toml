@@ -121,6 +121,14 @@ file = "config/playerrevive.json"
 hash = "717ebd15e597f0457ad6c0effdb694977cd8703fa20ed2e3281e63dde03bab8c"
 
 [[files]]
+file = "config/playerrevive_compat-common.toml"
+hash = "b4a04322033b70e13d71a33c3aefacd84fbb2fed7d8aec3a51e0c8172f451442"
+
+[[files]]
+file = "config/sem-common.toml"
+hash = "445192516f4876f7cbeff6d868579a44eba8a3393c21fc098d1af11410db6539"
+
+[[files]]
 file = "config/tacz-common.toml"
 hash = "285b161d299930bf0cf6f98df67ef0ee0e47b60b9cf276d16692973c4e0bf4be"
 
