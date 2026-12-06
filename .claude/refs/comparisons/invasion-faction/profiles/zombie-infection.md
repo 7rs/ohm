@@ -71,7 +71,7 @@ Scope note for the owner's question: this mod is not a faction and does not spaw
 - Installed and in range: Minecraft 1.20.1 (pack) and Forge 47.4.28 (in `[47,)`).
 - Side: both. `mods.toml` has no `clientSideOnly`. Modrinth: client `required`, server `required`. The client-only parts (renderers, `RenderPlayerEvent`, `RenderArmEvent`) are guarded by `@OnlyIn(Dist.CLIENT)` (Measured by reading). The server side of this mod runs the infection, so `side = "both"` is the right value.
 - Metafile: not added. Would be `side = "both"` (the Modrinth value, and the jar says `BOTH`).
-- Nested jars: none in the 1.0.3 jar (Measured: 36 files, no `META-INF/jarjar`).
+- Nested jars: none in the 1.0.3 jar (Measured: 33 files, no nested `.jar`, no `META-INF/jarjar`).
 
 ## 7. Conflicts with the installed mods
 
@@ -88,7 +88,7 @@ Scope note for the owner's question: this mod is not a faction and does not spaw
   - Installed index: 11,278 rows from 151 jars that have Mixin rows, out of 196 jars installed (`installed/`; 151 is the number of jars in `installed-mixins.tsv`, the rest have no Mixin rows).
   - Hard conflicts (same `@Redirect` or `@ModifyConstant` call, or `@Overwrite` on a hooked method): 0 of 151 jars.
   - Shared methods (not hard), 19 pairs: `Player.readAdditionalSaveData` (healing-pretty-good, parcool), `Player.addAdditionalSaveData` (healing-pretty-good, parcool), `Player.aiStep` (create, `ModifyExpressionValue`), `Player.getStandingEyeHeight` (create-steam-n-rails), `Player.getDimensions` (create-steam-n-rails), `Player.tick` (better-combat, create-steam-n-rails, healing-pretty-good, playeranimator, tenshilib, vanillabackport).
-  - Limits of the scan: it does not see the non-annotated methods of the candidate's mixins (`ZombieMixin.isAlliedTo`, `PlayerMixin` helper methods, and `ItemStackMixin.getFoodProperties(LivingEntity)`, which has no annotation and an existing signature in `ItemStack`). The candidate's `ItemStackMixin` is listed in the config but does not inject, so it may fail to merge at load (inference, not checked against the Minecraft jar). The scan compares names as written: the candidate's `Player` hooks use Mojmap names in part and SRG in part; the SRG-named hooks (for example `m_7378_`) were not matched to Mojmap rows.
+  - Limits of the scan: it does not see the non-annotated methods of the candidate's mixins (`ZombieMixin.isAlliedTo`, `PlayerMixin` helper methods, and `ItemStackMixin.getFoodProperties(LivingEntity)`, which has no annotation). The candidate's `ItemStackMixin` is listed in the config but does not inject (it has no annotation), so it may fail to merge at load if `ItemStack` already has `getFoodProperties(LivingEntity)` (inference: Forge's `ItemStack` was not read). The scan compares names as written: the candidate's `Player` hooks use Mojmap names in part and SRG in part; the SRG-named hooks (for example `m_7378_`) were not matched to Mojmap rows.
   - Stray classes: the jar also holds `zombieinfection/mixin/PlayerMixin.class` (singular package) that is not in the config, so it is not applied (inference).
 - Overlap with Deeper and Darker and Vanilla Backport: see above.
 
@@ -100,7 +100,7 @@ Negative points from the tracker (open: all 9 open). Cited as issue numbers at `
   - #3 "Compatibility with the hordes mod" (opened 2024-10-23, open, 10 comments). The Hordes' infection turns the player into an AI-controlled Hordes zombie, and Hordes zombies attack the player. The author found The Hordes' `infectPlayers` option (default true) and says the mod does not check renderer support. No fix confirmed. The Hordes is not installed (not in the pack).
   - #7 "Crash on player death, NoSuchMethodError `zombieinfection.Infectable.m_21233_()`" (2025-11-18, open). Minecraft 1.20.1, Forge 47.4.10, server. The author suggests other mixins may interfere with the mod's `Infectable` on `Player`. Cause unconfirmed. The reporter's list includes Sinytra Connector (not installed here).
   - #2 "[CRASH] separate ISSUE" (2026-08-04, open): `IncompatibleClassChangeError` (must be Methodref constant) on `Player.setInfection`, suspected mod `Zombie Infection 1.0.3`. No author reply. Cause unconfirmed. The pack's Mixin rows are the same class as this (`Player`), so this is the one crash report on the same method that the pack would touch. Not reproduced.
-- Conflicting: #5 "other entity will kill ... after zombification" (2025-03-08, open, 2 comments). Skeletons and creepers attack an infected player. The author says it is intended ("per the mod description"). Recorded as "by design" by the author's own words, not by a code change.
+- Conflicting: #5 "other entity will kill ... after zombification" (2025-03-08, open, 2 comments). Skeletons and creepers attack an infected player. The author says it is intended ("per the mod description"). The author calls it intended (his words, not a code change), so it is open in the tracker but not a bug by his account.
 - Bugs: #4 "BUG: Zombies attack me" (2024-10-23, open, 12 comments): zombies keep attacking an infected player, most often when the player hit a zombie before the infection. Author (Nikitaf93) guesses a missing config; the mod has no config (section 4). No fix. #6 (2025-10-07): "game is desoty befer zombified and texture pack of remodel zombie working?" (not read in full). #9 (2025-12-27): the MCreator files were empty (the repository now has them, the commit of 2026-05-27).
 - Heavy: none reported. Read: no per-tick scans of the world except the rare cure scan (section 9).
 - Complicated: #8 "Few ideas for the mod." and #1 "needs some more spice" (ideas, not bugs).
@@ -116,7 +116,7 @@ Server cost (Measured by reading the source, not measured in a game):
 - Infected players only: `aiStep` sun test (`isSunBurnTick`, with `canSeeSky`), `getConversionProgress` (a 9x9x9 block scan with a 1 % chance per tick while curing).
 - Infection event only: `handleAttributes` (every attribute, once) and `clearZombieAttackers` (entities of class `Zombie` in a 32-block box).
 - Synced data: three entity-data fields are defined on every `Player` (`ZombieVariant`, `Curing`, `Drowning`). Network cost: only when they change.
-- No entity count change, no spawner, no chunk loading, no block changes, no packets of its own (the `SimpleChannel` is registered, but no message is sent in the 1.0.3 source except the cure event 16). TPS reports: none in the tracker (Claimed).
+- No entity count change, no spawner, no chunk loading, no block changes. The mod registers a `SimpleChannel` with no message type in use (`addNetworkMessage` is never called, and nothing calls `PACKET_HANDLER.send`; Measured by reading). The cure uses vanilla entity event 16. TPS reports: none in the tracker (Claimed).
 
 ## 10. Not checked
 
