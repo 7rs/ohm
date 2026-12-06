@@ -132,6 +132,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | BetterF3 | betterf3 | modrinth | github.com/TreyRuffy/BetterF3 |
 | Debug Keybind | debug-keybind | modrinth | github.com/Boxadactle/DebugKeybind |
 | Enhanced Boss Bars | enhanced-boss-bars-mod | modrinth | Naku2004/Enhanced_Boss_Bars_1.21.1_NeoForge |
+| BetterHP | betterhp | modrinth | github.com/Bandit-bytes/betterHP |
 | Better Advancements | better-advancements | modrinth | github.com/way2muchnoise/BetterAdvancements |
 | Catalogue | catalogue | curseforge | github.com/MrCrayfish/Catalogue |
 | All Japanese Translate | jtrans | curseforge | - |

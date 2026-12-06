@@ -487,6 +487,20 @@ Max health caps, chosen by the user on 2026-12-06 (both files enforced: gameplay
 
 Added 2026-12-02. The guide window of Punchy! Moves ("Welcome to Punchy Moves", "Skip guide") opens on the first world join until the marker file `config/punchy_moves/tutorial_seen_v1` exists (read from `TutorialManager` in the 1.0.9b jar; pressing Skip or Finish writes the file with the text `seen`). The pack ships the marker as `config/defaultoptions/extra/config/punchy_moves/tutorial_seen_v1` (the text `seen` and a newline), so Default Options copies it at the first launch and the guide stays closed. A player can open it again with Replay tutorial in the settings panel of Punchy! Moves. Not run in the game (`.claude/refs/issues.md`).
 
+### BetterHP
+
+Added 2026-12-06 (the user). Nothing is shipped: the defaults already switch the main feature on (read from the jar, nothing run). Its config is a Forge CLIENT config (`config/better_hp-client.toml`, created by the mod when it loads its client spec, which is before Default Options runs, so a copy in `config/defaultoptions/extra/config/` would probably be skipped: a shipped file would go in `config/`, to check in a new instance). No key binding.
+
+| Key | Default | Reason |
+| --- | --- | --- |
+| `showVanillaHearts` | `false` | The vanilla hearts are hidden: this removes the heart stack that grows with max health (`.claude/refs/issues.md`, "Max health caps raised") |
+| `showNumericHealth` | `true` | Health as text `current/max`, absorption as `+N` |
+| `showDecimalHealth` | `true` | One decimal (`%.1f/%.1f`, for example `1160.0/1160.0`); `false` gives whole numbers |
+| `showVanillaArmor`, `showVanillaHunger`, `showVanillaOxygen`, `showVanillaMountHealth` | `false` | The vanilla armour, hunger, air and mount rows are hidden and drawn as numbers too |
+| `enableIronsManaCompat`, `hideIronsManaOverlay`, `showMana` | `true` | Iron's Spells' mana overlay is hidden and the mana is drawn in the BetterHP style |
+
+Open, the user decides later: `showDecimalHealth` (the decimal is noise at hundreds of HP) and the replaced armour, hunger, air, mount and mana rows.
+
 ### Review of 2026-12-06: L2 Hostility, TaCZ, Wither: Reincarnated, Guard Villagers, Curios, Immersive Vehicles, Almost Unified
 
 Chosen by the user on 2026-12-06 after the audit of the gameplay mods (`.claude/refs/notes.md`, "Reviewed 2026-12-06"). All nine files are under `config/` (enforced: gameplay, and a dedicated server needs the same values). Each holds only the keys that differ from the default. File names, sections, key names and defaults were read from the installed jars with `javap` (Almost Unified: from the source of its `1.20.1` branch at 0.11.0). Nothing was run in the game.
