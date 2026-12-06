@@ -1,0 +1,33 @@
+{
+  "modPriorities": [
+    "minecraft",
+    "kubejs",
+    "crafttweaker",
+    "create",
+    "thermal",
+    "immersiveengineering",
+    "mekanism",
+    "createaddition",
+    "occultism",
+    "ad_astra",
+    "superbwarfare",
+    "iceandfire"
+  ],
+  "customTags": {
+    "forge:nuggets/silver": [
+      "iceandfire:silver_nugget"
+    ],
+    "forge:storage_blocks/silver": [
+      "iceandfire:silver_block"
+    ],
+    "forge:raw_materials/silver": [
+      "iceandfire:raw_silver"
+    ],
+    "forge:storage_blocks/raw_silver": [
+      "iceandfire:raw_silver_block"
+    ],
+    "forge:nuggets/copper": [
+      "iceandfire:copper_nugget"
+    ]
+  }
+}

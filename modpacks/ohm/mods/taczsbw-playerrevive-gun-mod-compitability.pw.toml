@@ -1,0 +1,13 @@
+name = "[TaCZ/SBW] PlayerRevive gun mod compitability"
+filename = "playerrevive_compat-1.0.4-daf51f2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/2ehC7vF4/versions/Gqkdgwuu/playerrevive_compat-1.0.4-daf51f2.jar"
+hash-format = "sha512"
+hash = "5084bbdc9ef7beed771bd9b6123c6a4ba4bd657b7d4941b2ec155c78db2e9365f7333926ef10031a2c66dd5ab7ba2f408a088c8bdab14e1c45159bf0df490d6b"
+
+[update]
+[update.modrinth]
+mod-id = "2ehC7vF4"
+version = "Gqkdgwuu"

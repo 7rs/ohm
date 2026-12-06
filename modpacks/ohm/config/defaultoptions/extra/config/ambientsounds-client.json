@@ -1,3 +1,5 @@
 {
-  "volume": 0.1
+  "general": {
+    "volume": 0.1
+  }
 }

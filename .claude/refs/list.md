@@ -28,7 +28,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Wither: Reincarnated | wither-reincarnated | modrinth | - |
 | True Ending - Ender Dragon Overhaul | true-ending | modrinth | - |
 | Enhanced Celestials 2: Default Lunar Events | enhanced-celestials-2-default-lunar-events | modrinth | - |
-| Clanging Howl | clanging-howl | curseforge | github.com/Polarice3/ClangingHowl |
 | L2 Hostility | l2hostility | modrinth | github.com/Minecraft-LightLand/L2Hostility |
 | Improved Mobs | improved-mobs | modrinth | github.com/Flemmli97/ImprovedMobs |
 | Zombie Awareness | zombie-awareness | modrinth | github.com/Corosauce/ZombieAwareness |
@@ -85,6 +84,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | TACZ-Sound Attracts Zombies | tacz-sound-attracts-zombies | modrinth | - |
 | Simple Enemy | simple-enemy | modrinth | github.com/NekoYuni/Simple-Enemy-Mod-Public |
 | [TaCZ/SBW] Combined Arms | tacz-combined-arms | modrinth | github.com/NeoAlive/tacz-simple-enemies-vehicular-warfare |
+| [TaCZ/SBW] PlayerRevive gun mod compitability | taczsbw-playerrevive-gun-mod-compitability | modrinth | github.com/thefakedevs/PlayerRevive_TaCZnSBWcomp |
 | Touhou Little Maid: Spell | touhou-little-maid-spell | modrinth | github.com/yimeng261/Touhou-Little-Maid-Spell |
 | Maid Useful Task | maid-useful-task | modrinth | github.com/zxy19/maid_useful_task |
 
@@ -152,7 +152,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Punchy! | punchy-fpa | modrinth | - |
 | Punchy! Moves | punchymoves | modrinth | - |
 | Shoulder Surfing Reloaded | shoulder-surfing-reloaded | modrinth | github.com/Exopandora/ShoulderSurfing |
-| Spawn Animations | spawn-animations | modrinth | github.com/Tschipcraft/spawnanimations |
 | 3D Skin Layers | 3dskinlayers | modrinth | github.com/tr7zw/3d-skin-layers |
 
 ## Fix/Patch

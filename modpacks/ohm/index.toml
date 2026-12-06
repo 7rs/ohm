@@ -1,20 +1,32 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/almostunified/unify.json"
+hash = "4654987db8813e309f717d11af53efaa90fba4a225322ede1f1f930c4112aebe"
+
+[[files]]
 file = "config/bedrockoid-config.toml"
-hash = "f7491e0f61b0a687aacaa8ae7df0221083e21b274463db11d7f5b426463b59b0"
+hash = "f0ad743b6499aee3ea13e09e4ef8a9f2bb1f8b460cccf69b8b3358332f3303cc"
 
 [[files]]
 file = "config/chloride-client.toml"
 hash = "4e3edaf6efa7c3febef69f4731f2fd64e7c08f12648b58c52d99dc6644478d2e"
 
 [[files]]
+file = "config/curios-common.toml"
+hash = "cabad9b196d4633fa5b9b62180042842794347a4dc0b6e9c09e45a57a6876d9d"
+
+[[files]]
 file = "config/defaultoptions/extra/config/DistantHorizons.toml"
 hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
+file = "config/defaultoptions/extra/config/SoundPhysicsPerfected.json5"
+hash = "b9e118cced85f09105b08e694e12f06f819ee9ea74b9aea03a730581aeea2bc2"
+
+[[files]]
 file = "config/defaultoptions/extra/config/ambientsounds-client.json"
-hash = "7ab726c366df94ef715c12a9e6c624fbe4568a69e24a9abccea0c4ce7b22ed56"
+hash = "a7fa18f2dfe499b66616733b718815e65a1532118ca6b8e27b9169d6dfa3d585"
 
 [[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
@@ -29,8 +41,16 @@ file = "config/defaultoptions/extra/config/embeddium-options.json"
 hash = "9c73905c44dcc42f2e12e045f13ca9c10dc883f93f0bca532c8972c4fa7936ba"
 
 [[files]]
+file = "config/defaultoptions/extra/config/entity_model_features.json"
+hash = "fc05d93aa618b88227428e29c43b8fb2421ac31dac316af420bbcf573bb6dd71"
+
+[[files]]
 file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
 hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
+
+[[files]]
+file = "config/defaultoptions/extra/config/presencefootsteps/userconfig.json"
+hash = "b5d3e118e096ae4414f9dc8d7460bcaa85a2b4f747f3ff80457017b2797a8ea0"
 
 [[files]]
 file = "config/defaultoptions/extra/config/punchy_moves/tutorial_seen_v1"
@@ -41,12 +61,28 @@ file = "config/defaultoptions/extra/config/renderscale.json5"
 hash = "6da8f1a38d56f5caf49335536d27e501d1206f9f732df0a1783ed2e220bf9029"
 
 [[files]]
+file = "config/defaultoptions/extra/config/shouldersurfing-client.toml"
+hash = "a57d42c2c1713ddbc9ae4e37e251a6066fc5b8af04bee97c1538ab63a8e8118b"
+
+[[files]]
 file = "config/defaultoptions/extra/config/simplytooltips/config.toml"
 hash = "8c5645106049dc59d78900ceb07e4f4dd615d1c956f482e4341c1500da0d6aeb"
 
 [[files]]
 file = "config/defaultoptions/extra/config/smoothgui.json"
 hash = "bdeaf9c1f13689efec4c46cbe7da4884a7aa528edfdf7fda5c780cd9d45bf594"
+
+[[files]]
+file = "config/defaultoptions/extra/config/superbwarfare-client.toml"
+hash = "b1e511dfa38c7cf09ae582c5db3af8602f41d8e092f2062bd33d260c2d419393"
+
+[[files]]
+file = "config/defaultoptions/extra/config/tacz-client.toml"
+hash = "9e60afac60bf1d74ae36d37d96e88beb9978912938f75fa698295be6463d5f6e"
+
+[[files]]
+file = "config/defaultoptions/extra/config/tacz_sewv-client.toml"
+hash = "b5109d01f0981e9bd4c17cbc635cac2da20e20a7500510187c0f0a6f9d97228d"
 
 [[files]]
 file = "config/defaultoptions/extra/config/travelerstitles-forge-1_20.toml"
@@ -74,7 +110,7 @@ hash = "d3241bdcc096b8ba111ea350949cc5c2e559a258df7ec81661191ed1860baf58"
 
 [[files]]
 file = "config/defaultoptions/extra/shaderpacks/Mellow v3.5.zip.txt"
-hash = "5682a6c89c5da82a3eb61268d38608dfe99fd4927e18a22d5d875c6363e1d369"
+hash = "0bc5cbd5df76b3e8d75148938e09e7f3c60bee10b224952f545d4c3041252534"
 
 [[files]]
 file = "config/defaultoptions/extra/shaderpacks/Solas Shader V3.9.zip.txt"
@@ -85,12 +121,36 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "16064fde75449b8ece680d0f290666db4e624e3a64f497205ce3bebb01ef10a0"
 
 [[files]]
+file = "config/guardvillagers-common.toml"
+hash = "a230decc330579ea9ef04713e748faa57ad662e6aaf9d793c6a4cee6ecba53a4"
+
+[[files]]
+file = "config/healpgood-common.toml"
+hash = "733bb77f5c27fac4762bc5e0ddf01fbf62522faf3b47d9b4f2005a611fe37e87"
+
+[[files]]
+file = "config/heart_crystals.json"
+hash = "ce23781a3833dd6cd89f3030288e288b56cbd20aec41c06232567f50fd9456d9"
+
+[[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "1b302e7cb5ab6876b36b560cfed05380574ff6115eb3d773be09a03c65eb6a97"
+
+[[files]]
 file = "config/improvedmobs/common.toml"
 hash = "5d44bce88836a2edea1594941b03834564cccd32a58287f39083371f04dab219"
 
 [[files]]
+file = "config/l2_configs/l2hostility-common.toml"
+hash = "e2f54cb054e4fbc2933912d35e85ae02a8a97d8662119caf027150b1f66d965c"
+
+[[files]]
 file = "config/modernfix-mixins.properties"
 hash = "44f4a418feecf1b88f752507502653426c282f69460246c06ebbd46279733a1a"
+
+[[files]]
+file = "config/mtsconfig.json"
+hash = "1c275c0e7dc319453a321a2718c5394de1821cfab87faf1364b5748c8b644e10"
 
 [[files]]
 file = "config/oculus.properties"
@@ -101,12 +161,28 @@ file = "config/playerrevive.json"
 hash = "717ebd15e597f0457ad6c0effdb694977cd8703fa20ed2e3281e63dde03bab8c"
 
 [[files]]
+file = "config/playerrevive_compat-common.toml"
+hash = "b4a04322033b70e13d71a33c3aefacd84fbb2fed7d8aec3a51e0c8172f451442"
+
+[[files]]
+file = "config/sem-common.toml"
+hash = "29c52c589287a5ee694f6335518a63cd6626fd3cc63a4f530ccf640ed0e4aac4"
+
+[[files]]
+file = "config/tacz-common.toml"
+hash = "285b161d299930bf0cf6f98df67ef0ee0e47b60b9cf276d16692973c4e0bf4be"
+
+[[files]]
+file = "config/witherreincarnated/common.toml"
+hash = "58898cfa23df8e9e7727bb90a6dc3b2b852fd95c4cc60eb622935ee004fd03f4"
+
+[[files]]
 file = "config/zombieawareness/Features.toml"
 hash = "5ca3ce3abca356bbe1bb69fda27834d2ea9f22d4c1ad01831aaee44d18f23ba8"
 
 [[files]]
 file = "config/zombieawareness/General.toml"
-hash = "5b3963424c5e7cf736b0777d48280a654a8447528177e4d4c83e76ddc4eeb338"
+hash = "cf04a909e2aeada8cf46d36aa07d01cc29099cb01170429ea6e9ffdc552421a1"
 
 [[files]]
 file = "config/zombieawareness/MobLists.toml"
@@ -121,6 +197,10 @@ file = "defaultconfigs/smallships-server.toml"
 hash = "0f0f8b63d0d29df5b92ef757d10536546379c3ecfe190992b7cd22d5b7c6de7c"
 
 [[files]]
+file = "defaultconfigs/tacz_sewv-server.toml"
+hash = "79f5c8be0e709bd53f79070cf751d64fb87f9bd59eedd3470a67c4c6e3236556"
+
+[[files]]
 file = "mods/0pack2reload.pw.toml"
 hash = "c10376c75fcd23d6ab7d2220f9010bb0eb3ff20c173d30b08bacc7bce241e032"
 metafile = true
@@ -132,7 +212,7 @@ metafile = true
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
-hash = "b03be40012f2c534a8aaf362bfc4117e53d5b6fb9fb7cfc0b7c0ec5153fddc9f"
+hash = "d94f5fd662671e6f6f4bda5d89234aded7461a8a90d9f9fe3d5b8a7f17c25b54"
 metafile = true
 
 [[files]]
@@ -222,7 +302,7 @@ metafile = true
 
 [[files]]
 file = "mods/bedrockoid.pw.toml"
-hash = "53da51d52cadf1df75bae173ea4d244209ba6f496e1283870e70a31bb694f4c9"
+hash = "6c38f3829c259a61d737b6da493c1720fb79eae64ad26f89bae6bf7b4e8719d2"
 metafile = true
 
 [[files]]
@@ -278,11 +358,6 @@ metafile = true
 [[files]]
 file = "mods/chloride.pw.toml"
 hash = "2038c2c82c6b566677d386847ceab1f58b6b41599700aab6500ccc951eedca71"
-metafile = true
-
-[[files]]
-file = "mods/clanging-howl.pw.toml"
-hash = "f0f847c2b56877360a679165defef09254d1b78c5f9266a90769ddf9e31578e3"
 metafile = true
 
 [[files]]
@@ -387,7 +462,7 @@ metafile = true
 
 [[files]]
 file = "mods/doggy-talents-next.pw.toml"
-hash = "47d2beddfa3c5430380d8d0c3d211a6d615a86d2e25a25e781fcefe1ee503dd4"
+hash = "bebe6cb30f27278b1b71ea3eeedf5f1aa26ed0c1f6c51330b7c71f38ae1d0d10"
 metafile = true
 
 [[files]]
@@ -951,11 +1026,6 @@ hash = "031ac3ccf10d474da8a854c8fe2490e81d4f514505c638e334ac06939bd13635"
 metafile = true
 
 [[files]]
-file = "mods/spawn-animations.pw.toml"
-hash = "8bd74dbc38697092f1beafe030c4965a1af0c1e1311e3a22068f27c8f469b634"
-metafile = true
-
-[[files]]
 file = "mods/storagedrawers.pw.toml"
 hash = "7d8f3a08fd4332475ce3930c7fd775c6cfc044ef8c81b8368fbd7bd19ead2012"
 metafile = true
@@ -977,12 +1047,17 @@ metafile = true
 
 [[files]]
 file = "mods/tacz-combined-arms.pw.toml"
-hash = "9469dfff5b14ffeeadf43b16725ec4e0593262336eb8a4a5a68d5936f8eb6918"
+hash = "600f4a3ad75a584105f0f10a790730521600d236a5f745233684997b7a2fa8ba"
 metafile = true
 
 [[files]]
 file = "mods/tacz-sound-attracts-zombies.pw.toml"
 hash = "add2d937fcc1bd0552fdd612f4b996c7ce666fbf0deb5a7f19280dac03ef32d0"
+metafile = true
+
+[[files]]
+file = "mods/taczsbw-playerrevive-gun-mod-compitability.pw.toml"
+hash = "80abff801632c2c30fb4b869222e3205b7e5b5d9e2e07f04ffa1a4e46fed48c9"
 metafile = true
 
 [[files]]
@@ -1007,7 +1082,7 @@ metafile = true
 
 [[files]]
 file = "mods/touhou-little-maid-spell.pw.toml"
-hash = "fc866dceed7ded2c6890a4c62a607e04f0e4d9837107ead2986a3ff8f794d386"
+hash = "2437ffda39d80c312c5f0c028af61bf750bd1adc9bee95fdc9848847590e4220"
 metafile = true
 
 [[files]]
