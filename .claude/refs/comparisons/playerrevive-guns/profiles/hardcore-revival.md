@@ -26,7 +26,7 @@ What this profile answers (the brief's decisive facts):
 - CurseForge: the same file, file id 8849484, uploaded 2026-09-10 09:29 UTC (cfwidget). Same bytes.
 - Loader and range, read from `META-INF/mods.toml` (Measured by reading): `modLoader="javafml"`, `loaderVersion="[46,)"`, mod `hardcorerevival` version `20.1.19`. Dependencies: `forge` `[46.0.0,)` mandatory, `minecraft` `[1.20,1.21)` mandatory, `balm` `[7.3.32,)` mandatory. The jar has `META-INF/MANIFEST.MF` with `MixinConfigs: hardcorerevival.mixins.json`. It is a Forge-only build: no Fabric or NeoForge entry point in it.
 - Loads on Forge 1.20.1 (47.4.28): Claimed by the range (`[46.0.0,)`, `[1.20,1.21)`) and by the Forge build. Not run in game (Not checked).
-- Modrinth lists the same file for 1.20.1 as the only Forge 1.20.1 file newer than 12.0.x (versions 12.0.17 of 2026-08-14, 20.1.18 of 2026-08-21, 20.1.19 of 2026-09-08). The version scheme changed in August 2026.
+- Modrinth lists 20.1.19 as the newest Forge 1.20.1 file. Before it: 20.1.18 (2026-08-21) and 12.0.17 (2026-08-14). The version scheme changed in August 2026.
 
 ## 3. Downloads and future
 
@@ -35,7 +35,7 @@ What this profile answers (the brief's decisive facts):
 - Last release on 1.20.1: 2026-09-08 (Modrinth file date; 89 days before 2026-12-06). Other 1.20.1 files: 20.1.18 (2026-08-21), 12.0.17 (2026-08-14), earlier 12.0.x series from 2023.
 - Last commit on the 1.20.1 branch: 2026-09-08 12:13:01 +0000, "Set version to 20.1.19" (Measured by `git clone`). The default branch of the repository is `26.3` (its head commit is a 26.3 build change; not the 1.20.1 line).
 - Open issues: 0 (WebFetch of https://github.com/TwelveIterations/HardcoreRevival/issues on 2026-12-06 showed "Open 0"; the page was a filtered view, the closed count was not shown). Claimed by the page. No open 1.20.1 issue is known.
-- Direction: none stated on Modrinth, in the description or on the author's site that was read (Claimed: not found). The 1.20.1 changelog of 20.1.19 (Modrinth) lists fixes: "Fixed Totem of Undying not preventing knockout on Fabric", "Fixed players still looking like they can be attacked to mobs, possibly fixing some modded mob targeting behavior", "Fixed regression that caused armor to once again be damaged when getting hit while knocked out", "Fixed edge case when a player dies without their knockout state being reset", "Fixed potential zero health state after rescue if `rescueRespawnHealth` is configured badly" (Claimed by the Modrinth changelog; the Totem item is a Fabric-side fix, the others are in the 1.20.1 source at the tag). The same changelog text is shown on the 1.21.1 files.
+- Direction: none stated on Modrinth, in the description or on the author's site that was read (Claimed: not found). The 1.20.1 changelog of 20.1.19 (Modrinth) lists fixes: "Fixed Totem of Undying not preventing knockout on Fabric", "Fixed players still looking like they can be attacked to mobs, possibly fixing some modded mob targeting behavior", "Fixed regression that caused armor to once again be damaged when getting hit while knocked out", "Fixed edge case when a player dies without their knockout state being reset", "Fixed potential zero health state after rescue if `rescueRespawnHealth` is configured badly" (Claimed by the Modrinth changelog; the Totem item is a Fabric-side fix; the other fixes were not traced in the source). The same changelog text is shown on the 1.21.1 files.
 - The Modrinth 1.20.1 page and the CurseForge comments were not read (see section 10).
 
 ## 4. Function
@@ -63,13 +63,13 @@ What this profile answers (the brief's decisive facts):
 - Main feature: on by default in singleplayer and LAN (`disableInSingleplayer` false, `disableInLonelyMultiplayer` false, `disableInNonHardcore` false). Measured from `HardcoreRevivalConfigData`.
 - Config: Balm config (`@Config("hardcorerevival")`). File name not read (`config/hardcorerevival.json` is likely, Balm's naming; not checked). The pack ships no `hardcorerevival` config now (Measured: no such file in `modpacks/ohm/config/`, not read in this run; check before shipping).
 - Keys: no key binding is registered (Measured: no `KeyMapping`). Nothing to check against the key rule in `.claude/refs/notes.md`. Rescue uses the vanilla use key (right-click) on the downed player (Claimed by the description, consistent with `RescueHandler`).
-- Values that differ from the pack's view (for the record): `ticksUntilDeath` 2400 (120 s, not PlayerRevive's 1200 ticks); `rescueRespawnHealth` 1; `allowUnarmedMelee` false; `allowBows` false; `allowPistols` false; `allowTeleports` true; `allowAcceptingFate` true; `glowOnKnockout` true; `enderPearlsVanishOnKnockout` true; `instantDeathSources` `["minecraft:lava"]`; `instantDeathEntityTypes` empty; `continueTimerWhileOffline` false.
-- Synced keys (`@Synced`): `ticksUntilDeath`, `rescueActionTicks`, `rescueDistance`, `allowTeleports`, `allowUnarmedMelee`, `allowBows`, `allowPistols`, `allowAcceptingFate`? (no: `allowAcceptingFate` has no `@Synced`); the rest are server-side (Measured).
+- Shipped defaults of the mod: `ticksUntilDeath` 2400 (120 s, not PlayerRevive's 1200 ticks); `rescueRespawnHealth` 1; `allowUnarmedMelee` false; `allowBows` false; `allowPistols` false; `allowTeleports` true; `allowAcceptingFate` true; `glowOnKnockout` true; `enderPearlsVanishOnKnockout` true; `instantDeathSources` `["minecraft:lava"]`; `instantDeathEntityTypes` empty; `continueTimerWhileOffline` false.
+- Synced to clients (`@Synced`, Measured): `ticksUntilDeath`, `rescueActionTicks`, `rescueDistance`, `allowTeleports`, `allowUnarmedMelee`, `allowBows`, `allowPistols`. The rest are read on the server only.
 
 ## 6. Dependencies and side
 
 - Required: Forge `[46.0.0,)` (installed: Forge 47.4.28, in range); Minecraft `[1.20,1.21)` (in range); Balm `[7.3.32,)` (installed: `balm-forge-1.20.1-7.3.44.jar`, in the jars directory and in `installed-manifest.tsv`; in range). Balm is in the pack (Measured: the file name). No other dependency.
-- Balm is `[7.3.32,)` in HR; Balm's own dependencies are installed (`platform`, `architectury`? not checked here; the Balm 7.3.44 jar was not read for its dependencies).
+- Balm 7.3.44's own dependencies were not read (see section 10).
 - Side: `client_and_server` (Modrinth `environment`, `client_side` and `server_side` both `required`), `side="BOTH"` for every dependency in `mods.toml` (Measured). Metafile side: `both` (not `client`). The client part is `LocalPlayerMixin` and the screen (`KnockoutScreen`, `GuiHelper`), so a server without the client part still runs the server rules.
 - Mixin config: `hardcorerevival.mixins.json`, `required: true`, `refmap: hardcorerevival.refmap.json`, `compatibilityLevel: JAVA_17`. Mixin classes: 7 common plus `LocalPlayerMixin` (client).
 
@@ -77,10 +77,10 @@ What this profile answers (the brief's decisive facts):
 
 Function. Hardcore Revival is a downed-state revive mod. The installed mods with the same function are:
 - PlayerRevive 2.0.31 (`playerrevive`, installed; `bleedInSingleplayer` true in the pack). The same job (a downed state with a bleed timer and a revive by a friend). Both would run on the same death and the same damage events. Do not run both; if one is chosen, the other goes (inference from the code of both).
-- No other installed mod with a knockout. The installed Medical Remedies and Morphine notes in `.claude/refs/notes.md` (items on a downed player) are for PlayerRevive; HR blocks item use on self for a knocked-out player by default, so the same notes apply (inference).
-- "No mod" options for the installed mods: PlayerRevive's own config (`config/playerrevive.json`, the gun part is not configurable in PlayerRevive's config: the jar was not searched for it in this run, see the PlayerRevive comparison's evidence).
+- No other installed mod with a knockout. The PlayerRevive note in `.claude/refs/notes.md` (a downed player cannot use items on self; a helper can heal with Medical Remedies) applies to HR too: HR blocks item use for a knocked-out player by default (inference from the code; the Medical Remedies item was not traced).
+- "No mod" options for the installed mods: not part of this profile (the profiler for "no mod" covers PlayerRevive's own config).
 
-Mixin scan (the index of installed jars, `installed-mixins.tsv`, from 151 installed jars that carry Mixins; the 196 installed metafiles are all hash-checked in the same index):
+Mixin scan (the index of installed jars, `installed-mixins.tsv`, built by the researcher from the 151 installed jars that carry Mixins; the researcher's hash check of the 196 metafiles is in `candidates.md`):
 - Candidate: 20 Mixin rows (Measured: `cand.tsv`, from `hr.jar`). Target classes: `LivingEntity` (4 rows), `Player`, `LocalPlayer`, `ServerGamePacketListenerImpl`, `ServerPlayer`, `ThrownEnderpearl`.
 - Result: 14 pairs of the same class and method with installed mixins, and 0 hard conflicts (no `Redirect` or `ModifyConstant` on the same call, no `Overwrite` on a hooked method). Output: `overlap.md` in the work directory.
 - The pairs (installed jar, kind, method):
@@ -88,7 +88,7 @@ Mixin scan (the index of installed jars, `installed-mixins.tsv`, from 151 instal
   - `ServerGamePacketListenerImpl.handleMovePlayer`: ParCool-1.20.1-4.0.2.0.jar (Inject), VanillaBackport-forge-1.20.1-1.2.2.jar (2 Inject), irons_lib-1.20.1-2.4.0.jar (ModifyArg). HR's injection is at INVOKE after `PacketUtils.ensureRunningOnSameThread` and is cancellable.
   - `ServerGamePacketListenerImpl.handlePlayerAction`: VanillaBackport-forge-1.20.1-1.2.2.jar (Inject), superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar (Inject), tacz-forge-1.20.1-1.2.0-hotfix.jar (2 Inject). HR cancels only item toss (`DROP_ITEM`, `DROP_ALL_ITEMS`) for a knocked-out player. The TaCZ and Superb Warfare injections are on the same method; no hard conflict by name, but the two mods' cancels must not change the same packet case (not read in this run: read the TaCZ injection by hand if this matters).
   - `ThrownEnderpearl.tick`: VanillaBackport-forge-1.20.1-1.2.2.jar (Inject and WrapOperation). HR cancels the pearl when its owner is knocked out.
-- Overlap by name on a class that the candidate's feature depends on: the `LivingEntity.canBeSeenAsEnemy` and `canAttack` hooks of HR are on `LivingEntity`. PlayerRevive's `canBeSeenAsEnemy` hook is on `Player` (installed rows). Both return the same value (false) for a downed player, so they do not fight (inference from the injection bodies, not compared in bytecode).
+- Overlap by name on a class that the candidate's feature depends on: the `LivingEntity.canBeSeenAsEnemy` and `canAttack` hooks of HR are on `LivingEntity`. PlayerRevive's `canBeSeenAsEnemy` hook is on `Player` (installed rows). PlayerRevive's injection body was not read, so whether the two agree is not checked.
 - The working-tree jars of the topic (`installed-extra/`: `tacz_sewv-0.1.8.jar`, `touhou_little_maid_spell-1.9.4.2`, `ad_astra`, `bedrockoid-0.2`, `DoggyTalentsNext-1.19.3`) were checked against the candidate with their Mixin rows (`extra-mixins.tsv` and `new3-mixins.tsv`): 0 pairs.
 - The scan compares names as written. Overlap on a class the feature depends on was read by hand (above).
 - Installed jars scanned for hard conflicts: 151 (the jars of the index with Mixin rows; the index holds 11,278 rows).
