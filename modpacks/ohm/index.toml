@@ -1014,6 +1014,11 @@ hash = "add2d937fcc1bd0552fdd612f4b996c7ce666fbf0deb5a7f19280dac03ef32d0"
 metafile = true
 
 [[files]]
+file = "mods/taczsbw-playerrevive-gun-mod-compitability.pw.toml"
+hash = "80abff801632c2c30fb4b869222e3205b7e5b5d9e2e07f04ffa1a4e46fed48c9"
+metafile = true
+
+[[files]]
 file = "mods/tenshilib.pw.toml"
 hash = "25ac4e21c8f32b8bc174037bb4a6b4e9ca7b03018de859596113022de4906036"
 metafile = true

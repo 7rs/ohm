@@ -85,6 +85,7 @@ Installed mods by category. The human-facing version with links and badges is th
 | TACZ-Sound Attracts Zombies | tacz-sound-attracts-zombies | modrinth | - |
 | Simple Enemy | simple-enemy | modrinth | github.com/NekoYuni/Simple-Enemy-Mod-Public |
 | [TaCZ/SBW] Combined Arms | tacz-combined-arms | modrinth | github.com/NeoAlive/tacz-simple-enemies-vehicular-warfare |
+| [TaCZ/SBW] PlayerRevive gun mod compitability | taczsbw-playerrevive-gun-mod-compitability | modrinth | github.com/thefakedevs/PlayerRevive_TaCZnSBWcomp |
 | Touhou Little Maid: Spell | touhou-little-maid-spell | modrinth | github.com/yimeng261/Touhou-Little-Maid-Spell |
 | Maid Useful Task | maid-useful-task | modrinth | github.com/zxy19/maid_useful_task |
 
