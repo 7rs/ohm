@@ -111,3 +111,11 @@ Rejected: Max Health Fix (no max write), Stat Tinkerer (login rewrite when its h
 | no mod | ✓ (installed jars read) | – | – | – | ✓ (195 installed jars scanned for Clone and respawn references) | 195 jars indexed, 151 with Mixins |
 
 Decision: pending (user).
+
+## Addendum 2026-12-06: second search (the user doubted the first)
+
+- Modrinth: 40 queries, each with and without the Forge facet, 195 projects. Nothing new keeps attributes on a non-death clone. Fabric-only hits (AttributeResetFix, MaxHealthFixFixFix, Hearty Trinkets) and heart sources (ExtraHearts, Crystal Hearts, Life Tokens, Simple Hearts, LevelHearts) were read from the listing only.
+- Correction: Attribute Reset Fix Forge (pigporker, CurseForge only, `ATTRIBFIX3.jar` file 7881950, 2026-04-05, All Rights Reserved, no source) exists; the first run excluded "AttributeResetFix (Fabric only)". Measured (javap of the jar, one class `com.example.attribfix.attribfix`): `onPlayerClone` is `if (!event.isWasDeath()) return;` (bytecode 0 to 7), then it stores the base values of six attributes (movement speed, armor, armor toughness, attack damage, attack speed, max health) in the player's persistent data key `attribfix_values`; `onPlayerLogin` writes them back with `setBaseValue`. Death only: the End exit is untouched.
+- Max Health Fix, read again (Measured, javap of 12.0.4): `MixinPlayerList.onPlayerRespawn` calls `maxhealthfix$setRestorePoint(getMaxHealth())` on the new player; `MixinLivingEntity.maxhealthfix$tick` raises the current health to that value once the max allows it. No attribute is written.
+- Mojira MC-181604 and its duplicate MC-267069 describe the End exit resetting attributes (Fixed in 24w20a). The loss exists in 1.20.1.
+- Not covered: CurseForge cannot be listed (API 522); GitHub code search is blocked. A CurseForge-only mod can still be missing.

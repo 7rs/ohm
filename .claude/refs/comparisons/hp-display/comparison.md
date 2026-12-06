@@ -129,3 +129,8 @@ The packwiz metafile points to the jar on Modrinth or CurseForge; the pack does 
 3. Hearts: should the vanilla heart shape stay (Armor Points ++, a stale build) or go (BetterHP, yukigamau)?
 
 Decision: pending (user).
+
+## Addendum 2026-12-06: second search (the user doubted the first)
+
+- Modrinth sweep (40 queries, with and without the Forge facet) found two Forge 1.20.1 mods that the run did not list. Animated Hearts 2.4.0 (178,762 downloads, All Rights Reserved): animations of the vanilla hearts, "multiple health-row support", no number. LevelHearts 2.4.0 (2023-07-03, Apache-2.0, 49,404 downloads): a heart source that writes the max health; its "Minimal HUD" draws one row of hearts with the row number to the left, not the HP. Read from the Modrinth descriptions only (Claimed). Neither changes the result.
+- Not covered: CurseForge cannot be listed (API 522).
