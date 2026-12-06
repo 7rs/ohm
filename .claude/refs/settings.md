@@ -478,7 +478,9 @@ Max health caps, chosen by the user on 2026-12-06 (both files enforced: gameplay
 | `config/healpgood-common.toml` | `heartContainerMax` | `120` | Default 10 (range 0 to 2147483647). Heart containers a player can consume (permanent, +2 HP each by the record of 2026-12-02): up to +240 HP. |
 | `config/healpgood-common.toml` | `heartCrystalMax` | `360` | Default 10 (same range). Healing Pretty Good's own heart crystals (temporary hearts, lost on death): up to +720 HP. |
 
-- On paper the three caps add up to 1080 HP (120 + 240 + 720), before the pack's other sources (about 84 HP). The user gave the three numbers as key values; the keys of Healing Pretty Good count items, not HP.
+- On paper the three caps add up to 1080 HP (120 + 240 + 720), before the pack's other sources (about 84 HP). The user gave the three numbers as key values; the keys of Healing Pretty Good count items, not HP (confirmed in the jar: the test is `current + 2 <= max * 2`).
+- The caps are far above what survival play can collect, and the vanilla heart rows fill half the window near them; leaving the End by the exit portal loses the hearts of both mods at any cap (`.claude/refs/issues.md`, "Max health caps raised").
+- `healOnRespawn` (Healing Pretty Good, default `false`) is not shipped: after a death the containers are empty and the player has the Heart Crystals base as health.
 - Healing Pretty Good registers a COMMON config without a file name (mod id `healpgood`, so `config/healpgood-common.toml`); its keys are in no section (no `push` in the spec).
 
 ### Punchy! Moves guide window
