@@ -1,0 +1,27 @@
+{
+  "fuel": {
+    "fuels": {
+      "gasoline": {
+        "lava": 1.0,
+        "gasoline": 1.0,
+        "ethanol": 0.85,
+        "bioethanol": 0.85,
+        "fuel": 1.0
+      },
+      "avgas": {
+        "lava": 1.0,
+        "gasoline": 1.0,
+        "fuel": 1.0
+      },
+      "diesel": {
+        "lava": 1.0,
+        "diesel": 1.0,
+        "biodiesel": 0.8,
+        "creosote": 0.7,
+        "oil": 0.5,
+        "seed_oil": 0.5,
+        "fuel": 1.0
+      }
+    }
+  }
+}

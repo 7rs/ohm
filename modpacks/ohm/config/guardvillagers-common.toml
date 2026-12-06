@@ -1,0 +1,6 @@
+["mob ai in general"]
+	"Mob Blacklist" = ["minecraft:villager", "minecraft:iron_golem", "minecraft:wandering_trader", "guardvillagers:guard", "minecraft:creeper", "alexsmobs:komodo_dragon", "minecraft:enderman", "simpleenemymod:usunit", "simpleenemymod:ruunit", "simpleenemymod:pmcunit"]
+
+["guard stuff"]
+	"Mobs that guards actively protect when they get targeted" = ["minecraft:villager", "guardvillagers:guard"]
+	"Mobs that guards actively protect when they get hurt" = ["minecraft:villager", "guardvillagers:guard"]
