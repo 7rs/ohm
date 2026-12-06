@@ -178,7 +178,7 @@ hash = "0f0f8b63d0d29df5b92ef757d10536546379c3ecfe190992b7cd22d5b7c6de7c"
 
 [[files]]
 file = "defaultconfigs/tacz_sewv-server.toml"
-hash = "069f91c441655b17f1e5fb8c8ba04f96973473a7bb1daf9e8377499abf3f0633"
+hash = "79f5c8be0e709bd53f79070cf751d64fb87f9bd59eedd3470a67c4c6e3236556"
 
 [[files]]
 file = "mods/0pack2reload.pw.toml"
