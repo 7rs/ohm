@@ -467,7 +467,19 @@ Added 2026-12-02. Controls labels of the three unbound keys (English; Japanese i
 
 ### Medical Remedies, Heart Crystals, Healing Pretty Good
 
-Added 2026-12-02. No config file is shipped for any of the three: the defaults apply, and none of them has a key binding. Medical Remedies has no config at all (its config is never registered), so the heal values (Medkit 20 HP, Bandages 12, Stimpack 8, Band-Aid 4) change only through a data pack. Heart Crystals writes `config/heart_crystals.json` at the first start with `starterLife` 20, `lifeIncrement` 1, `maxLife` 80, `resetOnDeath` false (a death keeps the hearts). Healing Pretty Good writes `config/healpgood-common.toml` (name inferred): `heartContainerMax` 10 and `heartCrystalMax` 10 (+20 HP each), `healOnRespawn` false. Heart Crystals sets the base max health absolutely and so replaces Terramity's ring bonuses at each use and respawn; Healing Pretty Good uses modifiers (`.claude/refs/issues.md`).
+Added 2026-12-02. Until 2026-12-06 no config file was shipped for any of the three; since then the max health caps of Heart Crystals and Healing Pretty Good are shipped (table below). None of them has a key binding. Medical Remedies has no config at all (its config is never registered), so the heal values (Medkit 20 HP, Bandages 12, Stimpack 8, Band-Aid 4) change only through a data pack. Heart Crystals writes `config/heart_crystals.json` at the first start with `starterLife` 20, `lifeIncrement` 1, `maxLife` 80, `resetOnDeath` false (a death keeps the hearts). Healing Pretty Good writes `config/healpgood-common.toml` (name inferred): `heartContainerMax` 10 and `heartCrystalMax` 10 (+20 HP each), `healOnRespawn` false. Heart Crystals sets the base max health absolutely and so replaces Terramity's ring bonuses at each use and respawn; Healing Pretty Good uses modifiers (`.claude/refs/issues.md`).
+
+Max health caps, chosen by the user on 2026-12-06 (both files enforced: gameplay):
+
+| File | Key | Value | Reason |
+| --- | --- | --- | --- |
+| `config/heart_crystals.json` | `maxLife` | `120` | Default 80. The base max health a player can reach with heart crystals (+1 HP each from 20). |
+| `config/heart_crystals.json` | `addHeartCrystalShardsToDungeonLoot`, `starterLife`, `lifeIncrement`, `resetOnDeath`, `lifeLostOnDeath` | `true`, `20`, `1`, `false`, `0` | The mod's defaults (static initializer of `n643064.heart_crystals.Config`). They must be in the file: the config is a Java record read with `Gson.fromJson`, and Gson fills a missing component with 0 or `false`, so a file with `maxLife` alone would set `starterLife` and `lifeIncrement` to 0 (tested with Gson 2.10 on 2026-12-06). This is the one exception to "write only the keys that differ". |
+| `config/healpgood-common.toml` | `heartContainerMax` | `120` | Default 10 (range 0 to 2147483647). Heart containers a player can consume (permanent, +2 HP each by the record of 2026-12-02): up to +240 HP. |
+| `config/healpgood-common.toml` | `heartCrystalMax` | `360` | Default 10 (same range). Healing Pretty Good's own heart crystals (temporary hearts, lost on death): up to +720 HP. |
+
+- On paper the three caps add up to 1080 HP (120 + 240 + 720), before the pack's other sources (about 84 HP). The user gave the three numbers as key values; the keys of Healing Pretty Good count items, not HP.
+- Healing Pretty Good registers a COMMON config without a file name (mod id `healpgood`, so `config/healpgood-common.toml`); its keys are in no section (no `push` in the spec).
 
 ### Punchy! Moves guide window
 

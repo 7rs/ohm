@@ -480,6 +480,10 @@ Client:
 - Distant Horizons: `threading.numberOfThreads` and `threading.threadRunTimeRatio` are at the defaults of its thread preset, and Turbo's `threads = 0` uses two thirds of the cores while distant terrain is generated. The pack ships no thread values (hardware-dependent). (`by design`)
 - The four client files of the CPU tuning (`entity_model_features.json`, `superbwarfare-client.toml`, `tacz-client.toml`, `tacz_sewv-client.toml` under `config/defaultoptions/extra/config/`) reach a new instance only: an instance that already has these files keeps them. No first-launch log was checked for their `Populated` lines. The four mods read their config after `Options.load` by the bytecode (Forge loads CLIENT configs after mod construction; EMF reads its file at the first `EMF.config()` call and its mixin plugin does not call it), so the copy is expected to come first. (`unverified`)
 
+## Max health caps raised (2026-12-06)
+
+- Heart Crystals `maxLife` 120, Healing Pretty Good `heartContainerMax` 120 and `heartCrystalMax` 360 allow about 1080 HP on paper (120 base, +240 permanent, +720 temporary), plus about 84 HP from other mods. Not run in the game. How the vanilla heart rows look at that size, and whether a mod of the pack replaces them, is being checked. (`unverified`)
+
 ## Resolved
 
 - AmbientSounds: the shipped `ambientsounds-client.json` was `{"volume": 0.1}` since 2026-12-02 and never applied; the volume stayed 1.0 (noticed by the user on 2026-12-06). The mod keeps its keys inside `general`. The file is `{"general": {"volume": 0.1}}` since 2026-12-06. An instance that already has the file keeps its own. (`resolved`)

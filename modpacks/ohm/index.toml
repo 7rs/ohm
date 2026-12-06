@@ -125,6 +125,14 @@ file = "config/guardvillagers-common.toml"
 hash = "a230decc330579ea9ef04713e748faa57ad662e6aaf9d793c6a4cee6ecba53a4"
 
 [[files]]
+file = "config/healpgood-common.toml"
+hash = "733bb77f5c27fac4762bc5e0ddf01fbf62522faf3b47d9b4f2005a611fe37e87"
+
+[[files]]
+file = "config/heart_crystals.json"
+hash = "ce23781a3833dd6cd89f3030288e288b56cbd20aec41c06232567f50fd9456d9"
+
+[[files]]
 file = "config/iceandfire/iaf-common.json"
 hash = "1b302e7cb5ab6876b36b560cfed05380574ff6115eb3d773be09a03c65eb6a97"
 
