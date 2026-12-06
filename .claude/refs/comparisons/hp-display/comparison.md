@@ -134,3 +134,4 @@ Decision: pending (user).
 
 - Modrinth sweep (40 queries, with and without the Forge facet) found two Forge 1.20.1 mods that the run did not list. Animated Hearts 2.4.0 (178,762 downloads, All Rights Reserved): animations of the vanilla hearts, "multiple health-row support", no number. LevelHearts 2.4.0 (2023-07-03, Apache-2.0, 49,404 downloads): a heart source that writes the max health; its "Minimal HUD" draws one row of hearts with the row number to the left, not the HP. Read from the Modrinth descriptions only (Claimed). Neither changes the result.
 - Not covered: CurseForge cannot be listed (API 522).
+- The user said on 2026-12-06 that the pack is for personal use and is not distributed: the licence column and section 7 are information only and gate no candidate. Open question 1 of section 9 is withdrawn.
