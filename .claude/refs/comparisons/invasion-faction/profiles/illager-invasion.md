@@ -32,7 +32,7 @@ Labels: Measured (a tool or the jar gave it), Measured by reading (read in the j
 - Last 1.20.1 file: 2025-02-14 (about 22 months before 2026-12-06). Last file of any version: 26.2 builds on 2026-06-18 (Modrinth `updated` 2026-06-18, CurseForge 8275993, Claimed for the newer lines).
 - Last commit on the 1.20.1 branch: `ee2743e`, 2025-07-03, message "prepare 1.21.7 port" (Measured, `git clone`). Last commit on the default branch `main`: `f012bd9`, 2026-09-14, "add assets" (Measured, `git clone`). The repository holds branches for 1.18.2 through 26.x, so the author works on newer lines (inference from the branch list, Measured).
 - Direction: the README names no roadmap; the description says "A port of Illager Expansion" (Claimed, `mods.toml`). No statement about 1.20.1 found.
-- Open issues: 45 open (GitHub issue page 2026-12-06, read through WebFetch; Measured via the page count). Read individually (WebFetch, the issue page): #96, #94, #95, #98, #104, #108, #109, #111, #113, #114, #115, #117, #121, #123. Only **#96** names the Forge 1.20.1 8.0.7 build (see section 8). The other read issues name NeoForge 1.21.x, Fabric 1.21.x or no loader. #113 was only read from the listing (not opened). The other 31 open issues are not read.
+- Open issues: 45 open (GitHub issue page 2026-12-06, read through WebFetch; Measured via the page count). Read individually (WebFetch, the issue page): #96, #94, #95, #98, #104, #108, #109, #111, #113, #114, #115, #117, #121, #123. Only **#96** names the Forge 1.20.1 8.0.7 build (see section 8). The other read issues name NeoForge 1.21.x, Fabric 1.21.x or no loader. The other 31 open issues are not read.
 - The GitHub issue page read by WebFetch gives issue text through a model summary: treat the loader and version of each issue as Claimed (opened, not copied).
 
 ## 4. Function
@@ -45,7 +45,7 @@ What it does (Measured by reading, source and jar):
   - five structures with mob pools (`structure_set` files): illager fort, illusioner tower, labyrinth, sorcerer hut, firecaller hut. Placement: `random_spread`, spacing 42 / separation 28 (fort, illusioner tower, firecaller hut), spacing 48 / separation 26 (labyrinth), spacing 18 / separation 14 (sorcerer hut) (Measured, jar JSON). The biome tags read: illager fort `is_taiga` and `snowy_plains`; labyrinth `is_taiga`, `is_jungle`, `is_forest`, `is_savanna`. The tags of the other three structures were not read.
   - the mob pools (`template_pool/mobs/*.json`) hold the mod types and also vanilla villager, pillager, vindicator, evoker, llama and allay (Measured, jar).
   - raids: each illager has raid waves in `RaidWavesConfigHelper` (for example Marauder `{0,1,1,1,2,2,3,3}`); Invoker is off (`participateInRaids = false`).
-  - Patrols: `PatrolSpawnerMixin` replaces the patrol leader with a Marauder with probability 1/2 (`random.nextInt(2) == 0`) (Measured by reading).
+  - Patrols: `PatrolSpawnerMixin` (ModifyVariable on the stored patrol member) replaces it with a Marauder when `random.nextInt(2) == 0` (Measured by reading).
   - Woodland Mansion: `WoodlandMansionPieceMixin` (Inject into `handleDataMarker`) spawns a mob with `finalizeSpawn` and sets the marker block to air (Measured by reading; which mob types were not read).
 - Wandering traders get "avoid" goals from the illagers (`VillagerGoalHandler`, Measured by reading).
 
@@ -60,14 +60,14 @@ What it does not do:
 
 Mob effects on living entities (Measured by reading, not gated by owner, type or config, unless noted):
 - **Firecaller** (`buff`, `AreaDamageGoal`): every `LivingEntity` within 6 blocks that is not an `AbstractIllager`, `Surrendered` or `Ravager` and not creative or spectator: push up, 6 magic damage, `setRemainingFireTicks(120)`, and vanilla `Blocks.FIRE` placed at its feet. The fire is placed without a `mobGriefing` check. Players, villagers and any tamed animal in range are hit.
-- **Invoker** area spell (`AreaDamageGoal`, the same predicate): within 6 blocks, knockback and 11 magic damage to the same set of entities.
+- **Invoker** area spell (its buff, the same predicate as the Firecaller): within 6 blocks, knockback and 11 magic damage to the same set of entities.
 - **Invoker** fangs (`InvokerFangs.damage`): 10 magic damage to every living entity except its owner and entities allied with the owner (no owner: all entities). A tamed animal of the player is not allied with the Invoker, so it is hit.
 - **Invoker** wololo (`WololoGoal`): gated by `mobGriefing`; it changes the colour of blue sheep to red (`setColor(RED)`) within 16 blocks. No animal owner check, but only sheep.
 - **Inquisitor** shield break (`blockedByShield`): when its shield is broken, every non-`Monster` `LivingEntity` within 8 blocks gets knockback and Weakness I for 200 ticks (10 s). No damage. Tamed animals, villagers and players are in that set (non-`Monster`).
 - **Inquisitor** `aiStep`: while it touches leaves, doors or webs and `mobGriefing` is on, it destroys them (`destroyBlock`, drops on).
-- **Sorcerer** (`SetMagicFireUtil.trySetFire`): on its target only (its 8-block scan selects `Player` and `IronGolem`), it places `magic_fire` in the air, grass, fern or tall grass blocks next to the target (no `mobGriefing` check) and hurts the target 3 damage.
+- **Sorcerer** (`SetMagicFireUtil.trySetFire`): on its target (a separate 8-block scan in the Sorcerer selects `Player` and `IronGolem` for another goal), it places `magic_fire` in the air, grass, fern or tall grass blocks next to the target (no `mobGriefing` check) and hurts the target 3 damage.
 - **Magic fire** (`MagicFireBlock`): hurts every entity inside it 3 damage except illagers and Ravagers, and sets it to 0 seconds on fire. Its random tick removes it only while `doFireTick` is true. With `doFireTick` false it stays (inference from the code). It does not spread: its `tick` overrides `BaseFireBlock.tick`.
-- **Basher, Provoker, Marauder, Archivist, Necromancer, Alchemist**: their `isAlliedTo` treats Vex and Surrendered owners as allies; their goals target villagers and players (goal classes, Measured by reading).
+- **Basher, Provoker, Marauder, Archivist, Necromancer, Alchemist, Sorcerer, Invoker**: `isAlliedTo` lets them count Vex owners (and the Invoker, Surrendered owners) as allies (Measured by grep of the source); their goals target villagers, and Invoker and Inquisitor also scan players (Measured by reading).
 
 Ways of play the description and the source disagree on: none found. The description says "a port"; no conflict with the code was found.
 
@@ -86,7 +86,7 @@ Category: mobs, adventure, worldgen (Modrinth categories, Measured by API).
 - Forge `[47.0.0,)`: the pack has Forge 47.4.28. In range.
 - Minecraft `[1.20.1]`: the pack is 1.20.1. In range.
 - Optional dependencies: none.
-- Side: both (no `clientSideOnly`, Modrinth `client_side` required, `server_side` required). The client has its own code (`IllagerInvasionClient`, the models, the renderers, `IllagerModelMixin` on `IllagerModel.setupAnim`). The server needs it for the mobs, the structures and the raids. Metafile `side = "both"` (packwiz default; check after `packwiz add`).
+- Side: both (no `clientSideOnly`, Modrinth `client_side` required, `server_side` required). The client has its own code (`IllagerInvasionClient`, the models, the renderers, `IllagerModelMixin` on `IllagerModel.setupAnim`). The server needs it for the mobs, the structures and the raids. Proposed metafile `side = "both"` (no metafile exists in the pack: this is a candidate; `packwiz` marks the side from Modrinth, so set it by hand as the jar says).
 - `displayTest = "MATCH_VERSION"` (Measured, `mods.toml` of the source; the jar's `mods.toml` shows `displayTest` in the `[[mods]]` block, see the source `gradle.properties`). Client and server must run the same version.
 
 ## 7. Conflicts with the installed mods
@@ -95,7 +95,7 @@ Category: mobs, adventure, worldgen (Modrinth categories, Measured by API).
 
 - No installed mod adds illager mobs, illager structures or illager raid waves (name search of `installed/` and `modpacks/ohm/mods/`: no illager-named mod; Measured by name search).
 - Near functions in the pack:
-  - Goety (illager-related dark magic, `goety-2.5.61.1`): Goety has a cultist and illager-ward system. It does not add illager types of the same kind (Measured by name, not read further).
+  - Goety (illager-related dark magic, `goety-2.5.61.1`): it has an illager ward block (`BlockFinder.findIllagerWard`, Measured in the bytecode of its Mixin). Its illager types were not read (not checked).
   - Guard Villagers `1.6.19` (`guardvillagers-common.toml`): `Mob Blacklist` holds `minecraft:villager`, `minecraft:iron_golem`, `minecraft:wandering_trader`, `guardvillagers:guard` and several Simple Enemy units. The illager types of this candidate are not on the list. `Mobs that guards actively protect when they get hurt` = villager and guard (Measured, shipped config). The pack's `guardvillagers-common.toml` does not set the attack-all key that issues.md records as `true` (not read in this file; default per the record, Claimed).
   - Zombie Awareness (`zombieawareness/MobLists.toml`): `enhancedMobs` lists vanilla `pillager`, `vindicator` and `evoker`, not this candidate's types (Measured, shipped file). So the vanilla illagers that its structures place are enhanced; its own types are not (inference from the list).
   - Improved Mobs (`improvedmobs/common.toml`): no entity list is shipped; the defaults of `mobListBreakWhitelist`, `mobListLadderWhitelist`, `mobListStealWhitelist` and `targetVillagerWhitelist` were not read (not checked).
@@ -105,7 +105,7 @@ Category: mobs, adventure, worldgen (Modrinth categories, Measured by API).
 
 ### Mixin scan against the installed jars
 
-- Scan of this jar: `mixin_scan.py` (Measured, 21 rows: 8 CLASS rows, 4 Accessor, 5 Inject, 1 Invoker, 2 ModifyVariable, plus the header). Mixin classes: `FoodDataMixin` (Inject `tick`, ModifyVariable `addExhaustion`), `IllusionerMixin` (Inject `aiStep`, `performRangedAttack`), `PatrolSpawnerMixin` (ModifyVariable `spawnPatrolMember`), `WoodlandMansionPieceMixin` (Inject `handleDataMarker`), `VillagerHostilesSensorAccessor` (Accessor), `client.IllagerModelMixin` (Inject `setupAnim`), `SpellcasterIllagerImpl` (Forge: Accessor and Invoker on `IllagerSpell`, plus a mixin class).
+- Scan of this jar: `mixin_scan.py` (Measured, 20 rows: 8 CLASS, 4 Accessor, 5 Inject, 1 Invoker, 2 ModifyVariable). Mixin classes: `FoodDataMixin` (Inject `tick`, ModifyVariable `addExhaustion`), `IllusionerMixin` (Inject `aiStep`, `performRangedAttack`), `PatrolSpawnerMixin` (ModifyVariable `spawnPatrolMember`), `WoodlandMansionPieceMixin` (Inject `handleDataMarker`), `VillagerHostilesSensorAccessor` (Accessor), `client.IllagerModelMixin` (Inject `setupAnim`), `SpellcasterIllagerImpl` (Forge: Accessor and Invoker on `IllagerSpell`, plus a mixin class).
 - `mixin_overlap.py` against `installed-mixins.tsv` (Measured): **0 hard conflicts** (no `Redirect` or `ModifyConstant` on the same call, no `Overwrite` on a hooked method). The installed index holds 151 jars with Mixin rows (of the 196 installed jars, 11,278 injector rows, Measured by the index file). Overlap with the same method, not hard:
   - `FoodData.tick`: Inject (candidate) with `l_enders-cataclysm` `WrapOperation` (installed `FoodDataMixin`). Shared, not checked in game.
   - `PatrolSpawner.spawnPatrolMember`: candidate `ModifyVariable` (STORE, ordinal 0) with Goety `Inject` at HEAD, cancellable, which returns `false` when an Illager Ward is near (`BlockFinder.findIllagerWard`, config-gated; Measured in the bytecode). Inference: where Goety cancels, the candidate's replacement never runs. Both are on, so the patrols near a ward are stopped by Goety.
@@ -120,7 +120,7 @@ Category: mobs, adventure, worldgen (Modrinth categories, Measured by API).
 - Zombie Awareness: see above. Not run.
 - Goety: see the Mixin overlap. Not run.
 - Improved Mobs: not checked (defaults).
-- L2 Hostility: the candidate's mobs are `Monster` subclasses through the vanilla hierarchy (inference: `AbstractIllager` extends `Raider`, `Surrendered` extends `Skeleton`, Measured in `javap` for the direct superclasses). L2 Hostility's `MobTraitCap` selects a mob when it is in its whitelist tag or when it is an `Enemy` and not in its blacklist tag (Measured by `javap` of `lambda$static$0`). The L2 jar's data holds no `illagerinvasion` entry (Measured by grep), so the candidate's mobs get levels (inference from the two readings).
+- L2 Hostility: the candidate's mobs are `Monster` subclasses through the vanilla hierarchy (Measured in `javap`: `Surrendered extends Skeleton`, the illager types extend `AbstractIllager` or `SpellcasterIllager`; the link from those to `Monster` is vanilla knowledge, inference). L2 Hostility's `MobTraitCap` selects a mob when it is in its whitelist tag or when it is an `Enemy` and not in its blacklist tag (Measured by `javap` of `lambda$static$0`). The L2 jar's data holds no `illagerinvasion` entry (Measured by grep), so the candidate's mobs get levels (inference from the two readings).
 - Simple Enemy: not checked.
 - Enhanced Celestials 2 blood moon: its monster spawn cap applies to natural spawns. The candidate has no natural spawns (section 4), so a blood moon does not add these mobs (inference).
 - Distant Horizons, Embeddium, Oculus: not checked (no Iris or Embeddium code in the candidate's jar was read; the candidate's client code is models and renderers).
@@ -138,7 +138,7 @@ Reads: the GitHub issue page through WebFetch (2026-12-06), each issue opened. L
 
 - **Compatibility** (Forge 1.20.1, applies): #96 "Compatibility issues with resource packs that change illagers" (bug, open, 2025-08-27). Forge, Minecraft 1.20.1, mod 8.0.7. Names Drodi's Illagers, Better Illagers and their Fresh Animations packs (Claimed, read through WebFetch). The pack's Fresh Animations is installed (`options.txt`): check it if an illager pack is added.
 - **Compatibility** (other builds): #123 "Minecolonies Pillager Patrol Fix" (enhancement, open): NeoForge 1.21.1. #108 "Luki's Woodland Mansions" (enhancement, open): no loader given. Neither is for this build.
-- **Bugs** (other builds only): #121 "Marauder one-shots you on a server" (open, 2026-07-22): NeoForge 1.21.1, mod 21.1.6. #109 "Marauders lock onto target after the player leaves" (open, 2025-12-20): NeoForge 1.21.1. #111 "crashes near modded pillagers with certain shaders" (open): Fabric 1.21.8. #115 "Illusioner Body not loaded" (open): NeoForge 1.21.1. #117 "Registry Object not present: tcots_witcher:drowner" (open): Fabric 1.21.1. #113 (listing only): not read, not this build. #94, #95, #98, #104, #114: NeoForge or Fabric 1.21.x, not this build.
+- **Bugs** (other builds only): #121 "Marauder one-shots you on a server" (open, 2026-07-22): NeoForge 1.21.1, mod 21.1.6. #109 "Marauders lock onto target after the player leaves" (open, 2025-12-20): NeoForge 1.21.1. #111 "crashes near modded pillagers with certain shaders" (open): Fabric 1.21.8. #115 "Illusioner Body not loaded" (open): NeoForge 1.21.1. #117 "Registry Object not present: tcots_witcher:drowner" (open): Fabric 1.21.1. #94, #95, #98, #114: NeoForge 1.21.1. #104: Fabric 1.21.1. #113: Fabric 1.21.10. None is this build.
 - Conflicting, heavy, complicated, game balance: none found for the Forge 1.20.1 build. #121 is a game-balance report on NeoForge 1.21.1, so it does not apply to this build.
 - No issue found about tamed animals, villagers being killed or converted, or TPS (checked: the 14 read and the listing titles).
 - The open issues that were not read (31) could hold a Forge 1.20.1 report. Not checked.
