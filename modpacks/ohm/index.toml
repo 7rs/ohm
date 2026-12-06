@@ -21,8 +21,12 @@ file = "config/defaultoptions/extra/config/DistantHorizons.toml"
 hash = "2a1e85a980cd993fa9ae429938f2207a61385d2836de8589d84d09a1c48d31a7"
 
 [[files]]
+file = "config/defaultoptions/extra/config/SoundPhysicsPerfected.json5"
+hash = "b9e118cced85f09105b08e694e12f06f819ee9ea74b9aea03a730581aeea2bc2"
+
+[[files]]
 file = "config/defaultoptions/extra/config/ambientsounds-client.json"
-hash = "7ab726c366df94ef715c12a9e6c624fbe4568a69e24a9abccea0c4ce7b22ed56"
+hash = "a7fa18f2dfe499b66616733b718815e65a1532118ca6b8e27b9169d6dfa3d585"
 
 [[files]]
 file = "config/defaultoptions/extra/config/cwb.json"
@@ -45,12 +49,20 @@ file = "config/defaultoptions/extra/config/improvedmobs/client.toml"
 hash = "32ed799aa54c47b006d25e195130bf17d1e610a6a71d709f560cc820f4a1c193"
 
 [[files]]
+file = "config/defaultoptions/extra/config/presencefootsteps/userconfig.json"
+hash = "b5d3e118e096ae4414f9dc8d7460bcaa85a2b4f747f3ff80457017b2797a8ea0"
+
+[[files]]
 file = "config/defaultoptions/extra/config/punchy_moves/tutorial_seen_v1"
 hash = "47a8dea66db04a6f2a18b6e27ef53a56f2122c0733e67f3908f1485fe1d4547f"
 
 [[files]]
 file = "config/defaultoptions/extra/config/renderscale.json5"
 hash = "6da8f1a38d56f5caf49335536d27e501d1206f9f732df0a1783ed2e220bf9029"
+
+[[files]]
+file = "config/defaultoptions/extra/config/shouldersurfing-client.toml"
+hash = "a57d42c2c1713ddbc9ae4e37e251a6066fc5b8af04bee97c1538ab63a8e8118b"
 
 [[files]]
 file = "config/defaultoptions/extra/config/simplytooltips/config.toml"
@@ -98,7 +110,7 @@ hash = "d3241bdcc096b8ba111ea350949cc5c2e559a258df7ec81661191ed1860baf58"
 
 [[files]]
 file = "config/defaultoptions/extra/shaderpacks/Mellow v3.5.zip.txt"
-hash = "5682a6c89c5da82a3eb61268d38608dfe99fd4927e18a22d5d875c6363e1d369"
+hash = "0bc5cbd5df76b3e8d75148938e09e7f3c60bee10b224952f545d4c3041252534"
 
 [[files]]
 file = "config/defaultoptions/extra/shaderpacks/Solas Shader V3.9.zip.txt"
