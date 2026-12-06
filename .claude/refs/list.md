@@ -28,7 +28,6 @@ Installed mods by category. The human-facing version with links and badges is th
 | Wither: Reincarnated | wither-reincarnated | modrinth | - |
 | True Ending - Ender Dragon Overhaul | true-ending | modrinth | - |
 | Enhanced Celestials 2: Default Lunar Events | enhanced-celestials-2-default-lunar-events | modrinth | - |
-| Clanging Howl | clanging-howl | curseforge | github.com/Polarice3/ClangingHowl |
 | L2 Hostility | l2hostility | modrinth | github.com/Minecraft-LightLand/L2Hostility |
 | Improved Mobs | improved-mobs | modrinth | github.com/Flemmli97/ImprovedMobs |
 | Zombie Awareness | zombie-awareness | modrinth | github.com/Corosauce/ZombieAwareness |

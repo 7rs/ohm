@@ -404,14 +404,14 @@ Files: `config/zombieawareness/Features.toml`, `General.toml` and `MobLists.toml
 
 - Already on by default and left alone: sound, scent and light senses, noisy zombies and pistons, sounds from machines (`blockBreakEvent_PlayersOnly = false`), and every dimension (`awareness_Sound_OverworldOnly = false`). `daysBeforeFeaturesActivate` is 0, so all of it runs from the first day.
 - Left off on purpose: `omniscient` (always target the closest player) and `seeThroughWalls` (no line-of-sight check), both marked performance sensitive by the mod.
-- Not in `enhancedMobs`: flying and water mobs, bosses, neutral mobs, `ravager` and `illusioner`, modded mobs (Twilight Forest spiders, Iron's Spells mobs, Clanging Howl, Simple Enemy units, which have their own AI), Vanilla Backport's `parched` and `minecraft:wither_skeleton` (candidates if more skeletons are wanted). The mod's `enhanceableMobs` list (about 130 entries) says only ground-walking mobs probably work.
+- Not in `enhancedMobs`: flying and water mobs, bosses, neutral mobs, `ravager` and `illusioner`, modded mobs (Twilight Forest spiders, Iron's Spells mobs, Simple Enemy units, which have their own AI), Vanilla Backport's `parched` and `minecraft:wither_skeleton` (candidates if more skeletons are wanted). The mod's `enhanceableMobs` list (about 130 entries) says only ground-walking mobs probably work.
 - Extra spawning (`ZAConfigSpawning` in the jar) is not registered in 1.13.1, so it cannot be set.
 
 ### Simple Enemy
 
 File: `config/sem-common.toml` since 2026-12-06, with `ai_difficulty.difficulty = "ADVANCED"` only (see "Review of 2026-12-06" below); before that none. `config/sem-common.toml` (Simple Enemy registers it as a Forge COMMON config of that name: `ModConfigs` in the jar) is not shipped, so every key is the mod's default. The pack shipped `general_settings.enableVillageGarrison = false` from 2026-11-24, to keep the garrison from fighting Guard Villagers' guards. The user switched the garrison back on (2026-11-30). The default is `true` (`GeneralConfig` in the jar: `define("enableVillageGarrison", true)`), so the file was removed under "write only the keys that differ". An instance created before that keeps its old file (`false`) until it is deleted or edited. Not run.
 
-### Simple Enemy, Combined Arms, Enhanced Celestials 2, Clanging Howl, Guard Villagers
+### Simple Enemy, Combined Arms, Enhanced Celestials 2, Guard Villagers
 
 Added 2026-11-24. Nothing else was shipped until 2026-12-06 (Guard Villagers has three keys since then, see "Review of 2026-12-06" below); their main features are on by default:
 
@@ -420,7 +420,6 @@ Added 2026-11-24. Nothing else was shipped until 2026-12-06 (Guard Villagers has
 - Simple Enemy: timed events per player, evaluated every 1200 ticks (patrol base chance 0.1 per minute, faction battle 0.08, cave extraction 0.02, each rising after a miss), with a global cooldown between events; difficulty preset, accuracy, burst, drops (gun drop 0.5 inferred) and tactical AI budgets are in its config (read from the jar's config spec). Booleans from its `main` branch source: `enableVillageGarrison = true` (the default, not shipped), `ruUnitsFriendly = false`, `usUnitsFriendly = false`.
 - Combined Arms: defaults (its wiki documents the orders). Its settings are a per-world SERVER config (`serverconfig/tacz_sewv-server.toml`); 0.1.8 (2026-12-06) has about 100 new keys, among them `legacyEventEngine = false`, `zonesEnabled = true`, `webLogosEnabled = true` and `diplomacyRequiresOp = false` (`.claude/refs/issues.md`). Nothing is shipped.
 - Enhanced Celestials 2: the event data lives in the Default Lunar Events jar (blood moon, super blood moon, blue moon, harvest moon and their super versions, super moon). The Overworld settings: events at least 3 and at most 98 days apart, clear skies required, year length 100 days. Changes would be a data pack (the pack ships none).
-- Clanging Howl: defaults, `TechnoFleshBuff` on (buffs by game time), `MeteorShower` on (every 15 days, 180 s), six of the eight techno-flesh mobs start spawning on day 15 (`-1` disables a mob).
 
 ### PlayerRevive, CreativeCore, GraveStone, Maid Useful Task
 
