@@ -162,7 +162,7 @@ hash = "5ca3ce3abca356bbe1bb69fda27834d2ea9f22d4c1ad01831aaee44d18f23ba8"
 
 [[files]]
 file = "config/zombieawareness/General.toml"
-hash = "5b3963424c5e7cf736b0777d48280a654a8447528177e4d4c83e76ddc4eeb338"
+hash = "cf04a909e2aeada8cf46d36aa07d01cc29099cb01170429ea6e9ffdc552421a1"
 
 [[files]]
 file = "config/zombieawareness/MobLists.toml"
@@ -175,6 +175,10 @@ hash = "fb9ee70d3e10f4103a44e2885f40fc4947647c4ca692edb185a3bc2e5393e48e"
 [[files]]
 file = "defaultconfigs/smallships-server.toml"
 hash = "0f0f8b63d0d29df5b92ef757d10536546379c3ecfe190992b7cd22d5b7c6de7c"
+
+[[files]]
+file = "defaultconfigs/tacz_sewv-server.toml"
+hash = "069f91c441655b17f1e5fb8c8ba04f96973473a7bb1daf9e8377499abf3f0633"
 
 [[files]]
 file = "mods/0pack2reload.pw.toml"

@@ -1,0 +1,5 @@
+[crew_ai]
+	groundFarLodBlocks = 72.0
+
+[unit_lod]
+	unitLodNearBlocks = 96.0

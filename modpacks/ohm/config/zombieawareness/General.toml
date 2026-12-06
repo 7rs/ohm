@@ -1,2 +1,3 @@
 [general]
 	awareness_Light_OnlyZombies = false
+	tickRateAILoop = 20
