@@ -128,7 +128,7 @@ The packwiz metafile points to the jar on Modrinth or CurseForge; the pack does 
 2. Scope: is it acceptable that BetterHP also replaces the armour, food, air, mount and Iron's mana displays by default?
 3. Hearts: should the vanilla heart shape stay (Armor Points ++, a stale build) or go (BetterHP, yukigamau)?
 
-Decision: pending (user).
+Decision: 2026-12-06 (user): add BetterHP, as recommended. Added the same day.
 
 ## Addendum 2026-12-06: second search (the user doubted the first)
 

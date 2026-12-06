@@ -1,0 +1,13 @@
+name = "BetterHP"
+filename = "better_hp-8.2.1-1.20.1-forge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/xfGXfoxY/versions/6ZUXRyst/better_hp-8.2.1-1.20.1-forge.jar"
+hash-format = "sha512"
+hash = "9c5b7d1409cfde75c3d34fcf590f1818d5b51ad3740aed9e2bd6ea0b6c8457c783b467d59d51068b8cf95e77ebd22e4ae8d0c73833c4fb8c20d18e266f4c49c5"
+
+[update]
+[update.modrinth]
+mod-id = "xfGXfoxY"
+version = "6ZUXRyst"
