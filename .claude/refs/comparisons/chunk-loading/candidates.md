@@ -3,6 +3,8 @@
 Topic: chunk-loading. Written 2026-12-07 by mod-researcher (Step 1 only).
 Work directory (outside the repository): `/tmp/claude-0/s/790037643710/scratchpad/chunk-loading`.
 
+Corrected at synth (2026-12-07), from the profiles: the C2ME Forge port is beta (CurseForge releaseType 2); the Chunk-Pregenerator Modrinth project 3PDHuC6e is another project; StutterFix Reforged is on CurseForge (1663160) and its repository is https://github.com/manel740/StutterFix-Reforged.
+
 Sources and what they show:
 - CurseForge numbers, files, dependencies and dates: CurseForge API (`api.curseforge.com`), Measured. The CurseForge website was not used.
 - Modrinth search (`query=chunk` and `chunk generation` / `chunk loading`, filter Forge and 1.20.1) and the Modrinth version list per project (Forge, 1.20.1): Measured.
@@ -36,7 +38,7 @@ Filter applied: a 1.20.1 Forge file exists in the listing (not a Fabric-only jar
 
 | Name | Slug | Layer | Modrinth | CurseForge | Repository | 1.20.1 Forge file (listing) | Dependencies (listing) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Concurrent Chunk Management Engine - Forge (C2ME Forge port, Makki132) | concurrent-chunk-management-engine-forge | gen (and I/O) | - (the Modrinth project `c2mef`, alpha, is another port, see excluded) | https://www.curseforge.com/minecraft/mc-mods/concurrent-chunk-management-engine-forge (1610389) | - | c2meforge-0.2.0-forge.9.9.6-all.jar, 2026-10-31, release | none |
+| Concurrent Chunk Management Engine - Forge (C2ME Forge port, Makki132) | concurrent-chunk-management-engine-forge | gen (and I/O) | - (the Modrinth project `c2mef`, alpha, is another port, see excluded) | https://www.curseforge.com/minecraft/mc-mods/concurrent-chunk-management-engine-forge (1610389) | - | c2meforge-0.2.0-forge.9.9.6-all.jar, 2026-10-31, beta (CurseForge releaseType 2; the first listing said release) | none |
 | HC: HariChunk | hc-harichunk | gen and I/O (C2ME fork) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/hc-harichunk (1416801) | https://github.com/JustHari01/HariChunk-Forge | harichunkF-1.0.2-hotfix-all.jar, 2026-08-01, release | none |
 | FastChunkGen | fastchunkgen | gen | - (not found) | https://www.curseforge.com/minecraft/mc-mods/fastchunkgen (1628827) | https://github.com/shuttheirprayer/FastChunkGen | fastchunkgen-0.48-all.jar, 2026-12-05, release | none |
 | Bye?Pregen! | bye-pregen | gen (MSPT spikes) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/bye-pregen (1567378) | https://github.com/MoePus/Bye-Pregen | byepregen-1.20.1-1.1.3.3-all.jar, 2026-10-16, release | none |
@@ -46,14 +48,14 @@ Filter applied: a 1.20.1 Forge file exists in the listing (not a Fabric-only jar
 | Unium | unium | gen (and world loading) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/unium (1771317) | https://github.com/Hxtomi/unium-source | unium-forge-1.20.1-2.0.1.jar, 2026-12-03, release | none |
 | SuperChunk - Extreme chunk generation | superchunk-extreme-chunk-generation | gen (bundles code of other generation mods) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/superchunk-extreme-chunk-generation (1614456) | https://github.com/TheProKnightGamer/SuperChunk | superchunk-forge-1.20.1-0.6.1.jar, 2026-11-08, release | none |
 | Three Dash Structure Optimizer | three-dash-structure-optimizer | gen (structures; speed-up needs C2ME and Lithium) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/three-dash-structure-optimizer (1741418) | - | three-dash-structure-optimizer-1.20.1-forge-0.6.0.jar, 2026-11-25, release | none |
-| StutterFix Reforged | stutterfix-reforged | gen (stutter when generating chunks) | https://modrinth.com/mod/stutterfix-reforged (hj1lffDS) | - (not found) | - | stutterfix-1.20.1-0.2.4-forge.jar, 2026-09-04, release | Not read (Modrinth version list only) |
+| StutterFix Reforged | stutterfix-reforged | gen (stutter when generating chunks) | https://modrinth.com/mod/stutterfix-reforged (hj1lffDS) | https://www.curseforge.com/minecraft/mc-mods/stutterfix-reforged (1663160) | https://github.com/manel740/StutterFix-Reforged | stutterfix-1.20.1-0.2.4-forge.jar, 2026-09-04, release | Not read (Modrinth version list only) |
 
 ### pregen (4): batch tools, the route the user asked about
 
 | Name | Slug | Layer | Modrinth | CurseForge | Repository | 1.20.1 Forge file (listing) | Dependencies (listing) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Chunky | chunky-pregenerator-forge | pregen (batch) | https://modrinth.com/mod/chunky (fALzjamp) | https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge (485681) | https://github.com/pop4959/Chunky | Chunky-1.3.146.jar, 2024-05-06, release (newest 1.20.1 Forge file on both sites) | none |
-| Chunk-Pregenerator | chunkpregenerator | pregen (batch) | https://modrinth.com/mod/chunk-pregenerator (3PDHuC6e, same project not confirmed) | https://www.curseforge.com/minecraft/mc-mods/chunkpregenerator (267193) | - | Chunk-Pregenerator-1.20-4.6.1.jar, 2026-12-06, release | Carbon Config (898104), required |
+| Chunk-Pregenerator | chunkpregenerator | pregen (batch) | - (the Modrinth project 3PDHuC6e is another project, owner XAVI333, no 1.20.1 version) | https://www.curseforge.com/minecraft/mc-mods/chunkpregenerator (267193) | - | Chunk-Pregenerator-1.20-4.6.1.jar, 2026-12-06, release | Carbon Config (898104), required |
 | Ultra Fast Pregen | ultra-fast-pregen | pregen (batch, all cores) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/ultra-fast-pregen (1747341) | https://github.com/Pongsapat3791/Ultra-Fast-Pregen | ultrafastpregen-forge-1.20-1.20.4-16.jar, 2026-11-18, release | none |
 | Chunkwarm | chunkwarm | pregen (batch, a few ms per tick) | - (not found) | https://www.curseforge.com/minecraft/mc-mods/chunkwarm (1797224) | - | chunkwarm-forge-1.20.1-1.10.0.jar, 2026-12-04, release | none |
 
