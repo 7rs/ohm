@@ -48,13 +48,13 @@ How it works (Measured by reading the clone at `v2.12.1`, Kotlin and Java source
 - On the World Map side, a mixin injects into the World Map's `WaypointReader.getRightClickOptions` (the right-click menu of a waypoint; the body was not read), and on Minimap's `WaypointTeleport.teleportToWaypoint` it changes the dimension prefix of the teleport command for its waypoints and sets the dimension division to 1.0 for them (Measured by reading `WaypointTeleportMixin.java`). A teleport from these waypoints therefore runs a command (inference from the `/execute in ... run` prefix; whether a player may run it on a server was not checked).
 - It does not check whether the player has activated a waystone: the source has no reference to an activation state (`grep` for `Activated`, `isWaystoneActivated`, `discover` in `src/main`: no hit). Xaero's Minimap 26.6.0 does check it in its own Waystones class (`xaero.hud.compat.mods.SupportWaystones` calls `PlayerWaystoneManager.isWaystoneActivated`, Measured by `javap`). That is a difference of behaviour in the two integrations; its effect on a hardcore player was not run.
 - It does not run a server part (`server_side = unsupported`, Modrinth). The server needs Waystones (installed). The check of the Waystones client events comes from `Balm.getEvents()`.
-- The update checker (`UpdateChecker.kt`) requests `https://api.modrinth.com/v2/project/iv2jCzkP/version` on client start through `ForgeEntrypointClient` (`checkUpdate`), unless `disableUpdateCheck` is true (default `false`). Measured by reading. It sends the mod version in the request only (the request was read in source; no personal data was seen).
+- The update checker (`UpdateChecker.kt`) requests `https://api.modrinth.com/v2/project/iv2jCzkP/version` on client start through `ForgeEntrypointClient` (`checkUpdate`), unless `disableUpdateCheck` is true (default `false`). Measured by reading. The body of the request was not read beyond the URL.
 
 What it does not do or cannot do (Claimed unless marked):
 
 - Shared stones, other waystone types and the activation state (see above; the last one by the code, Measured).
 - Minecraft versions other than 1.20.1 in this file. The repository builds 26.2 and later for NeoForge and Fabric; these are not in this file.
-- Its own Minimap-version fix: the file requires Xaero's Minimap below 26.2.0 (2.12.1) or declares 26.2.0 and above as incompatible (2.12.0).
+- A fix for Xaero's Minimap 26.2.0 and later: the file 2.12.1 requires Xaero's Minimap below 26.2.0, and 2.12.0 declares 26.2.0 and above incompatible (both Measured in `mods.toml`).
 - The Modrinth list says "Read first": "If waypoints are not visible, enable 'Render All Waypoint Sets' in Xaero's Minimap settings" (Claimed). "If you see 'YACL is not installed' despite having it installed, try downgrading YACL" (Claimed).
 
 Where the description and the source disagree: none found for 2.12.1 except the stated version range. The README calls the mod "a mod that integrates ... with Waystones" (Claimed); the source is the same.
@@ -100,7 +100,6 @@ Notes:
 - Xaero's World Map is not a dependency in `mods.toml`, but the file's Mixins target World Map classes (`xaero.map.*`). The installed World Map is `xaeroworldmap-forge-1.20.1-1.47.0.jar`. All of those targets exist in it (Measured, see Conflicts).
 - Xaero's Minimap 2.12.1 requires `xaerominimap` 26.6.0 to be out of range; the file 2.11.1 has no Minimap entry at all.
 - Side: client. Measured: the Mixin config has only a `client` list; the entrypoint is `ForgeEntrypointClient`; the mod has no server code. Modrinth: `client_side = required`, `server_side = unsupported`. The pack's `side` for a metafile would be `"client"` (not in the pack yet).
-- Modrinth's `mods.toml` lists `xmxw` `loaderVersion` of Kotlin for Forge; no other side field.
 
 ## 7. Conflicts with the installed mods
 
