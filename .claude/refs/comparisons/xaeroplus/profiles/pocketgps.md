@@ -27,7 +27,7 @@ Newest file for 1.20.1 Forge (Modrinth API, `loaders=["forge"]`, `game_versions=
 - Version: `1.20.1-1.1.6` (`mod_version` 1.1.6), release type `release`.
 - File: `pocketgps-forge-1.20.1-1.1.6.jar`, 161,953 bytes.
 - Date: 2025-11-28 05:25 UTC (Modrinth `date_published`). CurseForge shows the same date (Nov 28, 2025).
-- SHA-1: `842ae22ec112e319c53ce6253b04289b0376a7a0`, SHA-512 `97a896940e62c04bb5d92f09f44d7645bdc3008bf20b3c7b4b7ad00004a0becf0793ab1a06dd7ae8856ec11a46f07623e4249016e84258cff943056f59c8d38c`. Measured (the SHA-1 is of the downloaded file; the SHA-512 from the API matches its first characters as the API returned it; the full SHA-512 of the download was not recomputed).
+- SHA-1: `842ae22ec112e319c53ce6253b04289b0376a7a0`, SHA-512 (from the API, not recomputed) `97a896940e62c04bb5d92f09f44d7645bdc3008bf20b3c7b4b7ad00004a0becf0793ab1a06dd7ae8856ec11a46f07623e4249016e84258cff943056f59c8d38c`. The SHA-1 was computed on the downloaded file and matches the API (Measured).
 - Changelog of this file: "Updated to the latest version of Forge and Fabric" (1.1.6, 2025-11-27). Claimed (`CHANGELOG.md`, Measured in the clone).
 - Previous 1.20.1 Forge files: 1.1.5 (2025-01-24), 1.1.4 (2025-01-15), 1.1.3 (2025-01-15). Measured.
 - Loader in `mods.toml`: `modLoader = "javafml"`, `loaderVersion = "[46,)"`. Only `META-INF/mods.toml` is in the jar, no `neoforge.mods.toml`. Measured by reading. Modrinth lists the file as `forge` and `neoforge` (Measured): the NeoForge tag is the listing's claim, the jar itself is a Forge build.
@@ -41,7 +41,7 @@ Newest file for 1.20.1 Forge (Modrinth API, `loaders=["forge"]`, `game_versions=
 - Downloads, CurseForge: 62,520 (page, read 2026-12-07 through WebFetch, shown as 62.5K). Measured (WebFetch summary, not an API value).
 - Last release: 1.1.6, 2025-11-28 (Modrinth and CurseForge). Measured. No later release on either site, nor on any branch of the clone (the clone's tag list ends at `1.1.6`; tags `1.20.1` and `1.1.6` exist). Measured.
 - Last commit on the default branch `1.20.1`: `b0ec7371cf7582f3408f2f2185149a8839f3192f`, 2025-11-27 22:25 (-0700), message `## [1.1.6] - 2025-11-27`. Measured (clone). The Modrinth project `updated` is 2025-11-28. The clone is shallow, so the commit count is not known (the WebFetch page said 96 commits on the 1.20.1 branch, Claimed).
-- Last update on Modrinth: 2025-11-28. Roughly 1 year and 9 months without a release or commit at 2026-12-07 (inference from the dates).
+- Last update on Modrinth: 2025-11-28. About one year without a release or commit at 2026-12-07 (inference from the dates).
 - Open issues: 7 (the tracker shows "Open 7 (7)"). Closed issues were not read (the closed tab was not expanded; the GitHub API was refused: HTTP 403 "access not enabled for this session"). Measured (WebFetch).
   - #26 "Cannot Boot world with PocketGPS and Xaero" (opened 2026-05-01, label `bug`, no reply). Reporter on NeoForge 21.1.227, Minecraft 1.21.1, PocketGPS 1.0.6: `NoClassDefFoundError` for `xaero/common/settings/ModOptions` in `CurrentMinimap.displayMinimap`. See section 8.
   - #25 "16 x 16 flat image version?" (2026-03-30).
@@ -72,7 +72,7 @@ What the code does (Measured by reading the 1.20.1 source, tag `1.1.6`):
 What it does not do (Measured by reading the source and the jar, unless labelled):
 
 - It does not hide Xaero's waypoints or the radar. No code refers to `NO_WAYPOINTS`, `NO_RADAR` or `NO_CAVE_MAPS`, and no source file mentions a waypoint (grep of the tree). The author's issue #20 asks for this option, so it is not in the mod (Claimed by the issue).
-- It does not hide the Xaero's World Map pins, the minimap's waypoints or the mini-map's HUD other than the minimap, by the effect it uses. Hiding the World Map is by its own `NO_WORLD_MAP` effect, so the World Map is hidden too (see discrepancies).
+- It does not use `NO_WAYPOINTS`, so the waypoints of the minimap and of the World Map stay as Xaero's sets them. It does hide the World Map, through `NO_WORLD_MAP` (see section 4, discrepancies).
 - It does not block a map key or a menu. It adds no key binding (see section 5).
 - It does not add a mixin (see section 7).
 - It does not change server gameplay: no block, entity or recipe other than its own item. Measured by reading (`PocketGps`, `CommonRegistration`, `BaseGps`).
@@ -142,14 +142,14 @@ Optional (the jar has no entry; the Modrinth version lists these as optional, Me
 - CurseForge "Forge Config API Port", required (Claimed on the page): not in the jar (section 4, item 5), not installed in ohm.
 - Libraries: none beyond Forge (inference from the jar: no other package is referenced; Architectury is compiled in, see section 2).
 
-Side (Measured by reading `mods.toml`): the mod has no `side` field, so it is loaded on both the client and the dedicated server. The item, the recipe, the Curios slot and the common config are registered on both sides. Client-only: the effect switching (`PocketGpsClient`, the `Dist`-less tick handler runs only on the client side; `TickEvent.PlayerTickEvent` checks `LogicalSide.CLIENT`), and the item toggle. Server need: the item and recipe exist on a server only with the mod there (inference). Modrinth lists `client_and_server` (Measured). Set the metafile to `side = "both"`, which is what `packwiz` writes for a `both` file (`CLAUDE.md`, Mod Addition, Side).
+Side (Measured by reading `mods.toml`): the mod has no `side` field, so it is loaded on both the client and the dedicated server. The item, the recipe, the Curios slot and the common config are registered on both sides. Client-only: the effect switching (`PocketGpsForge.pocketGpsPlayerTick` acts only when `event.side == LogicalSide.CLIENT`) and the item toggle. Server need: the item and recipe exist on a server only with the mod there (inference). Modrinth lists `client_and_server` (Measured). Set the metafile to `side = "both"`, which is what `packwiz` writes for a `both` file (`CLAUDE.md`, Mod Addition, Side).
 
 ## 7. Conflicts with the installed mods
 
 Same function or overlap (installed mods):
 
 - Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0: PocketGPS does not add a feature to them. It switches the status effects that they read (`NO_MINIMAP` and `NO_WORLD_MAP`). Their own options for these effects were not read (Not checked). Xaero's Minimap also has `NO_RADAR`, `NO_WAYPOINTS` and `NO_CAVE_MAPS` effects (Measured: class names of `xaero/common/effect/Effects` and `xaero/map/effects/Effects`). PocketGPS uses none of these other effects. So with PocketGPS the radar, the waypoints and the cave maps are not hidden by it.
-- No other installed mod gates a map on an item. Installed: Waystones, Cloth Config, Kotlin for Forge, YACL, Curios. Waystones has its own Xaero compatibility addon (`xaeros-minimap-world-map-waystones-compatibility-forge`) which is not installed (see the other profile for it; not checked here).
+- No other installed mod gates a map on an item. Installed: Waystones, Cloth Config, Kotlin for Forge, YACL, Curios. The Waystones compatibility addon (`xaeros-minimap-world-map-waystones-compatibility-forge`) is not installed; it is a separate candidate and not read here.
 - Pack shipped settings for Xaero: `config/defaultoptions/extra/config/xaero/minimap/profiles/default.cfg` (size, opacity; see `.claude/refs/settings.md` lines 147 to 160) and `xaerohud.txt`. Neither holds an effect or a gate; the pack ships no Xaero effect setting (Measured by reading `.claude/refs/settings.md`). The World Map's settings were not touched there.
 - "No mod" (for the researcher): with no mod, the pack has no item gate, and the maps of Xaero's are always on in the pack; the pack ships no option that gates them (Measured by reading the pack's Xaero settings listed above). Vanilla has no minimap; the Xaero's options were not searched beyond that.
 
@@ -157,7 +157,7 @@ Mixin scan (`mixin_scan.py` on the jar, then `mixin_overlap.py` against `<work d
 
 - The jar's `pocketgps.mixins.json` lists no class (`"mixins": []`, `"client": []`, `required: true`) (Measured by reading the jar). The scan found 0 rows from 0 jars.
 - Result: 0 hard conflicts, 0 shared methods. The overlap output holds no candidate row.
-- Index: 11,274 rows from 151 jars (the index built for this topic, `scan.log`: "11274 rows from 151 jars"), the Mixin jars of the 196 installed jars. The scan compares names as written, so the hooks of the installed Xaero's jars (not hooked by PocketGPS) were not compared by name beyond the effects above.
+- Index: 11,274 rows from 151 jars (`mixin_scan.log`: "11274 rows from 151 jars"): 151 of the 196 installed jars have Mixin rows. The scan compares names as written, so the hooks of the installed Xaero's jars (not hooked by PocketGPS) were not compared by name beyond the effects above.
 - Hard conflict rule: none found. Hooks on Xaero's `GuiMap` by the installed Combined Arms, Create and Jtrans (from the brief) do not meet this jar, which has no Mixin.
 
 Recipe and pack:
@@ -183,7 +183,7 @@ Negative points from the issue tracker and the listing, grouped by the headings 
 - Heavy: none reported. Not checked (no performance data).
 - Complicated: none reported. Inference: the GPS works through the Xaero's effects, a server-side item, and an optional charge, so it has three parts to configure (the config keys of section 5).
 - Game balance:
-  - #9 (open, 2024-11-18): suggestion for a higher-tier GPS that bypasses `reducedDebugInfo`. A suggestion. The subject is an item tier, which the current item does not have (one item, section 4).
+  - #9 (open, 2024-11-18): suggestion for a higher-tier GPS that bypasses `reducedDebugInfo`. A suggestion. The title is the only text read: it asks for a higher-tier GPS that bypasses `reducedDebugInfo`. The mod has one item (section 4).
 - Other:
   - #25 (open, 2026-03-30): "16 x 16 flat image version?" (a request for a map style, not a negative point of this build).
   - Author has not replied to any open issue (WebFetch of #18 and #26; the others were not opened).
