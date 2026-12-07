@@ -84,7 +84,7 @@ Keep Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0 as installed, with no a
 
 - Jar read of every candidate: the Forge build (`mods.toml`), dependencies in range, side, Mixin hooks against the installed index.
 - XaeroPlus source at tag 2.37.2: default keys (against the key rule of `.claude/refs/notes.md` line 11), default on or off of each feature, the memory and disk cost (its chunk storage and map writes), the Embeddium and Oculus interaction.
-- Fairness features (portal and OldChunks highlighting, Baritone and Waystones integration, WorldTools integration) and their default.
+- Fairness features (portal and OldChunks highlighting, Baritone integration, WorldTools integration) and their default. XaeroPlus 2.37.2 has no Waystones integration: its source has no Waystones code (removed in 2.34.0, per the author in issue #318); checked by the profiles of XaeroPlus, the Waystones compatibility addon and Xaero's Maps x Waystones.
 
 ## Decision
 
