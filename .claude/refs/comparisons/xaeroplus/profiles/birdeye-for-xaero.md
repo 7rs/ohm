@@ -23,7 +23,6 @@ Labels: **Measured** (tool output, hash, API value), **Measured by reading** (ja
 - Loaders on Modrinth for this file: `forge`, `neoforge`. Game versions of the file: 1.20, 1.20.1, 1.20.4. Measured (Modrinth API). The Modrinth listing for the project also tags 1.21 to 1.21.8 on other builds (Fabric, Quilt, NeoForge).
 - `META-INF/mods.toml` (Measured by reading the jar): `modLoader = "javafml"`, `loaderVersion = "[46,)"`, mod `birdeye` version `1.0.0`. Minecraft dependency `versionRange = "[1.20.0,1.20.1][1.20.4]"`, which includes 1.20.1. Forge `[46,)`, which includes Forge 47.4.28. Loads on Forge 1.20.1: yes by its ranges (not run in game).
 - The jar's `META-INF/MANIFEST.MF` names `MixinConfigs: birdeye.mixins.json`; the Mixin config is `required: true`, client list of 11 Mixins (Measured by reading).
-- Jar has no `pack.mcmeta` issue: it carries a `pack.mcmeta` (127 bytes) and an icon. Not relevant to function.
 - Modrinth "updated" 2026-08-31 17:48:30 UTC. Last file of the 1.20.1 Forge build is the one above.
 
 ## 3. Downloads and future
@@ -33,7 +32,7 @@ Labels: **Measured** (tool output, hash, API value), **Measured by reading** (ja
 - Last release: 2026-08-31 (Modrinth, all builds). Last commit: 1.20.1 branch 2026-08-30 ("third person support", `071f538`); `main` 2026-08-29 (`LICENSE`). The repository's default branch is `main`, so the Last Updated badge of the Mod List would show 2026-08-29 (inference from the rule in `CLAUDE.md`, not a badge check).
 - Open issues: 0 (the issue page read by WebFetch: "Open 0 (0)"). Closed issues: not counted (the WebFetch summary shows no count). The repository has no README, so the direction is only in the listing and the Discord link.
 - Direction stated by the author: none found in the repository or the listing (Claimed: nothing). Inference: a project with 6 commits, no release tags and a 2026-08-31 last release is in an early or stopped state; the activity since 2026-08-31 is zero in every source read.
-- Maintenance status: no commit or release after 2026-08-31 in the sources read (about 3 months to 2026-12-07).
+- Maintenance status: no commit or release after 2026-08-31 in the sources read (about 3.3 months to 2026-12-07).
 
 ## 4. Function
 
@@ -93,7 +92,7 @@ Labels: **Measured** (tool output, hash, API value), **Measured by reading** (ja
 - Consequence (inference, not run): the two Birdeye injectors cancel the method at its head, so if Mixin applies them on the method Key Binding Patch overwrites, Key Binding Patch's combination logic in `click` and `set` would not run while Birdeye's head injector cancels, and Birdeye's loop would act on plain keys only. Whether Mixin applies the injector, drops it or fails at load was not run. The project rule (hard conflict) applies regardless. Key Binding Patch is installed for TACZ's interact combo (`.claude/refs/notes.md`, line 13), so this overlap touches a shipped rule.
 - Hand check on `GuiMap` (the scan does not match SRG and Mojmap spellings): installed Combined Arms `tacz_sewv-0.1.8.jar` `MixinGuiMap` has `Inject removed HEAD` (`tacz_sewv$rtsClosed`), and Birdeye's `CloseMixin` has `Inject m_7861_ HEAD` (its `removed`; the scan wrote `m_7861_`, the SRG name of `Screen.removed`). Both are plain Inject at HEAD, no hard conflict. `GuiMap` does not declare `removed` (the World Map 1.47.0 class has no `removed` string but has `m_7861_` as a method reference); whether Mixin finds an inherited method for an injector was not run. This is a load-time risk to check in the game log.
 - `GuiMap` other hooks: `onInputPress`, `applyZoomLimits` (`require = 0`), `changeZoom` (`require = 0`): no installed Mixin targets these names (scan rows for `xaero.map.gui.GuiMap`: Combined Arms (init, mapClicked, mouseClicked, mouseReleased, mouseScrolled, keyPressed, removed, render x3, getRightClickOptions), Create (`render` INVOKE; accessors), so no overlap with those three names). `onInputPress`, `applyZoomLimits` and `changeZoom` exist in the installed World Map jar's `GuiMap.class` (constant pool). Signatures not checked.
-- Create's `XaeroFullscreenMapMixin` (`GuiMap.render`, INVOKE `GuiGraphics.blit`) and Birdeye's camera mode: not hooked by Birdeye (no `render` injector in Birdeye's `CloseMixin`). Combined Arms's TAIL injectors on `render` are on the same method as Birdeye's HUD cancel? No: Birdeye cancels `Gui.render` (the HUD), not `GuiMap.render`.
+- Create's `XaeroFullscreenMapMixin` (`GuiMap.render`) and Combined Arms's `render` TAIL injectors: Birdeye has no `GuiMap.render` injector. Its HUD cancel is on `Gui.render`, a different class.
 - Jtrans: `XaeroUpdateConstructorMixin` on `xaero.lib.client.gui.GuiUpdateAll`. Not related to Birdeye's targets.
 - Hard conflicts count: 2 rows (the two KeyMapping methods, both against Key Binding Patch). Installed jars scanned: 196 (the index). Installed jars with Mixin rows: 151.
 
@@ -107,7 +106,7 @@ Bugs, conflicting and compatibility (by reading and the tracker):
 - Conflicting (Measured by reading, see section 7): 2 hard-conflict rows with Key Binding Patch on `KeyMapping.click` and `KeyMapping.set`, which the pack's key combinations use. Not run.
 - Compatibility (inference): `GuiMap.removed` is inherited (section 7); a load failure here would be a required injector failure (`defaultRequire 1`) and would stop the game at start. Not run.
 - Heavy: no measure. Per-frame loops only during the animation (section 4).
-- Complicated: the mod cancels `KeyMapping.click` and `set` for every key, and it changes the HUD and the hand. Its own source comment-free design; the author states the map "without touching anything else" (listing), and the source does more (section 4).
+- Complicated: the mod cancels `KeyMapping.click` and `set` for every key, and it changes the HUD and the held item while the camera mode is active. The listing says the map is changed "without touching anything else", and the source does more (section 4).
 - Game balance: not applicable (a client camera feature).
 - Stated limits: no server side.
 
@@ -116,7 +115,7 @@ Bugs, conflicting and compatibility (by reading and the tracker):
 `Func ✓ | Future ~ | DL MR+CF ~ | Build ✓ | Conf ✓ (196 installed jars scanned; 2 hard-conflict rows)`
 
 - Func ✓: jar and 1.20.1 source read (`/tmp/claude-0/s/790037643710/scratchpad/xaeroplus/birdeye-for-xaero/src1201`, `git clone --depth 1 --branch 1.20.1`), not run in game.
-- Future ~: the repository and the listing were read; `gh api` was refused, the repo was read with `git ls-remote` and WebFetch. The last commit is 2026-08-30 and the last release 2026-08-31 (3.5 months to 2026-12-07 from the last commit: about 3.3 months). No direction stated.
+- Future ~: the repository and the listing were read; `gh api` was refused, the repo was read with `git ls-remote` and WebFetch. The last commit is 2026-08-30 and the last release 2026-08-31, about 3.3 months before 2026-12-07. No direction stated.
 - DL MR+CF ~: Modrinth 768 (measured); CurseForge about 1.9K (WebFetch summary of the page; date counted not shown).
 - Build ✓: `mods.toml`, `birdeye.mixins.json` and the manifest read from the jar; the 1.20.1 Forge file hash matches Modrinth. The jar was not rebuilt from the source (the Gradle build was not run).
 - Conf ✓ with 196 installed jars scanned: 2 hard conflicts (Key Binding Patch, `KeyMapping.click` and `set`).
